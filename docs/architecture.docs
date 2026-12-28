@@ -1,9 +1,9 @@
 # MatLink
 # System Architecture Document
 
-**Document Version:** 1.1
+**Document Version:** 1.2
 **Project:** MatLink  
-**Document Status:** Revised Proposed Architecture
+**Document Status:** Core Technical Decisions Approved - Validation Pending
 
 ---
 
@@ -267,7 +267,7 @@ Responsibilities:
 - Supporting approaching-stage notifications.
 - Supporting transfer notifications.
 - Managing notification preferences.
-- Integrating with push notification services.
+- Supporting on-device local notifications.
 
 ### 4.2.10 Administration Module
 
@@ -469,13 +469,22 @@ GPS acquisition will be handled by Flutter through appropriate device location A
 
 The backend will receive location coordinates when required.
 
-## 7.3 Push Notifications
+## 7.3 Local Notifications
 
-A push notification provider may be used to deliver:
+The Flutter application shall use on-device local notifications for:
 
-- Alighting reminders.
-- Transfer alerts.
-- Journey updates.
+- Approaching-stage reminders.
+- Alighting alerts.
+- Transfer guidance.
+- Relevant active journey updates.
+
+Notification delivery shall respect device permissions,
+operating system restrictions, and passenger preferences.
+
+Visual journey guidance shall remain available when
+notification permissions are denied.
+
+Remote push notification services are outside the MVP scope.
 
 ## 7.4 External Service Failure
 
@@ -574,11 +583,11 @@ The initial deployment environment will include:
 - Go backend application.
 - PostgreSQL database with PostGIS.
 - External mapping services.
-- Push notification services.
+- On-device local notification capabilities.
 
 ## 10.2 Containerization
 
-Docker is proposed for packaging the backend and supporting services.
+Docker is approved for packaging the backend and supporting services.
 
 This will help maintain consistent development, testing, and deployment environments.
 
@@ -663,20 +672,45 @@ The modular backend should make it possible to introduce these capabilities with
 
 # 13. Architectural Decisions
 
-| Area | Proposed Decision | Reason |
-|---|---|---|
-| Mobile Application | Flutter | Cross-platform mobile development |
-| Backend | Go | Efficient backend development |
-| API | REST/JSON | Straightforward client-server communication |
-| Database | PostgreSQL | Relational data management |
-| Geographic Data | PostGIS | Spatial queries and location-based searches |
-| Architecture | Modular Monolith | Simpler initial deployment and maintenance |
-| Authentication | Token-based | Secure API authentication |
-| Containerization | Docker | Consistent environments |
-| Mapping | External Mapping Provider | Maps and walking directions |
-| Notifications | Push Notification Provider | Journey alerts |
+The following table summarizes MatLink's approved
+architectural foundation.
 
-These decisions are proposed and may be refined after technical evaluation.
+| Area | Selected Technology | Status |
+|---|---|---|
+| Passenger application | Flutter and Dart | Approved |
+| Administrative frontend | React, TypeScript and Vite | Approved |
+| Backend | Go with Chi | Approved |
+| API | REST/JSON | Approved |
+| Database | PostgreSQL and PostGIS | Approved |
+| Database access | pgx | Approved |
+| Database migrations | Goose | Approved |
+| Architecture | Modular monolith | Approved |
+| State management | Riverpod | Approved |
+| Mobile navigation | GoRouter with typed routes | Approved |
+| Routing | Dijkstra and multi-criteria ranking | Approved |
+| Authentication | Custom Go authentication | Approved |
+| Authorization | RBAC and resource ownership | Approved |
+| Administrator security | MFA | Approved |
+| Local storage | Drift and SQLite | Approved |
+| Credential storage | Flutter Secure Storage | Approved |
+| Preferences | SharedPreferences | Approved |
+| Containerization | Docker | Approved |
+| Local development | Docker Compose | Approved |
+| CI/CD | GitHub Actions | Approved |
+| Mapping foundation | MapLibre and OpenStreetMap | Conditional |
+| Temporary hosting | Render and Neon | Conditional |
+| Permanent hosting | Deferred until pilot preparation | Pending |
+| Journey notifications | On-device local notifications | MVP baseline |
+
+Section 16.22 contains the authoritative technical
+decision register, including implementation requirements,
+alternatives, rationale, trade-offs and outstanding
+validations.
+
+Conditional decisions require validation before adoption.
+
+Remote push notifications are outside the initial
+MVP scope.
 
 ---
 
@@ -777,7 +811,6 @@ Repository Adapters    Provider Adapters
 PostgreSQL/PostGIS     External Services
                        Maps / Geocoding
                        Walking Directions
-                       Push Notifications
 ```
 
 Device GPS operates within the mobile application.
@@ -796,8 +829,17 @@ layered architecture separating:
 - Domain models and business rules.
 - Data access and integrations.
 
-Riverpod is proposed for state management and
-dependency injection, subject to evaluation.
+Riverpod is approved for state management and
+dependency injection, as specified in TD-04.
+
+GoRouter with go_router_builder is approved for typed
+navigation, authentication redirects, nested routes,
+deep links, and active journey navigation under TD-05.
+
+Drift and SQLite shall provide structured local storage.
+Flutter Secure Storage shall protect authentication credentials.
+SharedPreferences shall retain non-sensitive preferences.
+These storage decisions are specified in TD-10.
 
 ### Proposed Directory Structure
 
@@ -852,6 +894,11 @@ localization planning.
 ## 16.4 Go Backend Architecture
 
 The backend shall separate four primary layers.
+
+Chi is approved as the HTTP router under TD-01.
+The backend shall use github.com/go-chi/chi/v5
+with standard net/http interfaces and middleware.
+Routes shall be organized by functional module.
 
 ### Transport Layer
 
@@ -941,7 +988,7 @@ shall be excluded from new recommendations.
 
 ### Pathfinding
 
-Dijkstra's algorithm is proposed for initial
+Dijkstra's algorithm is approved for initial
 shortest-path computation using non-negative
 edge costs.
 
@@ -1058,9 +1105,8 @@ Local notifications should be used where
 supported by device permissions and operating
 system restrictions.
 
-Push notifications may support server-generated
-updates but shall not be the sole mechanism
-for proximity-based guidance.
+Remote push notifications are outside the MVP scope.
+Journey alerts shall use on-device local notifications.
 
 ## 16.9 Transport Data Management
 
@@ -1118,17 +1164,23 @@ administration interface supporting:
 - Publication and deactivation.
 - Administrative audit records.
 
-A lightweight web interface is proposed.
+A separate administrative web application is approved.
 
-The administration frontend framework remains
-undecided.
+React, TypeScript and Vite shall be used under TD-08.
+The administrative application shall operate as a
+single-page application consuming the Go REST API.
+
+Authorization shall be enforced by the backend.
+Supporting frontend libraries remain subject to validation.
 
 ## 16.11 Database Architecture
 
 The backend shall use parameterized SQL queries.
 
-The pgx PostgreSQL driver is proposed for
+The pgx PostgreSQL driver is approved for
 database connectivity and connection pooling.
+The backend shall use pgxpool and direct SQL under TD-02.
+An ORM is not required for the MVP.
 
 Transactions shall protect related operations
 that must succeed or fail together.
@@ -1148,6 +1200,10 @@ as actual walking distances.
 
 Database changes shall use versioned and
 reproducible migrations.
+Goose is approved under TD-03 for version-controlled
+SQL migrations using github.com/pressly/goose/v3.
+Migrations shall be transactional where supported
+and validated before deployment.
 
 Production backups shall be automated,
 encrypted, and access controlled.
@@ -1190,7 +1246,7 @@ Provider selection shall consider Kenyan
 coverage, local place-name accuracy, walking
 route quality, pricing, privacy, and licensing.
 
-The mapping provider remains undecided.
+MapLibre and OpenStreetMap are conditionally approved under TD-06. Specific tile, geocoding and walking direction providers remain subject to validation.
 
 ## 16.13 API Architecture
 
@@ -1237,17 +1293,17 @@ rate limits and abuse controls.
 Protected operations shall enforce backend
 authentication and authorization.
 
-Short-lived access tokens and securely managed
-refresh tokens are proposed.
+Authentication shall use short-lived JWT access tokens
+and opaque rotating refresh tokens under TD-12.
 
-Token expiration, rotation, and session
-revocation shall be supported where applicable.
+Refresh token rotation, hashed token storage, reuse
+detection and session-family revocation are required.
 
-Passwords shall use an appropriate password
-hashing algorithm such as Argon2id.
+Passwords shall be hashed using Argon2id with unique
+salts and validated security parameters.
 
-Administrative accounts shall receive stronger
-authentication controls.
+Administrative accounts shall require multi-factor
+authentication (MFA).
 
 Resource ownership shall be checked before
 accessing personal information.
@@ -1294,6 +1350,22 @@ location information shall not appear in logs.
 
 ## 16.16 Offline and Connectivity Architecture
 
+Under TD-10, local persistence shall use:
+
+- Drift and SQLite for structured cached data.
+- Flutter Secure Storage for authentication credentials.
+- SharedPreferences for non-sensitive settings.
+
+Local storage shall support eligible guest journey data,
+saved places, cached active journey instructions,
+and pending synchronization operations.
+
+Account isolation, cache expiration, data deletion,
+and synchronization conflict handling are required.
+
+PostgreSQL remains the central authoritative database
+for registered accounts and transport records.
+
 The application should retain permitted
 information required for an active journey.
 
@@ -1313,7 +1385,7 @@ required routing services are unavailable.
 
 ## 16.17 Development and Deployment
 
-Docker Compose is proposed for local backend
+Docker Compose is approved for local backend
 and PostgreSQL/PostGIS development.
 
 Development, testing, and production environments
@@ -1332,13 +1404,13 @@ The production environment should include:
 The backend shall expose appropriate liveness
 and readiness checks.
 
-The hosting provider remains undecided.
+Render and Neon are conditionally approved for temporary hosting under TD-09. Permanent production hosting remains deferred until pilot preparation.
 
 Kubernetes is not required for the MVP.
 
 ## 16.18 Continuous Integration and Deployment
 
-GitHub Actions is proposed for CI automation.
+GitHub Actions is approved for CI/CD under TD-11.
 
 The pipeline shall include:
 
@@ -1456,30 +1528,335 @@ locations rather than fabricate route results.
 
 ## 16.22 Architectural Decision Register
 
-| Area | Proposed Decision |
+### 16.22.1 Decision Governance
+
+The twelve core technical decisions were approved
+on 28 December 2026.
+
+Approved decisions shall guide implementation.
+Conditional decisions require documented validation.
+
+This register takes precedence over conflicting
+earlier technology descriptions.
+
+### 16.22.2 Approved Technology Baseline
+
+| Area | Technology |
 |---|---|
-| Mobile | Flutter |
+| Passenger application | Flutter and Dart |
+| Administrative application | React, TypeScript and Vite |
 | Backend | Go |
 | Architecture | Modular monolith |
-| Database | PostgreSQL |
-| Spatial queries | PostGIS |
 | API | REST/JSON |
-| State management | Riverpod |
-| Database driver | pgx |
-| Initial pathfinding | Dijkstra |
-| Password hashing | Argon2id |
+| Primary database | PostgreSQL |
+| Geospatial processing | PostGIS |
 | Containerization | Docker |
-| Local development | Docker Compose |
-| CI/CD | GitHub Actions |
-| Administration | Lightweight secured web interface |
-| Mapping provider | Pending evaluation |
-| Hosting provider | Pending evaluation |
+| Local orchestration | Docker Compose |
 
-Significant decisions shall record their context,
-alternatives, benefits, trade-offs, and status.
+### 16.22.3 TD-01: HTTP Router
 
-Proposed libraries and providers shall be
-evaluated before implementation commitments.
+Status: APPROVED
+
+Decision: Chi.
+
+Alternatives: Gin, Echo, Fiber, standard library routing.
+
+Rationale: Lightweight routing and net/http compatibility.
+
+Requirements:
+- Use github.com/go-chi/chi/v5.
+- Implement modular routes and middleware.
+- Centralize error handling and request identification.
+
+Trade-off: Explicit middleware configuration.
+
+### 16.22.4 TD-02: Database Driver
+
+Status: APPROVED
+
+Decision: pgx with pgxpool and direct SQL.
+
+Alternatives: lib/pq and ORM-based access.
+
+Rationale: PostgreSQL-specific capabilities and control.
+
+Requirements:
+- Use github.com/jackc/pgx/v5.
+- Use parameterized queries and transactions.
+- Configure connection pooling and query timeouts.
+- Support PostgreSQL and PostGIS.
+
+Trade-off: Explicit SQL and mapping maintenance.
+
+### 16.22.5 TD-03: Database Migrations
+
+Status: APPROVED
+
+Decision: Goose.
+
+Alternatives: golang-migrate and Atlas.
+
+Rationale: Reproducible, version-controlled SQL migrations.
+
+Requirements:
+- Use github.com/pressly/goose/v3.
+- Maintain ordered SQL migrations.
+- Validate migrations before deployment.
+- Document irreversible changes and recovery procedures.
+
+Trade-off: Migration safety requires deliberate management.
+
+### 16.22.6 TD-04: Flutter State Management
+
+Status: APPROVED
+
+Decision: Riverpod.
+
+Alternatives: Provider, BLoC and GetX.
+
+Rationale: Reactive state and dependency injection.
+
+Requirements:
+- Use flutter_riverpod.
+- Organize providers by feature.
+- Separate presentation and business logic.
+- Handle asynchronous state and account isolation.
+
+Trade-off: Provider lifecycle management.
+
+### 16.22.7 TD-05: Flutter Navigation
+
+Status: APPROVED
+
+Decision: GoRouter with go_router_builder.
+
+Alternatives: AutoRoute and Flutter Navigator.
+
+Rationale: Declarative, type-safe navigation.
+
+Requirements:
+- Support nested navigation and deep links.
+- Integrate authentication redirects.
+- Support guest and active journey navigation.
+- Configure build_runner for route generation.
+
+Trade-off: Typed routes introduce code generation.
+
+### 16.22.8 TD-06: Mapping Foundation
+
+Status: CONDITIONALLY APPROVED
+
+Decision: MapLibre and OpenStreetMap.
+
+Alternatives: Google Maps Platform and Mapbox.
+
+Rationale: Customization and reduced vendor dependence.
+
+Requirements:
+- Maintain geographic provider abstractions.
+- Preserve required attribution.
+- Validate Kenyan geographic coverage.
+- Validate search and walking direction accuracy.
+- Validate licensing, caching, quotas and costs.
+- Select appropriate map tile infrastructure.
+
+Outstanding:
+Tile hosting, geocoding, walking directions,
+MapLibre integration and offline map feasibility.
+
+Public OSM tiles and public Nominatim shall not
+be assumed to provide unrestricted production access.
+
+Trade-off: Separate geographic service integrations.
+
+### 16.22.9 TD-07: Routing Algorithm
+
+Status: APPROVED
+
+Decision: Dijkstra with a directed weighted graph
+and multi-criteria route ranking.
+
+Alternatives: A* and specialized transit algorithms.
+
+Rationale: Reliable non-negative shortest-path baseline.
+
+Requirements:
+- Preserve directional route-stage occurrences.
+- Represent walking, boarding, riding and alighting.
+- Enforce walking, transfer and accessibility constraints.
+- Generate bounded alternative journey candidates.
+- Rank candidates according to passenger preferences.
+- Represent unknown fares without treating them as zero.
+- Exclude operationally restricted transport records.
+- Use validated in-memory versioned graph snapshots.
+
+Standard Dijkstra shall be supplemented by appropriate
+search-state representation and constraint handling.
+
+Trade-off: Constrained search and graph memory complexity.
+
+A* may be evaluated after performance testing.
+
+### 16.22.10 TD-08: Administrative Frontend
+
+Status: APPROVED
+
+Decision: React, TypeScript and Vite.
+
+Alternatives: Next.js, Vue and Flutter Web.
+
+Rationale: Mature browser-based administration ecosystem.
+
+Requirements:
+- Implement a single-page application.
+- Communicate through the Go REST API.
+- Support accessible forms and data tables.
+- Support transport management and verification.
+- Enforce authorization through the backend.
+
+Supporting libraries remain subject to validation.
+
+The passenger application remains Flutter and Dart.
+
+Trade-off: Two frontend technology ecosystems.
+
+### 16.22.11 TD-09: Temporary Hosting
+
+Status: CONDITIONALLY APPROVED
+
+Decision: Render and Neon for temporary free hosting.
+
+Alternatives: DigitalOcean, AWS, Google Cloud,
+Hetzner and Vercel-based combinations.
+
+Rationale: Minimize initial development expenditure.
+
+Requirements:
+- Host the admin frontend on Render Static Sites.
+- Host the Go backend on Render.
+- Host PostgreSQL on Neon.
+- Use Docker Compose for local development.
+- Target zero initial recurring hosting expenditure.
+- Validate free-tier eligibility and usage limits.
+- Validate PostGIS compatibility.
+- Validate latency, memory and database connectivity.
+- Maintain Docker and PostgreSQL portability.
+- Protect secrets and test data.
+- Establish database export and recovery procedures.
+
+Free infrastructure is not production-ready.
+
+Permanent hosting is deferred until pilot preparation.
+
+Trade-off: Cold starts, resource and availability limits.
+
+### 16.22.12 TD-10: Mobile Local Storage
+
+Status: APPROVED
+
+Decision: Drift, SQLite, Flutter Secure Storage
+and SharedPreferences.
+
+Alternatives: sqflite, Hive and key-value-only storage.
+
+Rationale: Structured offline persistence.
+
+Requirements:
+- Use Drift and SQLite for structured local data.
+- Cache active journey instructions.
+- Maintain local schema migrations.
+- Persist eligible synchronization operations.
+- Store credentials using Flutter Secure Storage.
+- Use SharedPreferences for non-sensitive settings.
+- Enforce account isolation and cache expiration.
+- Support data deletion and conflict resolution.
+
+PostgreSQL remains the central authoritative database
+for registered accounts and transport records.
+
+Full offline route planning is not guaranteed.
+
+Trade-off: Synchronization and local data protection.
+
+### 16.22.13 TD-11: CI/CD
+
+Status: APPROVED
+
+Decision: GitHub Actions.
+
+Alternatives: GitLab CI/CD, Jenkins and CircleCI.
+
+Rationale: Native integration with the repository.
+
+Requirements:
+- Automate formatting and static analysis.
+- Automate backend and frontend testing.
+- Validate database migrations.
+- Validate application and Docker builds.
+- Perform vulnerability and secret scanning.
+- Protect deployment credentials.
+- Restrict untrusted workflow access to secrets.
+- Require controlled production release approval.
+
+Trade-off: Workflow maintenance and runner limits.
+
+### 16.22.14 TD-12: Authentication and Authorization
+
+Status: APPROVED
+
+Decision: Custom Go authentication using JWT access
+tokens, opaque rotating refresh tokens, Argon2id,
+RBAC, resource ownership checks and administrator MFA.
+
+Alternatives: Firebase Auth, Supabase Auth and Auth0.
+
+Rationale: Identity and session management control.
+
+Requirements:
+- Use established cryptographic libraries.
+- Hash passwords using Argon2id and unique salts.
+- Validate JWT signatures, expiry, issuer and audience.
+- Restrict accepted signing algorithms.
+- Generate cryptographically random refresh tokens.
+- Store refresh token hashes in PostgreSQL.
+- Rotate refresh tokens and detect reuse.
+- Revoke compromised session families.
+- Enforce RBAC and resource ownership.
+- Apply authentication rate limiting.
+- Require administrator MFA.
+- Protect browser sessions against XSS and CSRF.
+- Use Secure and HttpOnly cookies where appropriate.
+- Enforce HTTPS/TLS.
+- Support session revocation and account deletion.
+- Preserve guest access to public journey planning.
+
+Proposed token lifetimes:
+- Access token: 15 minutes.
+- Refresh token: 30 days.
+
+Token lifetimes, signing algorithms, Argon2id parameters,
+MFA mechanisms and revocation policies require validation.
+
+Trade-off: Increased security maintenance obligations.
+
+### 16.22.15 Outstanding Technical Validations
+
+- Dependency and runtime versions.
+- PostgreSQL and PostGIS hosting compatibility.
+- Geographic service providers.
+- Pilot-town geographic coverage.
+- Routing performance and memory requirements.
+- Temporary hosting resource limits.
+- Permanent production infrastructure.
+- Administrative supporting libraries.
+- Authentication security parameters.
+- Administrator MFA implementation.
+- Offline map licensing and feasibility.
+- Monitoring and alert thresholds.
+- Backup and disaster recovery validation.
+
+Core technical approval does not constitute
+production release authorization.
 
 ## 16.23 Architectural Risks
 
