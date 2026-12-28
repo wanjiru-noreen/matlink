@@ -1,14 +1,20 @@
 # MatLink User Flows
 
+**Document Version:** 1.1
+**Project:** MatLink
+**Document Type:** User Flow Specification
+**Status:** Revised Draft
+**Target Release:** MVP
+
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-This document describes the main user journeys and interactions within MatLink. It explains how users move through the application to discover matatu stages, plan journeys, navigate routes, and receive travel guidance.
+This document defines the passenger, guest, data contributor and administrator workflows within MatLink. It describes user actions, system responses, decision points, alternative paths and recovery behaviour across the complete public transport navigation experience.
 
 ### 1.2 Scope
 
-The document covers passenger interactions, common system responses, exceptional situations, and basic administrative workflows.
+The document covers authentication, guest access, geographic coverage, location discovery, destination selection, matatu stage discovery, journey planning, fare estimation, active navigation, transfers, journey recalculation, offline continuity, saved places, notifications, account management and administrative transport data governance.
 
 ---
 
@@ -385,3 +391,5414 @@ MatLink's user flows are designed around the complete passenger experience, from
 The application should reduce uncertainty by providing clear stage discovery, route planning, fare estimates, walking directions, transfer guidance, and alighting instructions.
 
 The most important experience is ensuring that a passenger who does not know the town or its matatu routes can still complete their journey confidently.
+---
+
+## 8. Revised User Flow Specification
+
+This section defines the revised user flows for
+MatLink document version 1.1.
+
+Where a revised workflow explicitly replaces an
+earlier workflow, the revised workflow takes
+precedence.
+
+## 8.1 User Flow Objectives
+
+MatLink user flows must:
+
+- Reduce uncertainty when using public transport.
+- Support passengers unfamiliar with local matatu routes.
+- Allow journey planning without mandatory registration.
+- Provide clear boarding, transfer and alighting guidance.
+- Communicate fare estimates and their limitations.
+- Support passengers with accessibility requirements.
+- Provide alternatives when GPS or internet access fails.
+- Preserve passenger control over navigation decisions.
+- Protect passenger privacy.
+- Support controlled transport data management.
+
+## 8.2 Target User Categories
+
+| User Category | Primary Objective |
+|---|---|
+| Guest passenger | Discover and navigate public transport without an account |
+| Registered passenger | Plan journeys and manage persistent personal information |
+| Data contributor | Submit transport information and corrections |
+| Administrator | Review, verify, publish and manage transport information |
+
+Guest access is an unauthenticated access mode,
+not an account role.
+
+## 8.3 User Flow Specification Standards
+
+Each major workflow should identify:
+
+- Flow identifier.
+- User category.
+- User objective.
+- Entry point.
+- Preconditions.
+- Primary interaction sequence.
+- System responses.
+- Alternative paths.
+- Failure and recovery paths.
+- Completion outcome.
+- Applicable API dependencies.
+
+Workflows must describe user behaviour without
+unnecessarily duplicating database schemas or
+API request and response definitions.
+
+## 8.4 MVP User Experience Boundaries
+
+The initial MatLink experience focuses on
+matatu discovery and public transport navigation
+within supported geographic areas in Kenya.
+
+The MVP does not require:
+
+- Digital fare payments.
+- Transport ticket purchases.
+- Matatu reservations.
+- Ride-hailing services.
+- Continuous fleet tracking.
+- Guaranteed vehicle arrival times.
+- Guaranteed fare prices.
+- Nationwide transport coverage.
+
+Passengers must understand the distinction
+between estimated transport guidance and
+confirmed real-world transport availability.
+
+## 8.5 Cross-Document Alignment
+
+User flows must remain consistent with:
+
+- requirements.docs
+- architecture.docs
+- database-design.docs
+- api-specification.docs
+- ui-ux-design.docs
+- development-roadmap.docs
+
+Outstanding technical decisions must not be
+presented as implemented application behaviour.
+
+User flows establish intended interactions.
+Implementation and usability testing are
+required to validate those interactions.
+
+## 8.6 User Roles and Access Boundaries
+
+| Capability | Guest | Passenger | Contributor | Administrator |
+|---|---|---|---|---|
+| Public transport discovery | Yes | Yes | Yes | Yes |
+| Route planning | Yes | Yes | Yes | Yes |
+| Device-local navigation | Yes | Yes | Yes | Yes |
+| Persistent passenger journeys | No | Yes | No | No |
+| Device-local saved places | Yes | Yes | Yes | Yes |
+| Account-synchronized saved places | No | Yes | No | No |
+| Submit transport corrections | No | No | Yes | No |
+| Review transport submissions | No | No | No | Yes |
+| Verify transport information | No | No | No | Yes |
+| Publish transport information | No | No | No | Yes |
+| Manage routing graphs | No | No | No | Yes |
+| Access administrative audit records | No | No | No | Yes |
+
+Administrative and contributor permissions must
+follow the approved backend authorization rules.
+
+Interface visibility does not replace server-side
+authorization.
+
+## 8.7 First-Time Application Launch
+
+**Flow ID:** UF-AUTH-01
+
+**Actor:** New passenger.
+
+**Entry point:** Mobile application launch.
+
+**Precondition:** Application installed.
+
+### Primary Flow
+
+1. User opens MatLink.
+2. Application displays its welcome experience.
+3. Application briefly introduces transport discovery,
+   journey planning and navigation.
+4. User chooses to continue as a guest, sign in
+   or create an account.
+5. Guest users proceed directly to the home screen.
+6. Authentication users proceed to the relevant form.
+7. Location permission is requested only when needed.
+
+### Alternative Paths
+
+- Returning users bypass unnecessary onboarding.
+- Users may continue without location permission.
+- Users may continue as guests without registration.
+- Unavailable network connectivity must not prevent
+  access to eligible cached functionality.
+
+**Outcome:** User reaches an appropriate application
+entry point without unnecessary access barriers.
+
+## 8.8 Guest Passenger Access
+
+**Flow ID:** UF-AUTH-02
+
+**Actor:** Unauthenticated passenger.
+
+**Entry point:** Continue as guest.
+
+### Primary Flow
+
+1. Passenger enters the home screen.
+2. Passenger selects an origin and destination.
+3. Application retrieves eligible journey options.
+4. Passenger selects a preferred journey.
+5. Application maintains navigation state locally.
+6. Passenger follows the journey guidance.
+7. Passenger completes or cancels the journey.
+
+### Guest Capabilities
+
+- Geographic coverage discovery.
+- Destination and stage discovery.
+- Route planning and comparison.
+- Fare estimation.
+- Device-local journey navigation.
+- Device-local saved places.
+- Local journey notifications.
+
+### Guest Limitations
+
+- No account-synchronized journey history.
+- No cross-device saved place synchronization.
+- No authenticated passenger resource access.
+- No administrative or contributor permissions.
+
+### Registration Boundary
+
+Registration prompts must not interrupt or block
+essential guest journey planning and navigation.
+
+Guest information must not be automatically uploaded
+when the passenger subsequently creates an account.
+
+**Outcome:** Passenger can complete the core MatLink
+experience without mandatory authentication.
+
+**API dependencies:** Public discovery, route planning
+and fare estimation endpoints.
+
+## 8.9 Passenger Account Registration
+
+**Flow ID:** UF-AUTH-03
+
+**Actor:** Guest or new passenger.
+
+**Entry point:** Create account.
+
+### Primary Flow
+
+1. Passenger opens the registration form.
+2. Passenger enters full name, email and password.
+3. Application presents applicable privacy information.
+4. Passenger submits the registration request.
+5. Backend validates the submitted information.
+6. Backend creates a PASSENGER account.
+7. Application confirms successful registration.
+8. Passenger proceeds to sign in.
+
+### Alternative Paths
+
+- Invalid fields display actionable validation messages.
+- Existing account conflicts provide appropriate recovery.
+- Weak passwords require correction.
+- Network failures preserve eligible form information.
+- Passenger may cancel and continue as a guest.
+
+Passwords must not be retained in ordinary local
+storage or diagnostic logs.
+
+Email verification behaviour remains subject to
+the approved authentication implementation.
+
+**Outcome:** Passenger account is created without
+automatically establishing an authenticated session.
+
+**API dependency:** POST /auth/register.
+
+## 8.10 Passenger Login
+
+**Flow ID:** UF-AUTH-04
+
+**Actor:** Registered passenger.
+
+**Entry point:** Sign in.
+
+### Primary Flow
+
+1. Passenger enters email and password.
+2. Application submits authentication credentials.
+3. Backend validates the credentials and account status.
+4. Backend establishes an authenticated session.
+5. Application securely stores the returned tokens.
+6. Application retrieves the authorized account state.
+7. Passenger proceeds to the home screen.
+
+### Alternative Paths
+
+- Invalid credentials display a generic error.
+- Rate limiting displays appropriate retry guidance.
+- Unavailable authentication services permit guest access.
+- Deactivated accounts cannot establish sessions.
+- Password recovery is offered only when implemented
+  through an approved secure recovery workflow.
+
+### Navigation Continuity
+
+Where practical, authentication should preserve the
+passenger's current origin, destination and planning
+preferences.
+
+Authentication must not silently restart an active
+guest journey or upload its private information.
+
+**Outcome:** Passenger gains authorized account access.
+
+**API dependencies:** POST /auth/login and GET /auth/me.
+
+## 8.11 Returning Passenger and Session Recovery
+
+**Flow ID:** UF-AUTH-05
+
+**Actor:** Previously authenticated passenger.
+
+**Entry point:** Application launch or protected request.
+
+### Primary Flow
+
+1. Application checks locally stored session information.
+2. A valid session permits authorized account access.
+3. An expired access token triggers token refresh.
+4. Backend validates and rotates the refresh token.
+5. Application securely replaces the stored tokens.
+6. The interrupted operation resumes where safe.
+
+### Alternative Paths
+
+- Revoked sessions require authentication again.
+- Invalid refresh credentials require authentication again.
+- Temporary network failure does not automatically
+  establish that the session has been revoked.
+- Eligible cached navigation remains available.
+- Passenger may continue with public guest functionality.
+
+Concurrent refresh attempts must be coordinated.
+
+Mutation requests must follow their applicable
+idempotency and state reconciliation requirements.
+
+**Outcome:** Valid sessions continue without unnecessary
+login interruptions.
+
+**API dependency:** POST /auth/refresh.
+
+## 8.12 Passenger Logout
+
+**Flow ID:** UF-AUTH-06
+
+**Actor:** Authenticated passenger.
+
+**Entry point:** Profile or account settings.
+
+### Primary Flow
+
+1. Passenger selects sign out.
+2. Application checks for active journeys and pending
+   synchronization operations.
+3. Application explains relevant consequences.
+4. Passenger confirms logout.
+5. Backend revokes the applicable session.
+6. Application removes stored authentication credentials.
+7. Application clears or securely isolates private
+   account-specific information.
+8. Passenger returns to guest access.
+
+### Alternative Paths
+
+- Passenger cancels logout and retains the session.
+- Pending journey operations require appropriate
+  synchronization or explicit discard confirmation.
+- Offline logout clears local credentials and private
+  access without claiming confirmed server revocation.
+
+Logging out must not silently complete or cancel
+a persistent journey on the backend.
+
+Another account must not gain access to the previous
+passenger's private cached information.
+
+**Outcome:** Local authenticated access ends and the
+server session is revoked when successfully confirmed.
+
+**API dependency:** POST /auth/logout.
+
+## 8.13 Account Switching
+
+**Flow ID:** UF-AUTH-07
+
+**Actor:** Registered passenger.
+
+### Primary Flow
+
+1. Passenger signs out of the current account.
+2. Application completes applicable local data cleanup.
+3. Passenger signs in using another account.
+4. Application retrieves the new account's authorized data.
+5. Application displays the appropriate account state.
+
+### Security Requirements
+
+- Saved places remain isolated by account.
+- Journey histories remain isolated by account.
+- Pending synchronization operations remain isolated.
+- Private cached information must not cross accounts.
+- Guest information must not be automatically merged.
+
+**Outcome:** The new account operates independently
+of the previous account.
+
+## 8.14 Data Contributor Authentication
+
+**Flow ID:** UF-AUTH-08
+
+**Actor:** Authorized data contributor.
+
+**Entry point:** Contributor interface.
+
+### Primary Flow
+
+1. Contributor opens the authorized interface.
+2. Contributor submits authentication credentials.
+3. Backend validates the account and assigned role.
+4. Application establishes the authorized session.
+5. Contributor accesses permitted submission workflows.
+
+### Access Restrictions
+
+Contributors may manage their authorized submissions
+but must not independently verify, publish or activate
+public transport information.
+
+Public passenger registration must not grant
+contributor privileges.
+
+**Outcome:** Contributor gains access only to
+authorized data contribution operations.
+
+## 8.15 Administrator Authentication
+
+**Flow ID:** UF-AUTH-09
+
+**Actor:** Authorized administrator.
+
+**Entry point:** Administrative interface.
+
+### Primary Flow
+
+1. Administrator opens the administration interface.
+2. Administrator enters authentication credentials.
+3. Backend validates credentials and account status.
+4. Required multi-factor authentication is completed.
+5. Backend validates administrative authorization.
+6. Administrator accesses the authorized dashboard.
+
+### Alternative Paths
+
+- Invalid credentials prevent access.
+- Missing required MFA assurance prevents access.
+- Revoked administrative sessions require authentication.
+- Unauthorized account roles cannot access protected
+  administrative resources.
+
+### Security Boundaries
+
+Sensitive administrative operations may require
+additional authentication confirmation.
+
+The precise MFA and browser session mechanisms
+remain outstanding implementation decisions.
+
+**Outcome:** Authorized administrator gains access
+to permitted transport management operations.
+
+## 8.16 Authentication User Experience Requirements
+
+The authentication experience must provide:
+
+- Clearly visible guest access.
+- Accessible form labels.
+- Understandable validation messages.
+- Password visibility controls.
+- Appropriate loading indicators.
+- Protection against duplicate submissions.
+- Clear authentication recovery options.
+- Accessible error announcements.
+- Appropriate session expiration messages.
+- Secure account switching.
+
+Authentication must not unnecessarily interrupt
+the passenger's primary transport navigation objective.
+
+## 8.17 Authentication Flow Acceptance Criteria
+
+UF-AUTH-AC-01:
+New passengers can access MatLink without registration.
+
+UF-AUTH-AC-02:
+Guest passengers can plan and navigate eligible journeys.
+
+UF-AUTH-AC-03:
+Location permission is requested contextually.
+
+UF-AUTH-AC-04:
+Registration creates a passenger account without granting
+administrative or contributor privileges.
+
+UF-AUTH-AC-05:
+Successful registration directs passengers to sign in.
+
+UF-AUTH-AC-06:
+Valid authentication establishes an authorized session.
+
+UF-AUTH-AC-07:
+Expired access tokens support controlled session recovery.
+
+UF-AUTH-AC-08:
+Revoked sessions cannot access protected resources.
+
+UF-AUTH-AC-09:
+Logout removes local authenticated access.
+
+UF-AUTH-AC-10:
+Account switching preserves private data isolation.
+
+UF-AUTH-AC-11:
+Guest information is not automatically uploaded into
+registered accounts.
+
+UF-AUTH-AC-12:
+Authentication service failures do not unnecessarily
+block eligible public transport functionality.
+
+UF-AUTH-AC-13:
+Contributors cannot independently publish transport data.
+
+UF-AUTH-AC-14:
+Administrative access enforces required authorization
+and multi-factor authentication.
+
+UF-AUTH-AC-15:
+Authentication interfaces support applicable
+accessibility requirements.
+
+
+## 8.18 Location and Destination Discovery Overview
+
+Location discovery must support both guest and
+authenticated passengers.
+
+Supported location selection methods include:
+
+- Current device location.
+- Manual destination search.
+- Map pin selection.
+- Recognized public places.
+- Recognized matatu stages.
+- Saved locations.
+
+Passengers must remain in control of their
+selected origin and destination.
+
+Automatic location detection must not be
+a mandatory requirement for journey planning.
+
+## 8.19 Home Screen Entry Flow
+
+**Flow ID:** UF-LOC-01
+
+**Actor:** Guest or registered passenger.
+
+**Entry point:** Home screen.
+
+### Primary Flow
+
+1. Passenger opens the home screen.
+2. Application displays the origin and destination fields.
+3. Application provides current location and manual
+   location selection options.
+4. Passenger selects a preferred location method.
+5. Application establishes the journey origin.
+6. Passenger proceeds to destination selection.
+
+### Alternative Paths
+
+- Passenger opens nearby stages.
+- Passenger selects a saved location.
+- Passenger resumes an eligible active journey.
+- Passenger changes a previously selected origin.
+
+**Outcome:** Passenger can begin transport discovery
+without unnecessary navigation steps.
+
+## 8.20 Location Permission Request
+
+**Flow ID:** UF-LOC-02
+
+**Actor:** Passenger requesting automatic location.
+
+### Primary Flow
+
+1. Passenger selects Use Current Location.
+2. Application checks existing location permissions.
+3. Application explains why location access is needed.
+4. Operating system presents the permission request
+   where permission has not already been granted.
+5. Passenger grants the applicable permission.
+6. Application attempts to obtain the current location.
+
+### Alternative Paths
+
+- Permission denied: offer manual location selection.
+- Permission permanently denied: offer device settings
+  and manual location selection.
+- Approximate location granted: communicate relevant
+  accuracy limitations.
+- Location services disabled: offer manual selection
+  or applicable device settings.
+
+### Privacy Boundary
+
+The application must not repeatedly request denied
+permissions without an appropriate user action.
+
+Background location permission must not be required
+for ordinary destination discovery.
+
+**Outcome:** Location access is established or an
+appropriate manual alternative is provided.
+
+## 8.21 Automatic Current Location Detection
+
+**Flow ID:** UF-LOC-03
+
+**Precondition:** Applicable location permission granted.
+
+### Primary Flow
+
+1. Application requests a current device location.
+2. Application displays a bounded loading state.
+3. Device returns coordinates and available accuracy data.
+4. Application evaluates location accuracy and freshness.
+5. Application displays the detected location on the map.
+6. Application displays a recognized area or place name
+   where reliable information is available.
+7. Passenger confirms or adjusts the detected location.
+8. Application checks geographic coverage.
+
+### Alternative Paths
+
+- GPS timeout: offer retry or manual selection.
+- Inaccurate location: display an accuracy warning.
+- Stale location: identify it as last known rather
+  than current.
+- Place name unavailable: retain the valid coordinates
+  and allow map-based confirmation.
+
+**Outcome:** A passenger-confirmed origin is established.
+
+**API dependency:** GET /locations/coverage.
+
+## 8.22 Manual Origin Selection
+
+**Flow ID:** UF-LOC-04
+
+**Entry point:** Origin selection field.
+
+### Primary Flow
+
+1. Passenger selects the origin field.
+2. Application displays the location search interface.
+3. Passenger enters a place or stage name.
+4. Application displays eligible matching results.
+5. Passenger reviews the location details.
+6. Passenger selects the intended origin.
+7. Application displays the selected location.
+8. Passenger confirms the origin.
+9. Application evaluates geographic coverage.
+
+### Alternative Paths
+
+- Passenger selects a location directly on the map.
+- Passenger selects an eligible saved location.
+- Passenger chooses another search area.
+- Passenger refines an ambiguous search query.
+
+**Outcome:** A valid origin is selected without GPS.
+
+**API dependencies:**
+
+- GET /places/search
+- GET /places/{place_id}
+- GET /stages
+- GET /stages/{stage_id}
+- GET /locations/coverage
+
+## 8.23 Map Pin Location Selection
+
+**Flow ID:** UF-LOC-05
+
+**Entry point:** Origin or destination selection.
+
+### Primary Flow
+
+1. Passenger opens the map selection interface.
+2. Passenger moves the map or selects a map point.
+3. Application displays the selected coordinates.
+4. Application resolves a location name where available.
+5. Passenger reviews the selected position.
+6. Passenger confirms the map pin.
+7. Application assigns the location to the relevant field.
+8. Application evaluates geographic coverage.
+
+### Alternative Paths
+
+- Mapping service unavailable: offer text-based search.
+- Location name unavailable: allow coordinate-based
+  confirmation where supported.
+- Invalid coordinates: prevent confirmation and request
+  another location.
+
+### Accessibility
+
+Map gestures must not be the exclusive method
+of selecting a location.
+
+**Outcome:** Passenger establishes a confirmed
+map-based origin or destination.
+
+## 8.24 Geographic Coverage Discovery
+
+**Flow ID:** UF-LOC-06
+
+**Precondition:** Valid location coordinates available.
+
+### Primary Flow
+
+1. Application submits the selected location for
+   geographic coverage evaluation.
+2. Backend determines the applicable coverage status.
+3. Application displays the relevant availability state.
+4. Passenger continues with eligible functionality.
+
+### Coverage States
+
+| Status | Passenger Experience |
+|---|---|
+| SUPPORTED | Continue with available transport discovery and planning |
+| LIMITED | Explain available features and data limitations |
+| UNSUPPORTED | Explain that the area is not currently covered |
+| TEMPORARILY_UNAVAILABLE | Explain the temporary interruption and offer retry |
+
+### Coverage Rules
+
+- Coverage must be evaluated for the origin and
+  destination where applicable.
+- Supported coverage does not guarantee a suitable route.
+- Limited coverage must not imply complete transport data.
+- Unsupported coverage must remain distinct from
+  a technical coverage service failure.
+- The application must not fabricate route information
+  outside supported transport datasets.
+
+**Outcome:** Passenger understands which transport
+features are available for the selected area.
+
+**API dependency:** GET /locations/coverage.
+
+## 8.25 Destination Search
+
+**Flow ID:** UF-LOC-07
+
+**Entry point:** Destination field.
+
+### Primary Flow
+
+1. Passenger selects the destination field.
+2. Application displays the search interface.
+3. Passenger enters a destination name.
+4. Application requests eligible matching places.
+5. Application displays matching destinations.
+6. Results include distinguishing information such
+   as area, category or address where available.
+7. Passenger selects the intended destination.
+8. Application displays the selected location.
+9. Passenger confirms the destination.
+10. Application evaluates applicable coverage.
+
+### Alternative Paths
+
+- Passenger selects a saved destination.
+- Passenger selects a destination using the map.
+- Passenger searches for a recognized matatu stage.
+- Passenger changes the search query.
+- Passenger selects a different supported area.
+
+### Search Behaviour
+
+The application should debounce search input and
+prevent outdated responses from replacing newer
+search results.
+
+**Outcome:** A confirmed journey destination
+is established.
+
+**API dependencies:**
+
+- GET /places/search
+- GET /places/{place_id}
+- GET /locations/coverage
+
+## 8.26 Ambiguous Destination Search
+
+**Flow ID:** UF-LOC-08
+
+**Trigger:** Multiple destinations have similar names.
+
+### Primary Flow
+
+1. Application displays matching destinations.
+2. Each result includes available distinguishing details.
+3. Passenger compares the results.
+4. Passenger selects the intended destination.
+5. Application displays the selected position.
+6. Passenger confirms or returns to search.
+
+### Distinguishing Information
+
+- Town or geographic area.
+- Place category.
+- Address or landmark.
+- Distance from the selected origin, where available.
+- Map position.
+
+Straight-line distance must not be presented
+as confirmed walking distance.
+
+The application must not automatically select
+an ambiguous destination without passenger confirmation.
+
+**Outcome:** Passenger selects the intended destination
+rather than an incorrect similarly named location.
+
+## 8.27 No Search Results and Search Recovery
+
+**Flow ID:** UF-LOC-09
+
+### No Matching Results
+
+1. Passenger submits a valid search query.
+2. Backend returns an empty result.
+3. Application explains that no matching place was found.
+4. Passenger may refine the query, change the search
+   area or select a location on the map.
+
+### Technical Search Failure
+
+1. Application cannot complete the search.
+2. Application identifies the temporary failure.
+3. Existing search input remains available.
+4. Passenger may retry or use an eligible alternative.
+
+### Required Distinction
+
+An empty successful search must not be presented
+as a technical failure.
+
+A failed search must not be presented as proof
+that the requested destination does not exist.
+
+**Outcome:** Passenger receives an appropriate
+recovery path.
+
+## 8.28 Nearby Public Place Discovery
+
+**Flow ID:** UF-LOC-10
+
+**Precondition:** Valid selected location.
+
+### Primary Flow
+
+1. Passenger opens nearby place discovery.
+2. Application requests eligible nearby places.
+3. Application displays results on a map or list.
+4. Passenger may filter available place categories.
+5. Passenger selects a place.
+6. Application displays available place details.
+7. Passenger may use the place as an origin,
+   destination or saved location.
+
+### Alternative Paths
+
+- No nearby places: offer a different search area.
+- Network failure: retain eligible cached information.
+- Unavailable place reference: request another selection.
+
+**API dependencies:**
+
+- GET /locations/nearby-places
+- GET /places/{place_id}
+
+## 8.29 Origin and Destination Confirmation
+
+**Flow ID:** UF-LOC-11
+
+### Primary Flow
+
+1. Passenger reviews the selected origin.
+2. Passenger reviews the selected destination.
+3. Application validates both location references.
+4. Application checks applicable geographic coverage.
+5. Passenger may adjust either location.
+6. Passenger confirms the journey planning inputs.
+7. Application enables the route planning action.
+
+### Alternative Paths
+
+- Missing origin: request origin selection.
+- Missing destination: request destination selection.
+- Unsupported coverage: explain available alternatives.
+- Temporary coverage failure: offer retry.
+- Identical origin and destination: explain that
+  no travel may be necessary and allow correction.
+
+### Data Preservation
+
+Returning to location selection must preserve
+the other confirmed location and applicable
+journey planning preferences.
+
+**Outcome:** Validated planning inputs are ready
+for the route planning workflow.
+
+## 8.30 Location Discovery Privacy and Accessibility
+
+Location discovery interfaces must provide:
+
+- Clearly labelled origin and destination fields.
+- Accessible current location controls.
+- Text-based alternatives to map gestures.
+- Screen reader-compatible search results.
+- Understandable location accuracy warnings.
+- Accessible loading and error announcements.
+- Clear geographic coverage explanations.
+- Manual location selection without GPS.
+- Appropriate touch target sizes.
+- Non-colour-only availability indicators.
+
+Precise passenger location information must
+not be unnecessarily persisted or exposed.
+
+Location permission denial must not prevent
+eligible manual transport discovery.
+
+## 8.31 Location Discovery State Register
+
+| Interface State | Required Behaviour |
+|---|---|
+| INITIAL | Display available location selection methods |
+| LOCATING | Display bounded loading and cancellation where applicable |
+| LOCATION_DETECTED | Display detected location for confirmation |
+| LOW_ACCURACY | Display warning and adjustment options |
+| PERMISSION_DENIED | Offer manual location selection |
+| SEARCHING | Display search progress |
+| RESULTS_AVAILABLE | Display selectable results |
+| NO_RESULTS | Offer search recovery alternatives |
+| COVERAGE_LIMITED | Explain applicable feature limitations |
+| COVERAGE_UNSUPPORTED | Explain unavailable geographic coverage |
+| SERVICE_UNAVAILABLE | Offer appropriate retry or fallback |
+| LOCATION_CONFIRMED | Preserve confirmed location |
+| OFFLINE | Display eligible cached data and limitations |
+
+These are proposed interface states.
+
+They do not establish new backend database
+enumerations or API response codes.
+
+## 8.32 Location Discovery Acceptance Criteria
+
+UF-LOC-AC-01:
+Passengers can select an origin without authentication.
+
+UF-LOC-AC-02:
+Location permission is requested contextually.
+
+UF-LOC-AC-03:
+Permission denial permits manual location selection.
+
+UF-LOC-AC-04:
+GPS failure provides an appropriate recovery path.
+
+UF-LOC-AC-05:
+Inaccurate locations can be adjusted before confirmation.
+
+UF-LOC-AC-06:
+Last known locations are distinguishable from current locations.
+
+UF-LOC-AC-07:
+Passengers can select origins through text-based search.
+
+UF-LOC-AC-08:
+Passengers can select destinations through text-based search.
+
+UF-LOC-AC-09:
+Map-based location selection supports passenger confirmation.
+
+UF-LOC-AC-10:
+Map gestures are not mandatory for location selection.
+
+UF-LOC-AC-11:
+Supported geographic coverage permits eligible discovery.
+
+UF-LOC-AC-12:
+Limited coverage communicates applicable limitations.
+
+UF-LOC-AC-13:
+Unsupported coverage remains distinguishable from service failure.
+
+UF-LOC-AC-14:
+Ambiguous destinations require appropriate passenger selection.
+
+UF-LOC-AC-15:
+Empty search results provide actionable recovery options.
+
+UF-LOC-AC-16:
+Technical search failures preserve eligible search input.
+
+UF-LOC-AC-17:
+Nearby place discovery supports map and list presentation.
+
+UF-LOC-AC-18:
+Straight-line distance is not represented as walking distance.
+
+UF-LOC-AC-19:
+Changing one location preserves the other confirmed location.
+
+UF-LOC-AC-20:
+Journey planning receives validated origin and destination inputs.
+
+UF-LOC-AC-21:
+Location discovery supports applicable accessibility requirements.
+
+UF-LOC-AC-22:
+Passenger location information follows approved privacy requirements.
+
+
+## 8.33 Stage Discovery and Journey Planning Overview
+
+Stage discovery and journey planning must support
+guest and registered passengers.
+
+The application must help passengers understand:
+
+- Where to board a matatu.
+- Which directional route to use.
+- Where to alight.
+- Whether transfers are necessary.
+- How much walking is required.
+- Estimated transport costs.
+- Estimated journey duration.
+- Available accessibility information.
+- Limitations of the available transport data.
+
+Passengers retain control over journey selection.
+
+## 8.34 Nearby Matatu Stage Discovery
+
+**Flow ID:** UF-PLAN-01
+
+**Actor:** Guest or registered passenger.
+
+**Entry point:** Home or Explore.
+
+**Precondition:** Valid selected location.
+
+### Primary Flow
+
+1. Passenger opens nearby stages.
+2. Application obtains the confirmed location.
+3. Application requests nearby eligible stages.
+4. Application displays results on a map and list.
+5. Passenger reviews stage names and distances.
+6. Passenger selects a stage.
+7. Application displays the stage details.
+
+### Alternative Paths
+
+- No nearby stages: offer another search area.
+- Unsupported coverage: explain the limitation.
+- Network failure: offer retry or eligible cached data.
+- Accessibility information unavailable: display UNKNOWN.
+
+Straight-line distances must be distinguished
+from pedestrian walking distances.
+
+**Outcome:** Passenger identifies a nearby stage.
+
+**API dependency:** GET /locations/nearby-stages.
+
+## 8.35 Matatu Stage Details
+
+**Flow ID:** UF-PLAN-02
+
+### Primary Flow
+
+1. Passenger selects a matatu stage.
+2. Application displays the stage name and location.
+3. Application displays available landmark descriptions.
+4. Application displays operational status.
+5. Application displays accessibility information.
+6. Application retrieves routes serving the stage.
+7. Passenger reviews available boarding instructions.
+8. Passenger selects a route or requests directions.
+
+### Information Requirements
+
+- Stage name.
+- Geographic location.
+- Nearby landmarks.
+- Operational availability.
+- Boarding instructions.
+- Accessibility information.
+- Transport data freshness.
+- Routes serving the stage.
+
+Closed or inactive stages must not be
+recommended for boarding.
+
+**API dependencies:**
+
+- GET /stages/{stage_id}
+- GET /stages/{stage_id}/routes
+
+## 8.36 Routes Serving a Matatu Stage
+
+**Flow ID:** UF-PLAN-03
+
+### Primary Flow
+
+1. Passenger opens the routes serving a stage.
+2. Application retrieves eligible route occurrences.
+3. Application displays route names and directions.
+4. Application distinguishes boarding eligibility
+   from alighting eligibility.
+5. Passenger selects a route.
+6. Application displays its ordered stage sequence.
+
+### Important Rules
+
+A route serving a physical stage does not
+necessarily permit boarding at that stage.
+
+Different directional route variants must
+remain distinguishable.
+
+Repeated occurrences of the same physical
+stage must not be treated as interchangeable.
+
+**API dependencies:**
+
+- GET /stages/{stage_id}/routes
+- GET /routes/{route_id}
+
+## 8.37 Matatu Route Exploration
+
+**Flow ID:** UF-PLAN-04
+
+**Entry point:** Explore or stage details.
+
+### Primary Flow
+
+1. Passenger opens available matatu routes.
+2. Application displays eligible routes.
+3. Passenger filters or searches available routes.
+4. Passenger selects a directional route variant.
+5. Application displays its ordered stage sequence.
+6. Passenger reviews boarding and alighting options.
+7. Passenger may use the route information
+   to initiate journey planning.
+
+### Alternative Paths
+
+- No matching routes: offer filter adjustment.
+- Route unavailable: explain its current status.
+- Incomplete route information: display limitations.
+
+Route exploration must not imply that a
+matatu is currently available at a stage.
+
+**API dependencies:**
+
+- GET /routes
+- GET /routes/{route_id}
+
+## 8.38 Journey Planning Preferences
+
+**Flow ID:** UF-PLAN-05
+
+### Available Preferences
+
+| Preference | Passenger Objective |
+|---|---|
+| BALANCED | Balance time, cost, walking and transfers |
+| FASTEST | Prioritize estimated journey duration |
+| LOWEST_FARE | Prioritize known fare estimates |
+| FEWEST_TRANSFERS | Reduce matatu transfers |
+| LEAST_WALKING | Reduce walking distance |
+
+### Additional Constraints
+
+Passengers may configure supported:
+
+- Maximum transfers.
+- Maximum walking distance.
+- Accessibility preferences.
+
+### Accessibility Preferences
+
+- NO_PREFERENCE
+- PREFER_ACCESSIBLE
+- REQUIRE_VERIFIED_ACCESSIBLE
+
+The application must explain the difference
+between accessibility preference and a strict
+verified accessibility requirement.
+
+### Primary Flow
+
+1. Passenger opens journey preferences.
+2. Application displays available options.
+3. Passenger selects preferred criteria.
+4. Application validates the selected constraints.
+5. Passenger confirms the preferences.
+6. Application applies them to journey planning.
+
+Default values must follow the approved
+API configuration.
+
+Strict constraints must not be silently relaxed.
+
+## 8.39 Journey Planning Request
+
+**Flow ID:** UF-PLAN-06
+
+**Preconditions:**
+
+- Origin confirmed.
+- Destination confirmed.
+- Applicable coverage evaluated.
+- Planning preferences validated.
+
+### Primary Flow
+
+1. Passenger selects Find Routes.
+2. Application submits the planning request.
+3. Application displays a loading state.
+4. Backend evaluates eligible transport connections.
+5. Backend generates suitable journey options.
+6. Application displays the planning outcome.
+7. Passenger reviews available recommendations.
+
+### Alternative Paths
+
+- Passenger cancels the loading operation.
+- Request times out: offer retry.
+- No eligible journey: display the relevant outcome.
+- Coverage unsupported: explain the limitation.
+- Constraints unsatisfied: offer preference adjustment.
+
+The application must preserve confirmed locations
+and preferences when planning fails.
+
+**API dependency:** POST /routes/plan.
+
+## 8.40 Journey Results Presentation
+
+**Flow ID:** UF-PLAN-07
+
+Each journey recommendation should display:
+
+- Journey type.
+- Estimated total duration.
+- Estimated fare range and fare status.
+- Number of matatu boardings.
+- Number of transfers.
+- Total walking distance.
+- Boarding and alighting stages.
+- Accessibility status.
+- Relevant warnings.
+
+### Journey Types
+
+- DIRECT_MATATU
+- MULTI_MATATU
+- WALKING_ONLY
+
+### Presentation Rules
+
+Walking and matatu segments must be
+visually distinguishable.
+
+Unknown estimates must not be displayed as zero.
+
+Recommendation labels must reflect available
+evidence and the approved ranking rules.
+
+A journey with incomplete fare information
+must not be misleadingly labelled cheapest.
+
+## 8.41 Comparing Journey Options
+
+**Flow ID:** UF-PLAN-08
+
+### Primary Flow
+
+1. Passenger reviews available recommendations.
+2. Application displays comparable journey information.
+3. Passenger evaluates duration, fare, transfers
+   and walking distance.
+4. Passenger reviews accessibility information.
+5. Passenger selects a preferred recommendation.
+6. Application opens the journey details.
+
+### Alternative Paths
+
+- Passenger changes planning preferences.
+- Passenger requests alternative recommendations.
+- Passenger changes origin or destination.
+- Passenger returns to the home screen.
+
+The application must communicate trade-offs
+without guaranteeing estimated outcomes.
+
+## 8.42 Direct Matatu Journey Selection
+
+**Flow ID:** UF-PLAN-09
+
+### Primary Flow
+
+1. Passenger selects a direct matatu recommendation.
+2. Application displays the boarding stage.
+3. Application displays the directional matatu route.
+4. Application displays the intended alighting stage.
+5. Application displays applicable walking segments.
+6. Application displays available fare and time estimates.
+7. Passenger reviews the complete journey.
+8. Passenger confirms the selected recommendation.
+
+### Journey Structure
+
+Origin
+  -> Walk to boarding stage, where required
+  -> Board recommended matatu
+  -> Travel to alighting stage
+  -> Walk to destination, where required
+  -> Destination
+
+A direct matatu journey contains one matatu
+boarding and no matatu transfers.
+
+## 8.43 Multi-Matatu Journey Selection
+
+**Flow ID:** UF-PLAN-10
+
+### Primary Flow
+
+1. Passenger selects a multi-matatu recommendation.
+2. Application displays the complete journey sequence.
+3. Passenger reviews the first boarding stage.
+4. Passenger reviews the first matatu route.
+5. Passenger reviews the transfer instructions.
+6. Passenger reviews subsequent matatu routes.
+7. Passenger reviews the final alighting stage.
+8. Passenger reviews the total estimated fare,
+   walking distance and duration.
+9. Passenger confirms the selected recommendation.
+
+### Example Journey Structure
+
+Origin
+  -> Walk to first boarding stage
+  -> Board Matatu A
+  -> Alight at transfer stage
+  -> Walk to next boarding stage, if required
+  -> Board Matatu B
+  -> Alight at final stage
+  -> Walk to destination
+  -> Destination
+
+Each matatu leg must identify its own
+directional route and boarding and alighting
+occurrences.
+
+The passenger must understand where one
+matatu leg ends and the next begins.
+
+## 8.44 Walking-Only Journey Selection
+
+**Flow ID:** UF-PLAN-11
+
+### Primary Flow
+
+1. Application returns an eligible walking-only option.
+2. Passenger reviews the walking distance.
+3. Passenger reviews the estimated walking duration.
+4. Application displays available walking directions.
+5. Passenger selects the walking recommendation.
+6. Passenger proceeds to navigation.
+
+### Rules
+
+- No matatu boarding is required.
+- No matatu transfer is required.
+- Estimated transport fare is zero.
+- Walking distance must respect applicable constraints.
+- Accessibility information must not be fabricated.
+
+Walking-only recommendations depend on
+available pedestrian routing information.
+
+## 8.45 Fare Estimate Interpretation
+
+**Flow ID:** UF-PLAN-12
+
+### Fare States
+
+| Status | Passenger Presentation |
+|---|---|
+| AVAILABLE | Display the complete estimated fare range |
+| PARTIAL | Display known subtotal and explain missing fares |
+| UNAVAILABLE | Explain that a fare estimate is unavailable |
+
+### Illustrative Examples
+
+Complete estimate:
+
+    Estimated fare: KES 80-120
+
+Partial estimate:
+
+    Known fare subtotal: KES 50-70
+    Additional matatu fare unavailable.
+
+Unavailable estimate:
+
+    Fare estimate unavailable.
+
+### Passenger Flow
+
+1. Passenger reviews the journey fare information.
+2. Application explains applicable uncertainty.
+3. Passenger may inspect individual matatu leg fares.
+4. Passenger may compare another recommendation.
+5. Passenger decides whether to proceed.
+
+Fare estimates must not be presented as
+confirmed prices or payment requests.
+
+Missing fares must not be treated as zero.
+
+**API dependency:** GET /fares/estimate,
+where individual fare retrieval is required.
+
+## 8.46 Journey Details and Route Breakdown
+
+**Flow ID:** UF-PLAN-13
+
+### Primary Flow
+
+1. Passenger opens a selected journey.
+2. Application displays the journey summary.
+3. Application displays the ordered journey legs.
+4. Passenger expands individual legs.
+5. Application displays relevant instructions.
+6. Passenger reviews warnings and limitations.
+7. Passenger returns to results or confirms navigation.
+
+### Walking Leg Information
+
+- Starting location.
+- Ending location.
+- Estimated distance.
+- Estimated duration.
+- Available walking instructions.
+
+### Matatu Leg Information
+
+- Directional route name.
+- Boarding stage.
+- Boarding instructions.
+- Alighting stage.
+- Estimated fare range.
+- Estimated duration.
+- Available accessibility information.
+
+The map and written instructions must
+represent the same selected journey.
+
+## 8.47 Alternative Journey Discovery
+
+**Flow ID:** UF-PLAN-14
+
+### Primary Flow
+
+1. Passenger requests alternative journeys.
+2. Application preserves the confirmed locations.
+3. Passenger optionally adjusts eligible preferences.
+4. Application requests alternative recommendations.
+5. Application displays available alternatives.
+6. Passenger compares the new options.
+7. Passenger selects a preferred journey.
+
+### Alternative Paths
+
+- No additional alternatives: explain the outcome.
+- Request failure: preserve previous eligible results.
+- Changed transport information: identify outdated results.
+
+The application must not silently replace
+a passenger-confirmed recommendation.
+
+**API dependency:** POST /routes/alternatives.
+
+## 8.48 Journey Planning Outcomes and Recovery
+
+**Flow ID:** UF-PLAN-15
+
+| Planning Status | Required Passenger Experience |
+|---|---|
+| OPTIONS_AVAILABLE | Display eligible recommendations |
+| NO_ROUTE_FOUND | Explain that no suitable route was found |
+| UNSUPPORTED_COVERAGE | Explain geographic limitations |
+| CONSTRAINTS_NOT_SATISFIED | Offer explicit preference adjustment |
+| INSUFFICIENT_TRANSPORT_DATA | Explain missing transport information |
+| SEARCH_INCOMPLETE | Explain that the search could not be completed fully |
+
+### Recovery Options
+
+Depending on the outcome, passengers may:
+
+- Change origin.
+- Change destination.
+- Adjust walking constraints.
+- Adjust transfer constraints.
+- Review accessibility preferences.
+- Retry the planning request.
+- Explore available stages.
+
+Technical failures must remain distinguishable
+from successful no-route outcomes.
+
+The application must not claim that no route
+exists when the search was incomplete.
+
+## 8.49 Journey Recommendation Expiration
+
+**Flow ID:** UF-PLAN-16
+
+### Primary Flow
+
+1. Passenger selects a journey recommendation.
+2. Application checks applicable recommendation validity.
+3. Valid recommendations proceed to confirmation.
+4. Expired recommendations require refreshed planning.
+5. Application preserves the original planning inputs.
+6. Passenger reviews the refreshed recommendations.
+7. Passenger confirms an eligible option.
+
+### Transport Information Changes
+
+If a stage closure, route restriction or material
+dataset change invalidates a recommendation,
+the application must explain the change.
+
+A replacement journey requires passenger confirmation.
+
+Recommendation validity follows the approved
+API contract and implementation configuration.
+
+## 8.50 Journey Selection Confirmation
+
+**Flow ID:** UF-PLAN-17
+
+### Primary Flow
+
+1. Passenger reviews the selected journey.
+2. Application displays fare and duration uncertainty.
+3. Application displays relevant accessibility warnings.
+4. Passenger selects Start Journey or the equivalent action.
+5. Application validates recommendation eligibility.
+6. Registered passengers create a persistent journey.
+7. Guest passengers establish device-local journey state.
+8. Application proceeds to active navigation.
+
+### Alternative Paths
+
+- Passenger returns to journey results.
+- Recommendation expired: refresh planning.
+- Journey creation fails: offer retry or recovery.
+- Existing active journey: offer appropriate resume
+  or cancellation options.
+
+Authentication must not be required solely
+to start an eligible guest journey.
+
+**API dependency:** POST /journeys for registered
+passengers.
+
+## 8.51 Stage Discovery and Planning Acceptance Criteria
+
+UF-PLAN-AC-01:
+Passengers can discover nearby eligible matatu stages.
+
+UF-PLAN-AC-02:
+Stage details identify operational availability.
+
+UF-PLAN-AC-03:
+Closed stages are excluded from boarding recommendations.
+
+UF-PLAN-AC-04:
+Stage details distinguish boarding and alighting eligibility.
+
+UF-PLAN-AC-05:
+Directional route variants remain distinguishable.
+
+UF-PLAN-AC-06:
+Repeated stage occurrences preserve their route sequence.
+
+UF-PLAN-AC-07:
+Passengers can configure supported journey preferences.
+
+UF-PLAN-AC-08:
+Strict planning constraints are not silently relaxed.
+
+UF-PLAN-AC-09:
+Planning failures preserve confirmed location inputs.
+
+UF-PLAN-AC-10:
+Journey results identify their journey type.
+
+UF-PLAN-AC-11:
+Walking and matatu segments remain distinguishable.
+
+UF-PLAN-AC-12:
+Passengers can compare eligible journey recommendations.
+
+UF-PLAN-AC-13:
+Direct journeys identify boarding and alighting stages.
+
+UF-PLAN-AC-14:
+Multi-matatu journeys provide clear transfer instructions.
+
+UF-PLAN-AC-15:
+Walking-only journeys do not require matatu boarding.
+
+UF-PLAN-AC-16:
+Complete fare estimates display an estimated range.
+
+UF-PLAN-AC-17:
+Partial fare estimates identify missing fare information.
+
+UF-PLAN-AC-18:
+Unavailable fares are not represented as zero.
+
+UF-PLAN-AC-19:
+Fare estimates are not presented as guaranteed prices.
+
+UF-PLAN-AC-20:
+Journey details display ordered journey legs.
+
+UF-PLAN-AC-21:
+Passengers can request alternative recommendations.
+
+UF-PLAN-AC-22:
+Technical failures remain distinguishable from no-route outcomes.
+
+UF-PLAN-AC-23:
+Incomplete searches do not establish that no route exists.
+
+UF-PLAN-AC-24:
+Expired recommendations require appropriate refresh.
+
+UF-PLAN-AC-25:
+Replacement recommendations require passenger confirmation.
+
+UF-PLAN-AC-26:
+Guest passengers can start eligible journeys without registration.
+
+UF-PLAN-AC-27:
+Registered journey creation follows the approved API contract.
+
+UF-PLAN-AC-28:
+Journey planning communicates accessibility limitations.
+
+
+## 8.52 Active Navigation Overview
+
+Active navigation guides passengers through
+the ordered legs of a confirmed journey.
+
+The experience must support:
+
+- Direct matatu journeys.
+- Multi-matatu journeys.
+- Walking-only journeys.
+- Guest device-local navigation.
+- Registered persistent navigation.
+- Location-assisted guidance.
+- Manual progress confirmation.
+- Local journey notifications.
+- Journey completion and cancellation.
+
+MatLink provides estimated transport guidance.
+
+It does not guarantee vehicle availability,
+driver behaviour or passenger safety.
+
+## 8.53 Journey Lifecycle States
+
+| State | Passenger Experience |
+|---|---|
+| PLANNED | Journey selected but not started |
+| ACTIVE | Passenger is following journey guidance |
+| COMPLETED | Journey has been confirmed as finished |
+| CANCELLED | Passenger has ended the journey before completion |
+
+### Permitted Transitions
+
+    PLANNED -> ACTIVE
+    PLANNED -> CANCELLED
+    ACTIVE -> COMPLETED
+    ACTIVE -> CANCELLED
+
+Completed and cancelled journeys are terminal.
+
+A new journey must be created when a passenger
+wishes to repeat a completed journey.
+
+Guest journeys maintain equivalent lifecycle
+states locally on the device.
+
+## 8.54 Journey Leg Lifecycle
+
+| State | Meaning |
+|---|---|
+| PENDING | Leg has not started |
+| ACTIVE | Passenger is following the leg |
+| COMPLETED | Leg has been completed |
+| SKIPPED | Leg was bypassed through an eligible operation |
+| CANCELLED | Leg was cancelled |
+
+Only one journey leg may be active at a time.
+
+The application must distinguish completed,
+current and upcoming journey legs.
+
+Skipping a leg must not silently invalidate
+the remaining journey instructions.
+
+## 8.55 Guest Journey Initiation
+
+**Flow ID:** UF-NAV-01
+
+**Actor:** Guest passenger.
+
+**Precondition:** Valid journey recommendation.
+
+### Primary Flow
+
+1. Passenger selects Start Journey.
+2. Application checks recommendation validity.
+3. Application prepares available navigation instructions.
+4. Application establishes local journey state.
+5. Application activates the first journey leg.
+6. Application displays active navigation.
+
+### Alternative Paths
+
+- Expired recommendation: request refreshed planning.
+- Location permission denied: enable manual guidance.
+- Insufficient navigation information: explain limitations.
+- Existing local journey: offer resume or cancellation.
+
+No persistent passenger journey is created
+on the backend for an unauthenticated guest.
+
+**Outcome:** Guest navigation begins locally.
+
+## 8.56 Registered Journey Creation and Initiation
+
+**Flow ID:** UF-NAV-02
+
+**Actor:** Authenticated passenger.
+
+### Primary Flow
+
+1. Passenger confirms a valid recommendation.
+2. Application requests persistent journey creation.
+3. Backend creates a PLANNED journey.
+4. Application retrieves the journey identifier
+   and authoritative state revision.
+5. Application prepares navigation instructions.
+6. Passenger confirms journey initiation.
+7. Application requests the journey start operation.
+8. Backend transitions the journey to ACTIVE.
+9. Application displays the active journey.
+
+### Alternative Paths
+
+- Creation failure: offer safe retry.
+- Expired recommendation: request replanning.
+- Existing active journey: offer resume or cancellation.
+- State conflict: retrieve authoritative journey state.
+- Authentication failure: offer session recovery.
+
+Creation and initiation must follow applicable
+idempotency and revision requirements.
+
+**API dependencies:**
+
+- POST /journeys
+- POST /journeys/{journey_id}/start
+
+## 8.57 Active Navigation Screen
+
+**Flow ID:** UF-NAV-03
+
+The active navigation screen should prioritize:
+
+- Current journey instruction.
+- Current journey leg.
+- Next boarding or alighting stage.
+- Remaining journey legs.
+- Available location information.
+- Estimated remaining duration.
+- Relevant transport warnings.
+- Network and GPS availability.
+- Manual progress controls.
+- Journey cancellation and recovery controls.
+
+The current instruction must remain prominent.
+
+The interface must not overwhelm passengers
+with unnecessary route information.
+
+Map guidance must have an accessible
+text-based alternative.
+
+## 8.58 Walking to the Boarding Stage
+
+**Flow ID:** UF-NAV-04
+
+### Primary Flow
+
+1. Application activates the initial walking leg.
+2. Application displays the intended boarding stage.
+3. Application displays available walking instructions.
+4. Passenger follows the directions.
+5. Application updates progress where supported.
+6. Application identifies possible stage proximity.
+7. Passenger confirms arrival at the boarding stage.
+8. Application completes the walking leg.
+9. Application presents boarding guidance.
+
+### Alternative Paths
+
+- GPS unavailable: display manual instructions.
+- Walking directions unavailable: explain limitations.
+- Passenger cannot locate the stage: offer landmark details.
+- Stage becomes unavailable: offer journey recovery.
+
+GPS proximity alone must not establish
+that the passenger has arrived.
+
+**Outcome:** Passenger reaches the intended boarding stage.
+
+## 8.59 Boarding Stage Arrival
+
+**Flow ID:** UF-NAV-05
+
+### Primary Flow
+
+1. Passenger approaches the boarding stage.
+2. Application displays the stage name.
+3. Application displays available landmarks.
+4. Application displays the intended matatu route.
+5. Application identifies the required travel direction.
+6. Passenger confirms arrival.
+
+### Boarding Information
+
+- Stage name.
+- Route name or code.
+- Directional destination.
+- Available boarding instructions.
+- Estimated fare range.
+- Intended alighting stage.
+- Relevant accessibility information.
+
+MatLink must not claim that a specific
+vehicle is currently waiting at the stage
+without verified supporting information.
+
+## 8.60 Matatu Boarding Confirmation
+
+**Flow ID:** UF-NAV-06
+
+### Primary Flow
+
+1. Passenger reviews the recommended matatu route.
+2. Passenger checks the vehicle's destination or direction.
+3. Passenger confirms that the intended matatu was boarded.
+4. Application records the boarding progress.
+5. Application displays the current matatu leg.
+6. Application begins applicable alighting guidance.
+
+### Alternative Paths
+
+- Passenger has not boarded: retain boarding guidance.
+- Matatu unavailable: offer alternative journey planning.
+- Passenger boards another route: offer deviation recovery.
+- Fare differs from estimate: retain fare uncertainty guidance.
+
+The application must not automatically
+confirm boarding based solely on movement.
+
+**Outcome:** Passenger confirms boarding the intended matatu.
+
+## 8.61 Matatu Travel Progress
+
+**Flow ID:** UF-NAV-07
+
+### Primary Flow
+
+1. Passenger travels along the selected route.
+2. Application processes available location updates.
+3. Application evaluates progress against the route.
+4. Application displays the intended alighting stage.
+5. Application updates eligible progress indicators.
+6. Application prepares approaching-stage guidance.
+
+### Information Boundaries
+
+The application must distinguish:
+
+- Confirmed passenger progress.
+- Estimated route progress.
+- Last known location.
+- Unavailable location information.
+
+Continuous raw passenger GPS coordinates
+must not be uploaded as ordinary journey events.
+
+Location processing should remain on-device
+where practical.
+
+## 8.62 Approaching the Alighting Stage
+
+**Flow ID:** UF-NAV-08
+
+### Primary Flow
+
+1. Application evaluates the passenger's location
+   relative to the intended alighting stage.
+2. Application determines whether an alert is appropriate.
+3. Application displays approaching-stage guidance.
+4. Application delivers an eligible local notification.
+5. Passenger prepares to alight safely.
+
+### Alternative Paths
+
+- GPS accuracy insufficient: communicate uncertainty.
+- Notifications disabled: retain visible in-app guidance.
+- Route deviation detected: offer recovery.
+- Passenger passes the stage: offer missed-stage recovery.
+
+The application must not guarantee that
+an alighting alert will always be delivered.
+
+Alert thresholds remain implementation decisions.
+
+## 8.63 Alighting Confirmation
+
+**Flow ID:** UF-NAV-09
+
+### Primary Flow
+
+1. Application displays the intended alighting stage.
+2. Passenger safely alights from the matatu.
+3. Passenger confirms alighting.
+4. Application completes the current matatu leg.
+5. Application activates the next eligible journey leg.
+6. Application displays transfer or destination guidance.
+
+### Alternative Paths
+
+- Passenger remains onboard: retain relevant guidance.
+- Passenger alights at another stage: offer recovery.
+- Confirmation fails: preserve pending progress safely.
+
+The application must not mark a matatu leg
+as completed solely because GPS indicates
+proximity to the intended alighting stage.
+
+**API dependency for registered passengers:**
+
+POST /journeys/{journey_id}/legs/{leg_id}/complete
+
+## 8.64 Transfer Between Matatu Routes
+
+**Flow ID:** UF-NAV-10
+
+### Primary Flow
+
+1. Passenger completes the current matatu leg.
+2. Application identifies the next boarding stage.
+3. Application displays the next directional route.
+4. Application displays walking instructions where required.
+5. Passenger reaches the next boarding stage.
+6. Passenger reviews the next route and fare estimate.
+7. Passenger confirms boarding.
+8. Application continues the next matatu leg.
+
+### Transfer Information
+
+- Previous alighting stage.
+- Next boarding stage.
+- Required walking distance.
+- Next matatu route and direction.
+- Available fare estimate.
+- Relevant accessibility information.
+
+### Alternative Paths
+
+- Transfer stage unavailable: offer recalculation.
+- Next matatu unavailable: offer alternatives.
+- Passenger misses the transfer: offer recovery.
+- Walking connection unavailable: explain limitations.
+
+The application must clearly distinguish
+the completed route from the next route.
+
+## 8.65 Multiple Transfer Navigation
+
+**Flow ID:** UF-NAV-11
+
+For journeys containing multiple transfers,
+the application repeats the transfer workflow
+for each eligible matatu connection.
+
+The interface must display:
+
+- Completed matatu legs.
+- Current matatu leg.
+- Remaining transfers.
+- Upcoming boarding stages.
+- Final alighting stage.
+
+Transfer counts must reflect the selected
+journey rather than an assumed fixed number.
+
+Passengers must not be required to manually
+reconstruct the remaining journey.
+
+## 8.66 Final Walking Leg
+
+**Flow ID:** UF-NAV-12
+
+### Primary Flow
+
+1. Passenger completes the final matatu leg.
+2. Application activates the final walking leg.
+3. Application displays the destination.
+4. Application displays available walking instructions.
+5. Passenger follows the directions.
+6. Passenger confirms arrival at the destination.
+7. Application completes the walking leg.
+8. Application presents journey completion.
+
+### Alternative Paths
+
+- GPS unavailable: permit manual arrival confirmation.
+- Walking directions unavailable: display available
+  destination and landmark information.
+- Destination not reached: retain active guidance.
+
+Where no final walking leg is required,
+the application proceeds to journey completion
+after the final eligible leg is completed.
+
+## 8.67 Walking-Only Navigation
+
+**Flow ID:** UF-NAV-13
+
+### Primary Flow
+
+1. Passenger starts a walking-only journey.
+2. Application activates the walking leg.
+3. Application displays available pedestrian instructions.
+4. Passenger follows the guidance.
+5. Application updates eligible progress.
+6. Passenger confirms arrival.
+7. Application completes the journey.
+
+### Rules
+
+- No matatu boarding controls are required.
+- No matatu alighting alerts are required.
+- No transfer guidance is required.
+- Estimated transport fare remains zero.
+
+Walking-only navigation depends on
+available pedestrian routing information.
+
+## 8.68 Manual Journey Progress
+
+**Flow ID:** UF-NAV-14
+
+Manual progress controls must support
+passengers who cannot use reliable GPS.
+
+### Primary Flow
+
+1. Passenger opens the current journey instruction.
+2. Passenger selects the applicable confirmation action.
+3. Application validates the current journey state.
+4. Application records the confirmed progress.
+5. Application displays the next eligible instruction.
+
+### Supported Confirmations
+
+- Arrival at boarding stage.
+- Boarding the intended matatu.
+- Arrival at an eligible transfer stage.
+- Alighting from the current matatu.
+- Completion of a walking leg.
+- Arrival at the destination.
+
+Manual confirmation must respect the
+approved journey lifecycle and leg ordering.
+
+**API dependencies where applicable:**
+
+- PATCH /journeys/{journey_id}/progress
+- POST /journeys/{journey_id}/legs/{leg_id}/complete
+
+## 8.69 Active Journey Resume
+
+**Flow ID:** UF-NAV-15
+
+### Primary Flow
+
+1. Passenger reopens MatLink.
+2. Application checks for an eligible active journey.
+3. Application restores the current journey information.
+4. Registered journey state is reconciled with the
+   backend when connectivity permits.
+5. Application displays the current journey leg.
+6. Passenger resumes navigation.
+
+### Alternative Paths
+
+- No active journey: display the home screen.
+- Offline: restore eligible cached journey information.
+- Journey completed elsewhere: reconcile terminal state.
+- Conflicting progress: offer appropriate recovery.
+- Missing local instructions: retrieve them when possible.
+
+Application restart must not automatically
+complete or cancel an active journey.
+
+**API dependencies:**
+
+- GET /journeys/active
+- GET /journeys/{journey_id}
+
+## 8.70 Journey Completion
+
+**Flow ID:** UF-NAV-16
+
+### Primary Flow
+
+1. Passenger completes all required journey legs.
+2. Application displays the arrival confirmation.
+3. Passenger confirms journey completion.
+4. Application validates the journey state.
+5. Registered journey completion is synchronized.
+6. Guest journey completion is recorded locally.
+7. Application stops active navigation.
+8. Application cancels obsolete navigation notifications.
+9. Application displays the journey summary.
+
+### Journey Summary
+
+- Origin and destination.
+- Completed journey legs.
+- Matatu routes used.
+- Transfer count.
+- Available journey duration information.
+- Original estimated fare range.
+
+Estimated fares must not be presented
+as actual passenger expenditure.
+
+**API dependency for registered passengers:**
+
+POST /journeys/{journey_id}/complete
+
+## 8.71 Journey Cancellation
+
+**Flow ID:** UF-NAV-17
+
+### Primary Flow
+
+1. Passenger selects Cancel Journey.
+2. Application displays a confirmation prompt.
+3. Passenger reviews the consequences.
+4. Passenger confirms cancellation.
+5. Application records the cancellation.
+6. Application stops active navigation.
+7. Application cancels obsolete local notifications.
+8. Application returns to an appropriate screen.
+
+### Alternative Paths
+
+- Passenger dismisses confirmation: continue navigation.
+- Network unavailable: record eligible pending cancellation.
+- Backend conflict: retrieve authoritative state.
+
+A cancelled journey must not be
+presented as a completed journey.
+
+**API dependency for registered passengers:**
+
+POST /journeys/{journey_id}/cancel
+
+## 8.72 Journey History
+
+**Flow ID:** UF-NAV-18
+
+**Actor:** Registered passenger.
+
+### Primary Flow
+
+1. Passenger opens My Journeys.
+2. Application retrieves authorized journey history.
+3. Application displays completed and cancelled journeys.
+4. Passenger selects a historical journey.
+5. Application displays its preserved journey summary.
+6. Passenger may request a new journey using
+   the historical origin and destination.
+
+Historical journey information must remain
+distinguishable from current recommendations.
+
+Repeating a journey requires fresh planning.
+
+Guest passengers do not receive synchronized
+account-based journey history.
+
+**API dependencies:**
+
+- GET /journeys/history
+- GET /journeys/{journey_id}
+
+## 8.73 Planned Journey Retrieval
+
+**Flow ID:** UF-NAV-19
+
+**Actor:** Registered passenger.
+
+### Primary Flow
+
+1. Passenger opens My Journeys.
+2. Application displays eligible planned journeys.
+3. Passenger selects a planned journey.
+4. Application displays the saved journey information.
+5. Application checks applicable current eligibility.
+6. Passenger starts, cancels or replans the journey.
+
+Historical recommendations must not be
+assumed valid indefinitely.
+
+**API dependency:** GET /journeys/planned.
+
+## 8.74 Navigation Privacy and Safety
+
+Active navigation must:
+
+- Request location access only when appropriate.
+- Explain applicable tracking behaviour.
+- Respect denied or revoked permissions.
+- Support manual progress confirmation.
+- Avoid unnecessary location persistence.
+- Stop active location tracking when no longer needed.
+- Avoid exposing private journey information.
+- Provide clear and concise instructions.
+- Avoid requiring continuous screen interaction.
+
+Passengers should be encouraged to interact
+with the application only when safe.
+
+MatLink must not be represented as an
+emergency response or personal safety service.
+
+## 8.75 Navigation Flow Acceptance Criteria
+
+UF-NAV-AC-01:
+Guest passengers can initiate device-local navigation.
+
+UF-NAV-AC-02:
+Registered passengers can create persistent journeys.
+
+UF-NAV-AC-03:
+Journey initiation follows valid lifecycle transitions.
+
+UF-NAV-AC-04:
+Only one journey leg is active at a time.
+
+UF-NAV-AC-05:
+The current journey instruction remains identifiable.
+
+UF-NAV-AC-06:
+Walking guidance identifies the intended boarding stage.
+
+UF-NAV-AC-07:
+Boarding guidance identifies the directional matatu route.
+
+UF-NAV-AC-08:
+Boarding requires appropriate passenger confirmation.
+
+UF-NAV-AC-09:
+Estimated progress is distinguishable from confirmed progress.
+
+UF-NAV-AC-10:
+Alighting guidance identifies the intended stage.
+
+UF-NAV-AC-11:
+Approaching-stage alerts communicate relevant uncertainty.
+
+UF-NAV-AC-12:
+Alighting requires appropriate passenger confirmation.
+
+UF-NAV-AC-13:
+Completed legs advance to the next eligible leg.
+
+UF-NAV-AC-14:
+Transfer guidance identifies the next boarding stage.
+
+UF-NAV-AC-15:
+Transfer guidance identifies the next directional route.
+
+UF-NAV-AC-16:
+Multiple transfers preserve the correct journey sequence.
+
+UF-NAV-AC-17:
+Final walking guidance identifies the intended destination.
+
+UF-NAV-AC-18:
+Walking-only navigation excludes matatu-specific instructions.
+
+UF-NAV-AC-19:
+Manual progress controls remain available without reliable GPS.
+
+UF-NAV-AC-20:
+Journey progress follows approved state transition rules.
+
+UF-NAV-AC-21:
+Application restart supports eligible journey recovery.
+
+UF-NAV-AC-22:
+Registered journey recovery reconciles authoritative state.
+
+UF-NAV-AC-23:
+Journey completion requires eligible completion conditions.
+
+UF-NAV-AC-24:
+Journey cancellation remains distinct from completion.
+
+UF-NAV-AC-25:
+Terminal journeys stop active navigation.
+
+UF-NAV-AC-26:
+Obsolete navigation notifications are cancelled.
+
+UF-NAV-AC-27:
+Historical fare estimates are not presented as actual expenditure.
+
+UF-NAV-AC-28:
+Registered passengers can retrieve authorized journey history.
+
+UF-NAV-AC-29:
+Repeating a historical journey requires fresh planning.
+
+UF-NAV-AC-30:
+Planned journeys are checked for current eligibility.
+
+UF-NAV-AC-31:
+Navigation supports accessible text-based instructions.
+
+UF-NAV-AC-32:
+Navigation respects location permission changes.
+
+UF-NAV-AC-33:
+Unnecessary continuous passenger location persistence is avoided.
+
+UF-NAV-AC-34:
+Journey mutations follow applicable revision and idempotency rules.
+
+UF-NAV-AC-35:
+Navigation communicates limitations without guaranteeing outcomes.
+
+
+## 8.76 Journey Recovery Overview
+
+Journey recovery allows passengers to continue
+travelling when the original journey cannot
+be followed as planned.
+
+Supported recovery scenarios include:
+
+- Missed boarding stage.
+- Missed alighting stage.
+- Incorrect matatu boarding.
+- Unexpected route deviation.
+- Unavailable transfer connection.
+- Stage or route closure.
+- GPS signal loss.
+- Internet connection loss.
+- Application interruption.
+- Journey synchronization conflicts.
+
+Recovery must preserve completed journey legs
+and require passenger confirmation before
+replacing remaining journey instructions.
+
+## 8.77 Route Deviation Detection
+
+**Flow ID:** UF-REC-01
+
+**Actor:** Passenger following an active journey.
+
+### Primary Flow
+
+1. Application receives available location updates.
+2. Application compares estimated progress with
+   the expected journey route.
+3. Application identifies a possible deviation.
+4. Application evaluates location accuracy.
+5. Application informs the passenger of the
+   possible route deviation.
+6. Passenger confirms whether recovery is needed.
+
+### Alternative Paths
+
+- Inaccurate GPS: communicate uncertainty.
+- Temporary deviation: continue monitoring.
+- Passenger dismisses the warning: retain guidance.
+- Confirmed deviation: initiate recovery.
+
+Deviation detection must not automatically
+replace the active journey.
+
+Detection thresholds remain implementation decisions.
+
+## 8.78 Missed Boarding Stage
+
+**Flow ID:** UF-REC-02
+
+### Primary Flow
+
+1. Passenger indicates that the intended
+   boarding stage was missed.
+2. Application identifies the current location.
+3. Application displays available recovery options.
+4. Passenger chooses to return to the stage
+   or request another journey.
+5. Application presents eligible guidance.
+6. Passenger confirms the preferred option.
+
+### Alternative Paths
+
+- Current location unavailable: allow manual selection.
+- Original stage unavailable: exclude it from recovery.
+- No alternative found: explain the limitation.
+
+The application must not assume that returning
+to the original stage is always appropriate.
+
+## 8.79 Missed Alighting Stage
+
+**Flow ID:** UF-REC-03
+
+### Primary Flow
+
+1. Application detects possible movement beyond
+   the intended alighting stage.
+2. Application displays a missed-stage warning.
+3. Passenger confirms whether the stage was missed.
+4. Application establishes the current travel context.
+5. Passenger requests recovery guidance.
+6. Application presents eligible recovery options.
+7. Passenger confirms the preferred option.
+8. Application updates remaining journey guidance.
+
+### Safety Rules
+
+- Do not instruct passengers to exit a moving vehicle.
+- Do not assume every nearby location permits alighting.
+- Do not recommend unsafe pedestrian connections.
+- Encourage passengers to alight only at an
+  appropriate location.
+
+GPS proximity alone must not confirm that
+an alighting stage was missed.
+
+## 8.80 Incorrect Matatu Boarding
+
+**Flow ID:** UF-REC-04
+
+### Primary Flow
+
+1. Passenger indicates that the wrong matatu
+   was boarded.
+2. Application requests the current location.
+3. Passenger provides available route information.
+4. Application establishes the current travel context.
+5. Application evaluates eligible recovery options.
+6. Passenger reviews the available guidance.
+7. Passenger confirms the preferred recovery option.
+
+### Alternative Paths
+
+- Current route unknown: allow manual recovery.
+- Current location unavailable: request manual input.
+- No reliable alternative: explain data limitations.
+
+MatLink must not fabricate the route of an
+unidentified vehicle.
+
+## 8.81 Unavailable Matatu or Transfer Connection
+
+**Flow ID:** UF-REC-05
+
+### Primary Flow
+
+1. Passenger indicates that the recommended
+   matatu or transfer connection is unavailable.
+2. Application preserves completed journey progress.
+3. Application establishes the current location.
+4. Passenger requests alternative guidance.
+5. Application evaluates eligible alternatives.
+6. Passenger reviews revised journey information.
+7. Passenger confirms an eligible alternative.
+
+### Alternative Paths
+
+- Passenger chooses to wait.
+- Passenger continues with existing guidance.
+- Passenger cancels the journey.
+- No alternative exists within available data.
+
+The application must not provide guaranteed
+vehicle waiting times without reliable data.
+
+## 8.82 Operational Transport Changes
+
+**Flow ID:** UF-REC-06
+
+### Trigger
+
+A published transport restriction affects
+the selected or active journey.
+
+### Primary Flow
+
+1. Application receives updated transport information.
+2. Application determines whether the journey is affected.
+3. Application informs the passenger of the restriction.
+4. Application identifies affected remaining legs.
+5. Passenger reviews available recovery options.
+6. Passenger confirms an eligible replacement.
+
+### Rules
+
+- Closed stages must not remain boarding recommendations.
+- Restricted routes must not be recommended.
+- Completed journey history must remain preserved.
+- Cached guidance affected by a known restriction
+  must be identified as outdated.
+
+The application must distinguish known closures
+from unconfirmed passenger reports.
+
+## 8.83 Journey Recalculation Preview
+
+**Flow ID:** UF-REC-07
+
+**Precondition:** Active journey requiring recovery.
+
+### Primary Flow
+
+1. Passenger selects Recalculate Journey.
+2. Application establishes the current location.
+3. Passenger confirms the current travel context.
+4. Application preserves the original destination.
+5. Application preserves applicable journey preferences.
+6. Application requests recalculation options.
+7. Application displays eligible replacement routes.
+8. Passenger compares revised journey information.
+
+### Preview Information
+
+- Remaining journey duration.
+- Remaining estimated fare.
+- Additional walking requirements.
+- Remaining matatu transfers.
+- Changed boarding or alighting stages.
+- Accessibility limitations.
+- Relevant transport warnings.
+
+Previewing alternatives must not mutate
+the active journey.
+
+**API dependency for registered passengers:**
+
+POST /journeys/{journey_id}/recalculate/preview
+
+Guest recovery uses eligible public planning
+services and local journey state.
+
+## 8.84 Applying a Recalculated Journey
+
+**Flow ID:** UF-REC-08
+
+### Primary Flow
+
+1. Passenger selects a replacement recommendation.
+2. Application displays the proposed changes.
+3. Passenger confirms the replacement.
+4. Application validates recommendation eligibility.
+5. Completed journey legs remain preserved.
+6. Superseded remaining legs are replaced appropriately.
+7. Application updates the current journey state.
+8. Application cancels obsolete notifications.
+9. Application displays the revised navigation guidance.
+
+### Alternative Paths
+
+- Passenger rejects replacement: retain existing state
+  and communicate any known invalid guidance.
+- Recommendation expired: request another preview.
+- Journey revision conflict: retrieve authoritative state.
+- Request failure: preserve the last confirmed state.
+
+Known invalid guidance must not be represented
+as currently reliable.
+
+**API dependency for registered passengers:**
+
+POST /journeys/{journey_id}/recalculate
+
+Registered recalculation follows approved
+revision and idempotency requirements.
+
+## 8.85 Recalculation Fare and Duration Changes
+
+The application must distinguish:
+
+- Original journey estimates.
+- Completed journey legs.
+- Revised remaining fare estimates.
+- Revised remaining duration.
+- Known and unknown fare components.
+
+Previously completed matatu legs must not
+be counted again as future transport costs.
+
+Estimated expenditure must not be presented
+as confirmed passenger payments.
+
+The application must explain when recalculation
+increases walking, transfers or estimated costs.
+
+## 8.86 GPS Signal Loss During Navigation
+
+**Flow ID:** UF-REC-09
+
+### Primary Flow
+
+1. Application detects unavailable or unreliable GPS.
+2. Application displays the location limitation.
+3. Application identifies the last known location
+   where available.
+4. Application retains eligible journey instructions.
+5. Passenger continues using manual progress controls.
+6. Application attempts location recovery where permitted.
+7. Reliable location updates restore assisted guidance.
+
+### Rules
+
+- Last known location must be labelled appropriately.
+- Unreliable GPS must not trigger confirmed progress.
+- Unreliable location-based alerts must be suppressed.
+- Manual boarding and alighting confirmation
+  must remain available.
+
+## 8.87 Location Permission Revoked During Navigation
+
+**Flow ID:** UF-REC-10
+
+### Primary Flow
+
+1. Application detects revoked location permission.
+2. Application stops unauthorized location processing.
+3. Application explains the resulting limitations.
+4. Passenger continues using manual journey guidance.
+5. Passenger may voluntarily restore permission.
+6. Application resumes eligible assisted guidance.
+
+Revoking location permission must not
+automatically cancel the journey.
+
+The application must not repeatedly pressure
+passengers to restore denied permissions.
+
+## 8.88 Internet Connection Loss
+
+**Flow ID:** UF-REC-11
+
+### Primary Flow
+
+1. Application detects network unavailability.
+2. Application displays an offline indicator.
+3. Application retains eligible cached journey data.
+4. Passenger continues using available instructions.
+5. Application records eligible local progress.
+6. Application waits for network recovery.
+
+### Limitations
+
+While offline, the application may be unable to:
+
+- Discover new transport information.
+- Retrieve current operational restrictions.
+- Refresh fare estimates.
+- Generate new journey recommendations.
+- Synchronize registered journey progress.
+- Retrieve uncached walking directions.
+
+Unavailable functionality must be communicated
+without unnecessarily blocking cached guidance.
+
+## 8.89 Offline Active Journey Navigation
+
+**Flow ID:** UF-REC-12
+
+### Primary Flow
+
+1. Passenger starts or resumes an eligible journey.
+2. Application accesses previously cached instructions.
+3. Application displays available journey legs.
+4. Passenger follows cached guidance.
+5. Application processes permitted local location data.
+6. Passenger confirms journey progress manually.
+7. Application records eligible progress locally.
+
+### Offline Information
+
+Where previously available, the application
+should retain:
+
+- Boarding and alighting stage details.
+- Ordered journey legs.
+- Transfer instructions.
+- Destination information.
+- Estimated fare information.
+- Available walking instructions.
+- Transport information freshness.
+
+Cached maps depend on provider capabilities
+and applicable licensing restrictions.
+
+Offline navigation must not be presented
+as live transport guidance.
+
+## 8.90 Offline Journey Planning Limitations
+
+**Flow ID:** UF-REC-13
+
+### Primary Flow
+
+1. Passenger attempts to plan a journey while offline.
+2. Application checks available local information.
+3. Application explains unavailable planning functionality.
+4. Passenger may review eligible cached recommendations.
+5. Application identifies recommendation freshness.
+6. Passenger may retry when connectivity returns.
+
+The MVP does not guarantee fully offline
+generation of new journey recommendations.
+
+Expired or invalid recommendations must not
+be presented as newly validated routes.
+
+## 8.91 Offline Progress Recording
+
+**Flow ID:** UF-REC-14
+
+### Primary Flow
+
+1. Registered passenger confirms eligible progress.
+2. Application detects unavailable connectivity.
+3. Application records the pending operation locally.
+4. Application identifies progress as pending synchronization.
+5. Passenger continues eligible local guidance.
+6. Application preserves pending operation ordering.
+
+### Rules
+
+- Pending operations remain isolated by account.
+- Operation identifiers must remain stable across retries.
+- Duplicate progress must not be generated.
+- Private pending data must be protected.
+- Local progress must remain distinguishable
+  from server-confirmed progress.
+
+Guest journeys maintain local progress without
+requiring registered journey synchronization.
+
+## 8.92 Connectivity Restoration and Synchronization
+
+**Flow ID:** UF-REC-15
+
+### Primary Flow
+
+1. Application detects restored connectivity.
+2. Application validates the registered session.
+3. Application retrieves authoritative journey state.
+4. Application evaluates pending local operations.
+5. Eligible operations are synchronized in order.
+6. Application updates confirmed journey state.
+7. Application removes acknowledged pending operations.
+8. Application refreshes applicable transport information.
+9. Application updates the connectivity indicator.
+
+### Alternative Paths
+
+- Session expired: initiate authentication recovery.
+- Synchronization fails: retain eligible pending operations.
+- Transport information changed: evaluate affected guidance.
+- State conflict: initiate conflict recovery.
+
+Synchronization must not create duplicate
+journey events or duplicate leg completions.
+
+## 8.93 Journey Synchronization Conflict Recovery
+
+**Flow ID:** UF-REC-16
+
+### Primary Flow
+
+1. Backend identifies an incompatible journey revision.
+2. Application pauses incompatible pending mutations.
+3. Application retrieves authoritative journey state.
+4. Application compares local and confirmed progress.
+5. Application explains any material discrepancy.
+6. Passenger reviews available recovery options.
+7. Application applies only eligible operations.
+8. Application restores consistent journey guidance.
+
+### Example Conflicts
+
+- Journey completed on another device.
+- Journey cancelled on another device.
+- Remaining journey legs recalculated elsewhere.
+- Pending progress refers to a superseded leg.
+- Local journey revision is outdated.
+
+The application must not silently overwrite
+authoritative journey state.
+
+Conflicting progress must not be blindly replayed.
+
+## 8.94 Application Interruption and Recovery
+
+**Flow ID:** UF-REC-17
+
+### Trigger
+
+Application closes, restarts or is interrupted
+during an active journey.
+
+### Primary Flow
+
+1. Passenger reopens MatLink.
+2. Application retrieves eligible local journey state.
+3. Application restores available navigation instructions.
+4. Registered state is reconciled when possible.
+5. Application evaluates pending progress.
+6. Application restores eligible notifications.
+7. Passenger resumes navigation.
+
+### Alternative Paths
+
+- Local data unavailable: retrieve authorized server state.
+- Offline and no cached data: explain recovery limitations.
+- Journey already terminal: display confirmed outcome.
+
+Application interruption must not automatically
+complete or cancel an active journey.
+
+## 8.95 Recovery Failure and Passenger Control
+
+**Flow ID:** UF-REC-18
+
+When reliable recovery guidance cannot be generated,
+the application must:
+
+1. Explain why recovery is unavailable.
+2. Preserve the last confirmed journey information.
+3. Identify outdated or unreliable instructions.
+4. Offer manual location selection where appropriate.
+5. Offer retry when the failure is temporary.
+6. Allow the passenger to cancel navigation.
+
+The application must not fabricate transport
+connections to avoid displaying a failure.
+
+Passengers retain control over whether to
+continue, replan or cancel a journey.
+
+## 8.96 Recovery Flow Acceptance Criteria
+
+UF-REC-AC-01:
+Possible route deviations are communicated without
+automatically replacing the journey.
+
+UF-REC-AC-02:
+Missed boarding stages support recovery options.
+
+UF-REC-AC-03:
+Missed alighting stages support passenger-confirmed recovery.
+
+UF-REC-AC-04:
+Incorrect matatu boarding supports appropriate recovery.
+
+UF-REC-AC-05:
+Unavailable transfer connections support alternative planning.
+
+UF-REC-AC-06:
+Known operational restrictions invalidate affected guidance.
+
+UF-REC-AC-07:
+Recalculation preserves the original destination unless
+the passenger explicitly changes it through an eligible flow.
+
+UF-REC-AC-08:
+Recalculation previews do not mutate active journey state.
+
+UF-REC-AC-09:
+Replacement recommendations require passenger confirmation.
+
+UF-REC-AC-10:
+Completed journey legs remain preserved during recalculation.
+
+UF-REC-AC-11:
+Superseded journey instructions are replaced appropriately.
+
+UF-REC-AC-12:
+Obsolete notifications are cancelled after recalculation.
+
+UF-REC-AC-13:
+Revised fare estimates distinguish remaining costs
+from historical estimates.
+
+UF-REC-AC-14:
+GPS loss permits eligible manual navigation.
+
+UF-REC-AC-15:
+Last known locations are clearly identified.
+
+UF-REC-AC-16:
+Unreliable GPS does not confirm journey progress.
+
+UF-REC-AC-17:
+Revoked location permission stops unauthorized processing.
+
+UF-REC-AC-18:
+Internet loss displays an appropriate offline indicator.
+
+UF-REC-AC-19:
+Eligible cached navigation remains accessible offline.
+
+UF-REC-AC-20:
+Cached transport information communicates freshness.
+
+UF-REC-AC-21:
+Unavailable offline functionality is clearly explained.
+
+UF-REC-AC-22:
+Offline registered progress is identified as pending.
+
+UF-REC-AC-23:
+Pending operations remain isolated by account.
+
+UF-REC-AC-24:
+Synchronization preserves eligible operation ordering.
+
+UF-REC-AC-25:
+Repeated synchronization does not duplicate journey events.
+
+UF-REC-AC-26:
+Revision conflicts retrieve authoritative journey state.
+
+UF-REC-AC-27:
+Incompatible pending operations are not blindly replayed.
+
+UF-REC-AC-28:
+Application restart supports eligible navigation recovery.
+
+UF-REC-AC-29:
+Recovery failures do not fabricate transport guidance.
+
+UF-REC-AC-30:
+Passengers retain control over journey replacement
+and cancellation.
+
+
+## 8.97 Personalization Overview
+
+MatLink personalization supports:
+
+- Saved places.
+- Frequently visited destinations.
+- Journey notification preferences.
+- Passenger profile management.
+- Account security.
+- Journey history management.
+- Privacy and account deletion.
+
+Guest personalization remains device-local.
+
+Registered passenger information is synchronized
+where supported by the approved API contract.
+
+## 8.98 Saved Places Access
+
+**Flow ID:** UF-SAVED-01
+
+**Actor:** Guest or registered passenger.
+
+**Entry point:** Saved Places.
+
+### Primary Flow
+
+1. Passenger opens Saved Places.
+2. Application retrieves eligible saved locations.
+3. Application displays location labels and details.
+4. Passenger selects a saved location.
+5. Application displays available actions.
+
+### Available Actions
+
+- Use as origin.
+- Use as destination.
+- View location.
+- Edit saved place.
+- Remove saved place.
+
+Guest locations are retrieved from local storage.
+
+Registered locations are retrieved from authorized
+account resources or eligible private cached data.
+
+**API dependency:** GET /saved-places.
+
+## 8.99 Creating a Saved Place
+
+**Flow ID:** UF-SAVED-02
+
+### Primary Flow
+
+1. Passenger selects an eligible location.
+2. Passenger selects Save Place.
+3. Application displays the selected location.
+4. Passenger enters or confirms a label.
+5. Passenger confirms the save operation.
+6. Application stores the location.
+7. Application confirms successful saving.
+
+### Supported Location Types
+
+- Recognized public places.
+- Recognized matatu stages.
+- Custom map locations.
+- Confirmed current locations.
+
+### Alternative Paths
+
+- Invalid label: request correction.
+- Duplicate location: explain existing saved information.
+- Network failure: offer retry for registered users.
+- Passenger cancels: return without saving.
+
+**API dependency for registered passengers:**
+
+POST /saved-places
+
+## 8.100 Editing a Saved Place
+
+**Flow ID:** UF-SAVED-03
+
+### Primary Flow
+
+1. Passenger selects an existing saved place.
+2. Passenger selects Edit.
+3. Application displays editable information.
+4. Passenger updates the permitted fields.
+5. Passenger confirms the changes.
+6. Application validates and saves the update.
+7. Application displays the revised saved place.
+
+### Alternative Paths
+
+- Invalid information: request correction.
+- Concurrent modification: retrieve the latest version.
+- Network failure: preserve eligible unsaved input.
+- Passenger cancels: retain the previous information.
+
+Registered updates must follow applicable
+resource version and concurrency requirements.
+
+**API dependency:**
+
+PATCH /saved-places/{saved_place_id}
+
+## 8.101 Removing a Saved Place
+
+**Flow ID:** UF-SAVED-04
+
+### Primary Flow
+
+1. Passenger selects a saved place.
+2. Passenger selects Remove.
+3. Application requests confirmation.
+4. Passenger confirms removal.
+5. Application removes the saved reference.
+6. Application updates the saved places list.
+
+Removing a saved place must not delete
+the underlying public transport location.
+
+Removing a saved place must not invalidate
+historical journey information.
+
+**API dependency for registered passengers:**
+
+DELETE /saved-places/{saved_place_id}
+
+## 8.102 Journey Planning Using Saved Places
+
+**Flow ID:** UF-SAVED-05
+
+### Primary Flow
+
+1. Passenger opens a saved location.
+2. Passenger selects Use as Origin or Use as Destination.
+3. Application populates the corresponding location field.
+4. Application checks applicable location validity.
+5. Passenger confirms the remaining planning inputs.
+6. Application proceeds to journey planning.
+
+Saved places do not guarantee current
+transport coverage or route availability.
+
+Current planning requirements remain applicable.
+
+## 8.103 Changed or Unavailable Saved Locations
+
+**Flow ID:** UF-SAVED-06
+
+### Primary Flow
+
+1. Application identifies a changed public location reference.
+2. Application displays the relevant reference status.
+3. Passenger reviews the available information.
+4. Passenger chooses to retain, update or remove
+   the saved location.
+
+### Reference States
+
+| Status | Passenger Experience |
+|---|---|
+| AVAILABLE | Referenced location remains available |
+| UPDATED | Explain that public location information changed |
+| UNAVAILABLE | Explain that the public reference is unavailable |
+| CUSTOM_LOCATION | Location is maintained as a custom coordinate |
+
+The application must not silently replace
+a passenger's saved coordinates.
+
+Unavailable public references must not
+be represented as currently verified locations.
+
+## 8.104 Guest Saved Places and Account Transition
+
+**Flow ID:** UF-SAVED-07
+
+Guest saved places remain stored locally.
+
+### Account Transition Flow
+
+1. Guest passenger creates or accesses an account.
+2. Application establishes authenticated access.
+3. Application keeps guest and account data separate.
+4. Passenger accesses authorized account saved places.
+
+Guest saved places must not be automatically
+uploaded or merged into the account.
+
+Explicit guest-to-account import may be
+introduced through a separately approved workflow.
+
+Automatic import is not an MVP requirement.
+
+## 8.105 Saved Places Offline Access
+
+**Flow ID:** UF-SAVED-08
+
+### Primary Flow
+
+1. Passenger opens Saved Places while offline.
+2. Application retrieves eligible local information.
+3. Application identifies synchronization limitations.
+4. Passenger reviews available saved locations.
+5. Passenger may use an eligible location as
+   a future journey planning input.
+
+Guest saved places may be managed locally.
+
+Registered offline mutations must not be
+represented as synchronized unless confirmed.
+
+Offline access to saved places does not
+guarantee offline journey planning.
+
+## 8.106 Notification Experience Overview
+
+The MVP notification experience uses:
+
+- In-app guidance.
+- Local operating system notifications.
+- Visual indicators.
+- Optional sound.
+- Optional vibration.
+
+Remote push notification infrastructure
+is not required for the initial release.
+
+Notification delivery depends on device
+permissions and operating system behaviour.
+
+## 8.107 Notification Permission Request
+
+**Flow ID:** UF-NOTIF-01
+
+### Primary Flow
+
+1. Passenger initiates a relevant navigation activity.
+2. Application explains the purpose of journey alerts.
+3. Application checks notification permission.
+4. Operating system requests permission where required.
+5. Passenger grants or denies permission.
+6. Application enables the eligible notification behaviour.
+
+### Alternative Paths
+
+- Permission denied: retain visible in-app guidance.
+- Permission revoked: stop unavailable notification delivery.
+- Operating system restrictions: explain limitations.
+
+Notification permission must not be
+mandatory for journey planning or navigation.
+
+## 8.108 Journey Notification Triggers
+
+**Flow ID:** UF-NOTIF-02
+
+| Trigger | Intended Notification |
+|---|---|
+| Journey initiated | Initial navigation instruction |
+| Boarding stage approached | Boarding preparation reminder |
+| Alighting stage approached | Prepare to alight |
+| Transfer required | Next route or stage instruction |
+| Possible route deviation | Review current journey |
+| Relevant transport restriction | Review affected guidance |
+| Journey completed | Journey completion confirmation |
+
+Notifications must reflect the current
+journey state and available evidence.
+
+Unreliable GPS must not generate
+misleading location-based alerts.
+
+## 8.109 Receiving and Opening a Notification
+
+**Flow ID:** UF-NOTIF-03
+
+### Primary Flow
+
+1. Application detects an eligible notification trigger.
+2. Application validates the current journey state.
+3. Application generates an appropriate notification.
+4. Passenger receives the notification.
+5. Passenger optionally opens the notification.
+6. Application opens the relevant journey context.
+7. Application displays the current instruction.
+
+### Alternative Paths
+
+- Journey already completed: display appropriate summary.
+- Notification obsolete: display current journey state.
+- Authentication required: initiate eligible session recovery.
+
+Opening a notification must not automatically
+confirm boarding, alighting or journey completion.
+
+## 8.110 Notification Preferences
+
+**Flow ID:** UF-NOTIF-04
+
+### Primary Flow
+
+1. Passenger opens Settings.
+2. Passenger selects Notification Preferences.
+3. Application displays supported notification controls.
+4. Passenger adjusts eligible preferences.
+5. Application saves the preferences locally.
+6. Application applies the updated behaviour.
+
+### Supported Preferences
+
+- Journey reminders.
+- Alighting alerts.
+- Transfer reminders.
+- Sound.
+- Vibration.
+- Eligible notification presentation settings.
+
+The application must distinguish internal
+preferences from operating system permissions.
+
+Disabling notifications must not remove
+essential in-app navigation instructions.
+
+## 8.111 Notification Lifecycle and Recovery
+
+**Flow ID:** UF-NOTIF-05
+
+Notifications must remain consistent with
+the active journey and its current revision.
+
+### Required Behaviour
+
+- Avoid duplicate notifications for the same event.
+- Cancel obsolete notifications after recalculation.
+- Cancel pending navigation alerts after cancellation.
+- Stop obsolete alerts after journey completion.
+- Restore eligible alerts after application interruption.
+- Avoid presenting expired guidance as current.
+
+Notification history, where retained, remains
+subject to local storage and privacy policies.
+
+Notification delivery is not guaranteed.
+
+## 8.112 Notification Privacy and Accessibility
+
+Notifications must:
+
+- Use concise and understandable instructions.
+- Avoid unnecessary sensitive location details.
+- Support accessible visual presentation.
+- Respect device sound and vibration settings.
+- Avoid relying exclusively on sound or colour.
+- Avoid excessive repeated alerts.
+- Respect passenger notification preferences.
+
+The application must not require passengers
+to interact with notifications while unsafe.
+
+## 8.113 Passenger Profile Access
+
+**Flow ID:** UF-ACCOUNT-01
+
+**Actor:** Registered passenger.
+
+**Entry point:** Profile.
+
+### Primary Flow
+
+1. Passenger opens Profile.
+2. Application retrieves authorized account information.
+3. Application displays permitted profile details.
+4. Passenger selects an available account action.
+
+### Available Actions
+
+- Edit profile.
+- Change password.
+- Manage privacy settings.
+- Manage journey history.
+- Manage notification preferences.
+- Sign out.
+- Request account deletion.
+
+Guest users receive an appropriate guest
+settings experience without private account details.
+
+**API dependency:** GET /auth/me.
+
+## 8.114 Editing Passenger Profile
+
+**Flow ID:** UF-ACCOUNT-02
+
+### Primary Flow
+
+1. Passenger opens Edit Profile.
+2. Application displays editable profile fields.
+3. Passenger updates permitted information.
+4. Passenger confirms the changes.
+5. Backend validates and saves the changes.
+6. Application displays the updated profile.
+
+### Rules
+
+- Full name may be updated through the approved contract.
+- Account roles cannot be modified by passengers.
+- Email changes require a separately approved workflow.
+- Sensitive account changes require appropriate security.
+
+**API dependency:** PATCH /auth/me.
+
+## 8.115 Password Change
+
+**Flow ID:** UF-ACCOUNT-03
+
+### Primary Flow
+
+1. Passenger opens account security settings.
+2. Passenger selects Change Password.
+3. Passenger enters the current password.
+4. Passenger enters and confirms the new password.
+5. Application submits the password change request.
+6. Backend validates the credentials.
+7. Backend updates the password securely.
+8. Existing sessions are revoked as required.
+9. Passenger signs in using the new credentials.
+
+### Alternative Paths
+
+- Incorrect current password: request correction.
+- Invalid new password: explain password requirements.
+- Network failure: explain that completion is unconfirmed.
+- Passenger cancels: retain existing credentials.
+
+Passwords must not be stored in ordinary
+local storage or diagnostic logs.
+
+**API dependency:** POST /auth/change-password.
+
+## 8.116 Passenger Privacy Settings
+
+**Flow ID:** UF-ACCOUNT-04
+
+### Primary Flow
+
+1. Passenger opens Privacy Settings.
+2. Application displays applicable privacy information.
+3. Passenger reviews available controls.
+4. Passenger adjusts supported preferences.
+5. Application applies the selected changes.
+
+### Privacy Information
+
+- Location permission usage.
+- Active journey location processing.
+- Saved location storage.
+- Journey history storage.
+- Account data management.
+- Notification privacy.
+- Account deletion options.
+
+Privacy controls must accurately reflect
+implemented application behaviour.
+
+Operating system permissions remain under
+the passenger's device-level control.
+
+## 8.117 Journey History Deletion
+
+**Flow ID:** UF-ACCOUNT-05
+
+### Primary Flow
+
+1. Passenger opens journey history.
+2. Passenger selects an eligible historical journey.
+3. Passenger selects Delete Journey.
+4. Application explains the deletion consequences.
+5. Passenger confirms deletion.
+6. Backend processes the authorized request.
+7. Application updates the journey history.
+
+### Alternative Paths
+
+- Active journey: require eligible lifecycle resolution.
+- Request failure: preserve the confirmed history state.
+- Asynchronous deletion: display pending status.
+
+The application must not claim that deletion
+has completed before receiving confirmation.
+
+Deletion remains subject to approved
+retention and privacy requirements.
+
+**API dependency:**
+
+DELETE /journeys/{journey_id}
+
+## 8.118 Account Deletion
+
+**Flow ID:** UF-ACCOUNT-06
+
+### Primary Flow
+
+1. Passenger opens account privacy settings.
+2. Passenger selects Delete Account.
+3. Application explains the consequences.
+4. Application requests required reauthentication.
+5. Passenger explicitly confirms deletion.
+6. Backend accepts the authorized deletion request.
+7. Application displays the confirmed request status.
+8. Authenticated access ends when required.
+9. Private local information is cleared or isolated.
+
+### Consequences to Explain
+
+- Loss of account access.
+- Loss of account-based saved places.
+- Loss of accessible account journey history.
+- Applicable data retention requirements.
+- Any pending deletion processing.
+
+### Alternative Paths
+
+- Passenger cancels: retain account.
+- Reauthentication fails: prevent deletion.
+- Request fails: explain the unconfirmed outcome.
+- Deletion pending: display accurate processing status.
+
+The application must distinguish account
+deletion from ordinary logout.
+
+Immediate permanent erasure must not be
+promised where retention or processing applies.
+
+**API dependency:** DELETE /auth/me.
+
+## 8.119 Guest Local Data Management
+
+**Flow ID:** UF-ACCOUNT-07
+
+### Primary Flow
+
+1. Guest passenger opens Settings.
+2. Passenger selects local data management.
+3. Application displays eligible locally stored data.
+4. Passenger selects the applicable clearing action.
+5. Application explains the consequences.
+6. Passenger confirms the action.
+7. Application clears the selected local information.
+
+Clearing active navigation data requires
+appropriate confirmation.
+
+Guest local data removal must not affect
+another passenger's authenticated account.
+
+## 8.120 Personalization Security and Data Isolation
+
+The application must ensure:
+
+- Saved places remain isolated by account.
+- Journey history remains isolated by account.
+- Guest data remains separate from account data.
+- Notification preferences respect device permissions.
+- Private cached information is protected.
+- Account changes require appropriate authorization.
+- Sensitive operations require confirmation.
+- Deletion status is communicated accurately.
+
+Personalization must not become a mandatory
+requirement for core transport navigation.
+
+## 8.121 Saved Places Acceptance Criteria
+
+UF-SAVED-AC-01:
+Guests can maintain eligible device-local saved places.
+
+UF-SAVED-AC-02:
+Registered passengers can retrieve authorized saved places.
+
+UF-SAVED-AC-03:
+Passengers can save eligible public or custom locations.
+
+UF-SAVED-AC-04:
+Passengers can edit permitted saved place information.
+
+UF-SAVED-AC-05:
+Passengers can remove saved places.
+
+UF-SAVED-AC-06:
+Saved places can populate journey planning inputs.
+
+UF-SAVED-AC-07:
+Changed public location references are communicated.
+
+UF-SAVED-AC-08:
+Unavailable references are not presented as verified.
+
+UF-SAVED-AC-09:
+Guest data is not automatically uploaded.
+
+UF-SAVED-AC-10:
+Eligible saved places remain accessible offline.
+
+UF-SAVED-AC-11:
+Pending updates are distinguishable from confirmed updates.
+
+UF-SAVED-AC-12:
+Saved places remain isolated by account.
+
+## 8.122 Notification Acceptance Criteria
+
+UF-NOTIF-AC-01:
+Notification permission is requested contextually.
+
+UF-NOTIF-AC-02:
+Permission denial does not block navigation.
+
+UF-NOTIF-AC-03:
+Notifications reflect eligible journey events.
+
+UF-NOTIF-AC-04:
+Unreliable GPS does not generate misleading alerts.
+
+UF-NOTIF-AC-05:
+Duplicate notifications are appropriately prevented.
+
+UF-NOTIF-AC-06:
+Obsolete alerts are cancelled after recalculation.
+
+UF-NOTIF-AC-07:
+Terminal journeys stop obsolete navigation alerts.
+
+UF-NOTIF-AC-08:
+Passengers can adjust supported notification preferences.
+
+UF-NOTIF-AC-09:
+Notification interactions preserve journey state rules.
+
+UF-NOTIF-AC-10:
+Eligible notifications recover after interruption.
+
+UF-NOTIF-AC-11:
+Notifications protect sensitive passenger information.
+
+UF-NOTIF-AC-12:
+Notification presentation supports accessibility requirements.
+
+## 8.123 Account Management Acceptance Criteria
+
+UF-ACCOUNT-AC-01:
+Registered passengers can access authorized profile data.
+
+UF-ACCOUNT-AC-02:
+Passengers can update permitted profile information.
+
+UF-ACCOUNT-AC-03:
+Passengers cannot modify their own authorization role.
+
+UF-ACCOUNT-AC-04:
+Password changes require appropriate credential validation.
+
+UF-ACCOUNT-AC-05:
+Password changes follow approved session revocation rules.
+
+UF-ACCOUNT-AC-06:
+Privacy settings accurately describe application behaviour.
+
+UF-ACCOUNT-AC-07:
+Passengers can request eligible journey history deletion.
+
+UF-ACCOUNT-AC-08:
+Active journey deletion follows lifecycle restrictions.
+
+UF-ACCOUNT-AC-09:
+Account deletion requires explicit confirmation.
+
+UF-ACCOUNT-AC-10:
+Account deletion requires appropriate reauthentication.
+
+UF-ACCOUNT-AC-11:
+Pending deletion remains distinguishable from completion.
+
+UF-ACCOUNT-AC-12:
+Guest users can manage eligible local information.
+
+UF-ACCOUNT-AC-13:
+Account changes preserve private data isolation.
+
+UF-ACCOUNT-AC-14:
+Personalization remains optional for core navigation.
+
+
+## 8.124 Administrative Workflow Overview
+
+Administrative workflows support the collection,
+verification, publication and maintenance of
+MatLink transport information.
+
+Managed information includes:
+
+- Towns and geographic coverage.
+- Public places.
+- Matatu stages.
+- Directional matatu routes.
+- Ordered route stage sequences.
+- Fare estimates.
+- Transport data sources.
+- Contributor submissions.
+- Routing graph versions.
+- Administrative audit records.
+
+Administrative functionality must remain
+separate from ordinary passenger navigation.
+
+## 8.125 Administrative Roles and Responsibilities
+
+| Responsibility | Contributor | Administrator |
+|---|---|---|
+| Collect transport information | Yes | Yes |
+| Submit proposed changes | Yes | Yes |
+| Edit eligible own submissions | Yes | Yes |
+| Review submissions | No | Yes |
+| Verify transport records | No | Yes |
+| Publish transport records | No | Yes |
+| Manage operational restrictions | No | Yes |
+| Activate routing graphs | No | Yes |
+| Access administrative audit records | No | Authorized only |
+
+Administrative permissions must be enforced
+by the backend.
+
+Contributors must not directly modify
+published transport information.
+
+Independent review requirements must
+prevent unauthorized self-approval.
+
+## 8.126 Transport Data Collection
+
+**Flow ID:** UF-CONTRIB-01
+
+**Actor:** Authorized data contributor.
+
+### Primary Flow
+
+1. Contributor identifies a transport information need.
+2. Contributor collects relevant field information.
+3. Contributor records the applicable town.
+4. Contributor identifies the affected transport entity.
+5. Contributor records the information source.
+6. Contributor records supporting evidence.
+7. Contributor prepares a proposed submission.
+
+### Information Sources
+
+- Field research.
+- Transport operators.
+- SACCOs.
+- Government agencies.
+- Authorized open datasets.
+- Mapping providers.
+- Community contributions.
+
+Information must not be presented as verified
+solely because a contributor submitted it.
+
+## 8.127 Creating a Transport Data Submission
+
+**Flow ID:** UF-CONTRIB-02
+
+### Primary Flow
+
+1. Contributor opens the submission interface.
+2. Contributor selects the affected entity type.
+3. Contributor selects the proposed operation.
+4. Contributor enters the proposed information.
+5. Contributor identifies the applicable source.
+6. Contributor provides an eligible evidence reference.
+7. Application validates the submission.
+8. Contributor reviews and submits the proposal.
+9. Application displays the submission status.
+
+### Supported Operations
+
+- CREATE
+- UPDATE
+- DEACTIVATE
+- REACTIVATE
+- CORRECT
+
+Submitted information enters the review workflow.
+
+It must not become passenger-visible automatically.
+
+**API dependency:** POST /submissions.
+
+## 8.128 Contributor Submission Management
+
+**Flow ID:** UF-CONTRIB-03
+
+### Primary Flow
+
+1. Contributor opens My Submissions.
+2. Application retrieves authorized submissions.
+3. Contributor selects a submission.
+4. Application displays its current status.
+5. Contributor reviews available feedback.
+6. Contributor performs an eligible action.
+
+### Available Actions
+
+- View submission details.
+- Edit an eligible submission.
+- Respond to requested changes.
+- Cancel an eligible submission.
+- Review the final decision.
+
+Contributors must not modify submissions
+that are no longer eligible for editing.
+
+**API dependencies:**
+
+- GET /submissions
+- GET /submissions/{submission_id}
+- PATCH /submissions/{submission_id}
+- POST /submissions/{submission_id}/cancel
+
+## 8.129 Submission Review Lifecycle
+
+| Status | Meaning |
+|---|---|
+| PENDING | Awaiting review |
+| UNDER_REVIEW | Review is in progress |
+| CHANGES_REQUESTED | Contributor correction required |
+| APPROVED | Proposed information accepted |
+| REJECTED | Proposed information declined |
+| APPLIED | Approved changes applied to managed records |
+| CANCELLED | Submission withdrawn |
+
+Approval and application are separate operations.
+
+Application does not automatically establish
+verification or publication eligibility.
+
+All transitions must follow the approved
+submission lifecycle.
+
+## 8.130 Contributor Correction Workflow
+
+**Flow ID:** UF-CONTRIB-04
+
+### Primary Flow
+
+1. Contributor receives a changes-requested status.
+2. Contributor opens the affected submission.
+3. Application displays reviewer feedback.
+4. Contributor corrects the identified information.
+5. Contributor updates supporting evidence if necessary.
+6. Contributor resubmits the eligible proposal.
+7. Application displays the revised review status.
+
+Previous review information must remain
+available for authorized administrative review.
+
+Contributors must not overwrite historical
+review decisions.
+
+## 8.131 Administrative Dashboard
+
+**Flow ID:** UF-ADMIN-01
+
+**Actor:** Authorized administrator.
+
+### Primary Flow
+
+1. Administrator signs in securely.
+2. Application validates administrative permissions.
+3. Application opens the administrative dashboard.
+4. Administrator reviews available operational information.
+5. Administrator selects a management area.
+
+### Dashboard Information
+
+- Pending contributor submissions.
+- Records requiring verification.
+- Draft transport records.
+- Published transport records.
+- Operational restrictions.
+- Routing graph build status.
+- Transport data quality warnings.
+
+Dashboard information must reflect
+authorized and available backend data.
+
+## 8.132 Town and Coverage Management
+
+**Flow ID:** UF-ADMIN-02
+
+### Primary Flow
+
+1. Administrator opens Town Management.
+2. Administrator creates or selects a town.
+3. Administrator enters eligible geographic information.
+4. Administrator reviews geographic boundaries.
+5. Administrator reviews transport data readiness.
+6. Administrator selects an eligible coverage status.
+7. Application validates the proposed changes.
+8. Administrator confirms the operation.
+
+### Coverage Management States
+
+- PLANNED
+- DATA_COLLECTION
+- PILOT
+- SUPPORTED
+- SUSPENDED
+
+A town must not be represented as fully
+supported solely because it has been created.
+
+Coverage changes must account for available
+transport data and routing readiness.
+
+**API namespace:** /admin/towns.
+
+## 8.133 Public Place Management
+
+**Flow ID:** UF-ADMIN-03
+
+### Primary Flow
+
+1. Administrator opens Place Management.
+2. Administrator creates or selects a place.
+3. Administrator records its name and category.
+4. Administrator records geographic coordinates.
+5. Administrator records applicable aliases.
+6. Administrator associates an eligible data source.
+7. Administrator saves the draft.
+8. Administrator completes the required verification.
+9. Administrator publishes the eligible record.
+
+### Alternative Paths
+
+- Duplicate place: review existing records.
+- Invalid coordinates: request correction.
+- Insufficient evidence: retain unverified status.
+- Obsolete place: archive through an eligible operation.
+
+**API namespace:** /admin/places.
+
+## 8.134 Matatu Stage Management
+
+**Flow ID:** UF-ADMIN-04
+
+### Primary Flow
+
+1. Administrator opens Stage Management.
+2. Administrator creates or selects a stage.
+3. Administrator records the stage name and location.
+4. Administrator records nearby landmarks.
+5. Administrator selects the applicable stage type.
+6. Administrator records available boarding instructions.
+7. Administrator records accessibility information.
+8. Administrator associates the information source.
+9. Administrator saves the draft.
+10. Administrator verifies the eligible information.
+11. Administrator publishes the eligible stage.
+
+### Alternative Paths
+
+- Duplicate stage: review existing information.
+- Unknown accessibility: retain UNKNOWN.
+- Incorrect coordinates: request correction.
+- Closed stage: apply the appropriate restriction.
+
+**API namespace:** /admin/stages.
+
+## 8.135 Matatu Route Management
+
+**Flow ID:** UF-ADMIN-05
+
+### Primary Flow
+
+1. Administrator opens Route Management.
+2. Administrator creates or selects a route.
+3. Administrator records the route name and code.
+4. Administrator identifies the directional variant.
+5. Administrator records origin and destination information.
+6. Administrator associates an eligible data source.
+7. Administrator configures the ordered stage sequence.
+8. Administrator validates the route information.
+9. Administrator saves the draft.
+10. Administrator verifies and publishes the eligible route.
+
+Different directional variants must remain
+independently identifiable.
+
+Publishing a route does not guarantee
+immediate routing graph availability.
+
+**API namespace:** /admin/routes.
+
+## 8.136 Route Stage Sequence Management
+
+**Flow ID:** UF-ADMIN-06
+
+### Primary Flow
+
+1. Administrator selects a directional route.
+2. Application displays its ordered stage sequence.
+3. Administrator adds or adjusts eligible stages.
+4. Administrator establishes the correct travel order.
+5. Administrator configures boarding eligibility.
+6. Administrator configures alighting eligibility.
+7. Administrator records available segment estimates.
+8. Application validates the complete sequence.
+9. Administrator reviews the proposed changes.
+10. Administrator confirms the sequence update.
+
+### Validation Requirements
+
+- Stages must belong to the applicable transport network.
+- Published sequences must have valid ordering.
+- Boarding and alighting eligibility must be explicit.
+- Repeated physical stages must retain distinct occurrences.
+- Historical journey references must remain protected.
+- Partial sequence updates must not create invalid routes.
+
+**API dependencies:**
+
+- GET /admin/routes/{route_id}/stages
+- PUT /admin/routes/{route_id}/stages
+
+## 8.137 Fare Management
+
+**Flow ID:** UF-ADMIN-07
+
+### Primary Flow
+
+1. Administrator opens Fare Management.
+2. Administrator selects a directional route.
+3. Administrator selects the boarding occurrence.
+4. Administrator selects the alighting occurrence.
+5. Administrator enters minimum and maximum fares.
+6. Administrator records the currency and validity period.
+7. Administrator associates the supporting data source.
+8. Application validates the fare information.
+9. Administrator saves the draft.
+10. Administrator verifies the fare.
+11. Administrator publishes the eligible fare estimate.
+
+### Alternative Paths
+
+- Invalid stage order: reject the proposed fare.
+- Minimum exceeds maximum: request correction.
+- Conflicting validity period: resolve the conflict.
+- Insufficient evidence: retain unverified status.
+
+Fare publication must preserve applicable
+historical fare records.
+
+**API namespace:** /admin/fares.
+
+## 8.138 Transport Data Source Management
+
+**Flow ID:** UF-ADMIN-08
+
+### Primary Flow
+
+1. Administrator opens Transport Sources.
+2. Administrator creates or selects a source.
+3. Administrator records its type and description.
+4. Administrator records applicable references.
+5. Administrator reviews licensing information.
+6. Administrator evaluates source reliability.
+7. Administrator saves the source information.
+8. Administrator associates the source with eligible records.
+
+### Alternative Paths
+
+- Unreliable source: flag for appropriate review.
+- Inactive source: prevent inappropriate future use.
+- Licensing uncertainty: restrict affected data usage.
+
+Deactivating a source must not silently
+erase historical provenance information.
+
+**API namespace:** /admin/transport-sources.
+
+## 8.139 Administrative Submission Review
+
+**Flow ID:** UF-ADMIN-09
+
+### Primary Flow
+
+1. Administrator opens the submission review queue.
+2. Administrator selects a pending submission.
+3. Application displays the proposed information.
+4. Application displays the supporting evidence.
+5. Administrator compares existing and proposed values.
+6. Administrator evaluates source reliability.
+7. Administrator evaluates transport data consistency.
+8. Administrator records the review findings.
+
+The reviewer must satisfy applicable
+independence and authorization requirements.
+
+Reviewing a submission must not
+automatically publish its proposed information.
+
+**API namespace:** /admin/submissions.
+
+## 8.140 Submission Decision and Application
+
+**Flow ID:** UF-ADMIN-10
+
+### Primary Flow
+
+1. Administrator completes the submission review.
+2. Administrator selects an eligible decision.
+3. Administrator records the decision reason.
+4. Application validates the review operation.
+5. Application records the decision.
+6. Contributor can retrieve the updated status.
+
+### Decision Options
+
+- Approve.
+- Reject.
+- Request changes.
+
+### Approved Submission Application
+
+1. Administrator selects an approved submission.
+2. Application checks the affected record version.
+3. Administrator reviews the proposed changes.
+4. Administrator confirms application.
+5. Backend applies eligible changes transactionally.
+6. Application records the applied status.
+7. Application displays the resulting record information.
+
+A stale submission must not silently
+overwrite newer transport information.
+
+**API dependencies:**
+
+- POST /admin/submissions/{submission_id}/decision
+- POST /admin/submissions/{submission_id}/apply
+
+## 8.141 Transport Record Verification
+
+**Flow ID:** UF-ADMIN-11
+
+### Primary Flow
+
+1. Administrator selects an eligible transport record.
+2. Application displays its information and source.
+3. Administrator reviews supporting evidence.
+4. Administrator checks relevant geographic information.
+5. Administrator evaluates consistency and accuracy.
+6. Administrator records the verification decision.
+7. Application updates the verification status.
+
+### Verification States
+
+- PENDING
+- VERIFIED
+- REJECTED
+- NEEDS_REVIEW
+
+Verification must remain distinguishable
+from publication.
+
+Unverified information must not be
+represented as verified passenger guidance.
+
+## 8.142 Transport Record Publication
+
+**Flow ID:** UF-ADMIN-12
+
+### Primary Flow
+
+1. Administrator selects an eligible verified record.
+2. Application checks publication requirements.
+3. Application displays affected transport dependencies.
+4. Administrator reviews the proposed publication.
+5. Administrator confirms publication.
+6. Backend applies the publication operation.
+7. Application displays the confirmed publication status.
+8. Affected routing data is identified for processing.
+
+### Publication States
+
+- DRAFT
+- PUBLISHED
+- ARCHIVED
+
+Publication must follow the approved
+transport data governance rules.
+
+A published record requiring graph processing
+must not be represented as active routing data
+before the appropriate graph becomes active.
+
+## 8.143 Operational Restrictions and Urgent Closures
+
+**Flow ID:** UF-ADMIN-13
+
+### Primary Flow
+
+1. Administrator identifies a transport disruption.
+2. Administrator selects the affected stage or route.
+3. Administrator records the applicable restriction.
+4. Administrator records its supporting reason.
+5. Administrator confirms the operational update.
+6. Backend applies the restriction.
+7. Application displays the confirmed operational status.
+8. Affected recommendations are invalidated appropriately.
+
+Urgent closures must not depend solely
+on completion of a routine graph rebuild.
+
+Reactivation requires an authorized operation
+and applicable validation.
+
+Historical journeys must remain preserved.
+
+## 8.144 Routing Graph Build and Validation
+
+**Flow ID:** UF-ADMIN-14
+
+### Primary Flow
+
+1. Administrator opens Routing Graph Management.
+2. Administrator selects the applicable town.
+3. Application displays available dataset information.
+4. Administrator requests a new graph build.
+5. Backend accepts the eligible build request.
+6. Application displays the build status.
+7. Backend validates the generated graph.
+8. Administrator reviews the validation result.
+
+### Graph States
+
+- BUILDING
+- VALIDATING
+- READY
+- ACTIVE
+- RETIRED
+- FAILED
+
+A failed graph must not become active.
+
+The existing eligible active graph remains
+available subject to operational restrictions.
+
+**API dependencies:**
+
+- GET /admin/routing-graphs
+- POST /admin/routing-graphs
+- GET /admin/routing-graphs/{graph_version_id}
+
+## 8.145 Routing Graph Activation
+
+**Flow ID:** UF-ADMIN-15
+
+### Primary Flow
+
+1. Administrator selects a READY graph.
+2. Application displays its validation information.
+3. Application identifies the current active graph.
+4. Administrator reviews the activation consequences.
+5. Administrator confirms activation.
+6. Backend validates dataset compatibility.
+7. Backend activates the eligible graph transactionally.
+8. Application displays the confirmed active version.
+
+Only one routing graph may be active
+per town at a time.
+
+Historical graph references must remain preserved.
+
+**API dependency:**
+
+POST /admin/routing-graphs/{graph_version_id}/activate
+
+## 8.146 Administrative Audit Review
+
+**Flow ID:** UF-ADMIN-16
+
+### Primary Flow
+
+1. Authorized administrator opens Audit Records.
+2. Application retrieves eligible audit entries.
+3. Administrator filters available records.
+4. Administrator selects an audit entry.
+5. Application displays authorized audit details.
+
+### Audit Information
+
+- Responsible actor.
+- Administrative operation.
+- Affected entity.
+- Previous and revised information where applicable.
+- Recorded reason.
+- Operation timestamp.
+- Request correlation identifier.
+
+Audit records must remain read-only
+through ordinary administrative interfaces.
+
+Sensitive credentials and unnecessary
+passenger location information must not appear.
+
+**API namespace:** /admin/audit-logs.
+
+## 8.147 Administrative Conflict and Failure Recovery
+
+**Flow ID:** UF-ADMIN-17
+
+Administrative workflows must handle:
+
+- Concurrent record modification.
+- Stale submission versions.
+- Duplicate transport records.
+- Invalid geographic information.
+- Conflicting fare validity periods.
+- Failed graph builds.
+- Expired administrative sessions.
+- Network interruptions.
+- Unauthorized operations.
+
+### Recovery Flow
+
+1. Application identifies the failure.
+2. Application preserves eligible unsaved input.
+3. Application retrieves current authoritative information.
+4. Administrator reviews the discrepancy.
+5. Administrator corrects or retries the operation.
+6. Application displays the confirmed outcome.
+
+Administrative failures must not create
+partially published or inconsistent transport data.
+
+## 8.148 Administrative Security and Accessibility
+
+Administrative interfaces must provide:
+
+- Role-based access restrictions.
+- Secure authentication.
+- Applicable multi-factor authentication.
+- Explicit confirmation for sensitive operations.
+- Clear verification and publication indicators.
+- Accessible forms and validation messages.
+- Keyboard-compatible interaction.
+- Appropriate session recovery.
+- Protection of sensitive evidence references.
+- Traceable administrative operations.
+
+Administrative actions must follow the
+approved security and data governance requirements.
+
+## 8.149 Contributor Acceptance Criteria
+
+UF-CONTRIB-AC-01:
+Authorized contributors can submit transport information.
+
+UF-CONTRIB-AC-02:
+Submissions identify applicable sources and evidence.
+
+UF-CONTRIB-AC-03:
+Contributors can retrieve their authorized submissions.
+
+UF-CONTRIB-AC-04:
+Eligible submissions can be corrected or cancelled.
+
+UF-CONTRIB-AC-05:
+Reviewer feedback is accessible to the contributor.
+
+UF-CONTRIB-AC-06:
+Submission lifecycle restrictions are enforced.
+
+UF-CONTRIB-AC-07:
+Contributors cannot directly publish transport information.
+
+UF-CONTRIB-AC-08:
+Submission approval remains separate from application.
+
+UF-CONTRIB-AC-09:
+Contributor access respects authorization boundaries.
+
+UF-CONTRIB-AC-10:
+Historical review information remains protected.
+
+## 8.150 Administrative Acceptance Criteria
+
+UF-ADMIN-AC-01:
+Administrative interfaces require authorized access.
+
+UF-ADMIN-AC-02:
+Administrators can manage eligible town records.
+
+UF-ADMIN-AC-03:
+Coverage changes reflect transport data readiness.
+
+UF-ADMIN-AC-04:
+Administrators can manage eligible public places.
+
+UF-ADMIN-AC-05:
+Administrators can manage eligible matatu stages.
+
+UF-ADMIN-AC-06:
+Stage accessibility information supports unknown values.
+
+UF-ADMIN-AC-07:
+Directional route variants remain independently identifiable.
+
+UF-ADMIN-AC-08:
+Route stage sequences preserve valid ordering.
+
+UF-ADMIN-AC-09:
+Repeated physical stages retain distinct occurrences.
+
+UF-ADMIN-AC-10:
+Fare records preserve directional segment eligibility.
+
+UF-ADMIN-AC-11:
+Fare validity conflicts prevent invalid publication.
+
+UF-ADMIN-AC-12:
+Transport records retain applicable source information.
+
+UF-ADMIN-AC-13:
+Submission reviews enforce independence requirements.
+
+UF-ADMIN-AC-14:
+Administrators can approve, reject or request changes.
+
+UF-ADMIN-AC-15:
+Approved submissions are applied through eligible operations.
+
+UF-ADMIN-AC-16:
+Stale submissions cannot silently overwrite newer records.
+
+UF-ADMIN-AC-17:
+Verification remains distinct from publication.
+
+UF-ADMIN-AC-18:
+Publication enforces transport data eligibility.
+
+UF-ADMIN-AC-19:
+Urgent restrictions invalidate affected recommendations.
+
+UF-ADMIN-AC-20:
+Administrators can request eligible routing graph builds.
+
+UF-ADMIN-AC-21:
+Failed routing graphs cannot be activated.
+
+UF-ADMIN-AC-22:
+Only one routing graph is active per town.
+
+UF-ADMIN-AC-23:
+Graph activation preserves historical journey references.
+
+UF-ADMIN-AC-24:
+Authorized administrators can review audit records.
+
+UF-ADMIN-AC-25:
+Ordinary administrative interfaces cannot modify audit records.
+
+UF-ADMIN-AC-26:
+Concurrent modifications provide appropriate recovery.
+
+UF-ADMIN-AC-27:
+Failed operations do not create partial publication states.
+
+UF-ADMIN-AC-28:
+Sensitive administrative operations require confirmation.
+
+UF-ADMIN-AC-29:
+Administrative interfaces support accessibility requirements.
+
+UF-ADMIN-AC-30:
+Administrative operations remain traceable.
+
+
+## 8.151 Accessibility and Inclusive Design Overview
+
+MatLink must support passengers with different
+physical, sensory, cognitive and technical abilities.
+
+Inclusive design must consider:
+
+- Visual impairments.
+- Hearing impairments.
+- Mobility limitations.
+- Motor impairments.
+- Cognitive accessibility.
+- Limited digital literacy.
+- Language differences.
+- Limited internet connectivity.
+- Low-performance mobile devices.
+
+Accessibility requirements apply throughout
+passenger and administrative workflows.
+
+WCAG 2.2 Level AA is the proposed accessibility
+baseline, alongside applicable native mobile
+accessibility requirements.
+
+## 8.152 Screen Reader Navigation
+
+**Flow ID:** UF-ACCESS-01
+
+1. Passenger opens MatLink using a screen reader.
+2. Application announces the current screen.
+3. Passenger navigates logically ordered controls.
+4. Application announces meaningful labels and states.
+5. Passenger selects origin and destination.
+6. Passenger reviews journey recommendations.
+7. Passenger accesses text-based navigation guidance.
+8. Passenger confirms eligible journey progress.
+
+Interactive elements must expose accessible
+names, roles, values and states.
+
+Decorative elements must not introduce
+unnecessary screen reader announcements.
+
+Maps must not be the only source of
+essential journey information.
+
+## 8.153 Visual Accessibility
+
+**Flow ID:** UF-ACCESS-02
+
+The application must support:
+
+- Sufficient text contrast.
+- Sufficient interactive component contrast.
+- Operating system text scaling.
+- Visible focus indicators.
+- Readable typography.
+- Meaningful icons with accessible labels.
+- Non-colour-only status indicators.
+- Layout adaptation to larger text sizes.
+
+Journey instructions must remain readable
+without clipping or overlapping essential controls.
+
+Fare availability, operational restrictions
+and journey states must not depend exclusively
+on colour recognition.
+
+## 8.154 Motor and Interaction Accessibility
+
+**Flow ID:** UF-ACCESS-03
+
+The application must provide:
+
+- Appropriately sized touch targets.
+- Sufficient spacing between controls.
+- Alternatives to complex gestures.
+- Alternatives to drag-only interactions.
+- Accessible confirmation controls.
+- Predictable navigation behaviour.
+- Reduced-motion support where applicable.
+
+Administrative interfaces must support
+keyboard navigation and visible focus.
+
+Passengers must not be required to perform
+precise map gestures to select a location.
+
+## 8.155 Accessible Journey Preferences
+
+**Flow ID:** UF-ACCESS-04
+
+### Primary Flow
+
+1. Passenger opens journey planning preferences.
+2. Passenger reviews accessibility options.
+3. Passenger selects the applicable preference.
+4. Application explains the selected constraint.
+5. Passenger requests journey recommendations.
+6. Application evaluates available accessibility data.
+7. Application displays eligible recommendations.
+8. Passenger reviews accessibility limitations.
+9. Passenger confirms the preferred journey.
+
+### Supported Preferences
+
+- NO_PREFERENCE
+- PREFER_ACCESSIBLE
+- REQUIRE_VERIFIED_ACCESSIBLE
+
+Unknown accessibility information must not
+be treated as verified accessibility.
+
+Strict accessibility constraints must not
+be silently relaxed.
+
+## 8.156 Mobility and Walking Requirements
+
+**Flow ID:** UF-ACCESS-05
+
+### Primary Flow
+
+1. Passenger opens journey preferences.
+2. Passenger selects a supported walking limit.
+3. Application evaluates eligible journey connections.
+4. Application displays walking distances.
+5. Application displays available accessibility details.
+6. Passenger reviews the proposed journey.
+7. Passenger confirms or adjusts the preferences.
+
+Where available, accessibility information
+should distinguish stage accessibility from
+vehicle and pedestrian connection accessibility.
+
+An accessible stage does not establish
+that the entire journey is accessible.
+
+Unknown pedestrian conditions must be
+communicated appropriately.
+
+## 8.157 Accessible Navigation Instructions
+
+**Flow ID:** UF-ACCESS-06
+
+Active navigation must provide essential
+instructions through accessible presentation.
+
+Supported presentation methods include:
+
+- Written journey instructions.
+- Screen reader announcements.
+- Visual navigation indicators.
+- Eligible local notifications.
+- Optional sound and vibration.
+
+The application must not depend exclusively
+on audio, colour, maps or animation.
+
+Passengers must retain access to boarding,
+transfer and alighting instructions when
+optional notification channels are unavailable.
+
+## 8.158 Cognitive Accessibility and Digital Literacy
+
+**Flow ID:** UF-ACCESS-07
+
+The application must use:
+
+- Familiar transport terminology.
+- Clear and concise instructions.
+- Predictable navigation patterns.
+- Consistent action labels.
+- Understandable error messages.
+- Progressive disclosure of journey details.
+- Explicit confirmation for destructive actions.
+
+Technical backend error codes must not
+replace understandable passenger messages.
+
+Passengers should not need to understand
+routing algorithms or transport data models
+to complete a journey.
+
+## 8.159 Language and Localization
+
+**Flow ID:** UF-ACCESS-08
+
+English and Kiswahili are proposed initial
+language options for MatLink.
+
+### Language Selection Flow
+
+1. Passenger opens language settings.
+2. Application displays supported languages.
+3. Passenger selects an available language.
+4. Application applies the selected language.
+5. Passenger continues using the application.
+
+Localization must account for:
+
+- Navigation instructions.
+- Form labels.
+- Error messages.
+- Notification messages.
+- Accessibility labels.
+- Date and time presentation.
+- Currency presentation.
+
+Official place names and local transport
+terminology must remain recognizable.
+
+Final MVP language coverage requires approval.
+
+## 8.160 Permission Denial and Recovery
+
+**Flow ID:** UF-EXCEPT-01
+
+| Permission | Required Alternative |
+|---|---|
+| Location denied | Manual location selection and guidance |
+| Location revoked | Stop unauthorized location processing |
+| Notifications denied | Retain visible in-app instructions |
+| Background location unavailable | Explain affected navigation limitations |
+
+Permission denial must not prevent
+unrelated application functionality.
+
+The application must explain why a
+permission is requested and provide an
+appropriate alternative where possible.
+
+## 8.161 Network and Service Failure
+
+**Flow ID:** UF-EXCEPT-02
+
+### Primary Flow
+
+1. Application detects a failed request.
+2. Application identifies the applicable failure category.
+3. Application preserves eligible user input.
+4. Application displays an understandable explanation.
+5. Application offers an appropriate recovery action.
+6. Passenger retries or selects an available alternative.
+
+### Recovery Options
+
+- Retry the request.
+- Review eligible cached information.
+- Continue manual navigation.
+- Return to the previous screen.
+- Change the selected location.
+- Cancel the current operation.
+
+Technical failure must not be represented
+as proof that transport information does not exist.
+
+## 8.162 External Mapping Service Failure
+
+**Flow ID:** UF-EXCEPT-03
+
+### Primary Flow
+
+1. Application detects unavailable mapping functionality.
+2. Application identifies affected features.
+3. Application retains available textual information.
+4. Passenger accesses eligible location or stage details.
+5. Application offers alternative navigation methods.
+6. Passenger retries the affected service when appropriate.
+
+Map rendering failure must not automatically
+disable independent transport discovery features.
+
+Unavailable pedestrian directions must not
+be replaced with fabricated walking instructions.
+
+## 8.163 Incomplete Transport Information
+
+**Flow ID:** UF-EXCEPT-04
+
+The application must communicate incomplete
+transport information accurately.
+
+| Missing Information | Required Behaviour |
+|---|---|
+| Fare estimate | Display unavailable or partial fare status |
+| Accessibility details | Display unknown accessibility |
+| Walking duration | Explain that duration is unavailable |
+| Route duration | Display applicable estimate limitations |
+| Stage landmarks | Retain other available location details |
+| Transport coverage | Explain the applicable coverage limitation |
+
+Unknown values must not be replaced
+with misleading defaults.
+
+Incomplete information must remain distinct
+from confirmed negative information.
+
+## 8.164 Invalid Input and Form Recovery
+
+**Flow ID:** UF-EXCEPT-05
+
+### Primary Flow
+
+1. Passenger or administrator enters information.
+2. Application validates applicable fields.
+3. Application identifies invalid information.
+4. Application displays field-specific feedback.
+5. User corrects the affected fields.
+6. Application validates the corrected information.
+7. User continues the intended operation.
+
+Valid fields should remain preserved.
+
+Validation feedback must be accessible
+and must not depend exclusively on colour.
+
+Sensitive credential fields must follow
+applicable security requirements.
+
+## 8.165 Loading, Empty and Error States
+
+Every applicable interface must account for:
+
+| State | Required Behaviour |
+|---|---|
+| INITIAL | Display available actions |
+| LOADING | Communicate processing progress |
+| SUCCESS | Display the confirmed result |
+| EMPTY | Explain the absence of eligible records |
+| ERROR | Explain the failure and recovery options |
+| OFFLINE | Identify connectivity limitations |
+| STALE | Identify outdated information |
+| PENDING_SYNC | Distinguish local and confirmed state |
+| UNAUTHORIZED | Protect restricted information |
+
+These are interface state categories.
+
+They do not establish new backend
+enumerations or API response codes.
+
+Loading states must not continue indefinitely
+without an appropriate timeout or recovery path.
+
+## 8.166 Low-Resource Device Experience
+
+**Flow ID:** UF-EXCEPT-06
+
+MatLink must consider passengers using
+devices with limited processing power,
+storage, battery capacity or mobile data.
+
+The application should:
+
+- Avoid unnecessary background requests.
+- Minimize unnecessary location processing.
+- Limit excessive animation.
+- Use appropriately sized assets.
+- Reuse eligible cached information.
+- Avoid unnecessary map rendering.
+- Provide text-based alternatives.
+- Communicate unavailable functionality.
+
+Core transport information must remain
+accessible when optional visual features
+cannot be rendered reliably.
+
+Supported device and operating system
+baselines remain implementation decisions.
+
+## 8.167 Authentication and Authorization Failures
+
+**Flow ID:** UF-EXCEPT-07
+
+### Primary Flow
+
+1. Application detects an authentication or
+   authorization failure.
+2. Application protects restricted information.
+3. Application identifies the appropriate recovery path.
+4. User restores authentication where applicable.
+5. Application revalidates the requested operation.
+6. Application restores eligible functionality.
+
+### Rules
+
+- Expired sessions require appropriate recovery.
+- Unauthorized resources must remain protected.
+- Guest navigation remains available where eligible.
+- Administrative restrictions must not be bypassed.
+- Private account data must not leak during recovery.
+
+Authentication failure must not silently
+discard eligible pending journey operations.
+
+## 8.168 Accessibility Validation and User Research
+
+Accessibility validation must include:
+
+- Screen reader testing.
+- Text scaling testing.
+- Colour contrast evaluation.
+- Keyboard navigation testing.
+- Touch target evaluation.
+- Reduced-motion testing.
+- Notification accessibility testing.
+- Low-connectivity testing.
+- Representative device testing.
+- Usability testing with diverse passengers.
+
+Testing should include passengers with
+relevant accessibility needs and different
+levels of digital literacy.
+
+Automated accessibility checks alone
+must not establish complete accessibility.
+
+## 8.169 Accessibility Acceptance Criteria
+
+UF-ACCESS-AC-01:
+Essential controls expose accessible names and states.
+
+UF-ACCESS-AC-02:
+Screen reader navigation follows a logical order.
+
+UF-ACCESS-AC-03:
+Essential journey information has a text-based alternative.
+
+UF-ACCESS-AC-04:
+Text and interactive components meet applicable contrast requirements.
+
+UF-ACCESS-AC-05:
+Text scaling preserves essential information and controls.
+
+UF-ACCESS-AC-06:
+Meaningful status information does not depend solely on colour.
+
+UF-ACCESS-AC-07:
+Interactive controls meet applicable touch target requirements.
+
+UF-ACCESS-AC-08:
+Complex gestures have appropriate alternatives.
+
+UF-ACCESS-AC-09:
+Administrative interfaces support keyboard navigation.
+
+UF-ACCESS-AC-10:
+Passengers can configure supported accessibility preferences.
+
+UF-ACCESS-AC-11:
+Unknown accessibility is not presented as verified accessibility.
+
+UF-ACCESS-AC-12:
+Strict accessibility constraints are not silently relaxed.
+
+UF-ACCESS-AC-13:
+Stage accessibility does not imply complete journey accessibility.
+
+UF-ACCESS-AC-14:
+Navigation instructions remain available without optional audio alerts.
+
+UF-ACCESS-AC-15:
+Error messages use understandable passenger terminology.
+
+UF-ACCESS-AC-16:
+Supported language settings apply consistently.
+
+UF-ACCESS-AC-17:
+Reduced-motion preferences are respected where applicable.
+
+UF-ACCESS-AC-18:
+Accessibility validation includes manual testing.
+
+## 8.170 Exceptional Flow Acceptance Criteria
+
+UF-EXCEPT-AC-01:
+Permission denial provides eligible alternative workflows.
+
+UF-EXCEPT-AC-02:
+Revoked permissions stop unauthorized processing.
+
+UF-EXCEPT-AC-03:
+Failed requests preserve eligible user input.
+
+UF-EXCEPT-AC-04:
+Technical failures remain distinct from empty results.
+
+UF-EXCEPT-AC-05:
+Mapping failures preserve independent eligible functionality.
+
+UF-EXCEPT-AC-06:
+Missing transport information is communicated accurately.
+
+UF-EXCEPT-AC-07:
+Unknown values are not replaced with misleading defaults.
+
+UF-EXCEPT-AC-08:
+Invalid inputs receive accessible validation feedback.
+
+UF-EXCEPT-AC-09:
+Loading states provide appropriate timeout recovery.
+
+UF-EXCEPT-AC-10:
+Offline and stale information remain distinguishable.
+
+UF-EXCEPT-AC-11:
+Pending synchronization remains distinguishable from confirmed state.
+
+UF-EXCEPT-AC-12:
+Optional visual failures do not unnecessarily block core functionality.
+
+UF-EXCEPT-AC-13:
+Authentication failures protect private account information.
+
+UF-EXCEPT-AC-14:
+Authorization failures do not expose restricted resources.
+
+UF-EXCEPT-AC-15:
+Eligible pending journey operations remain protected during recovery.
+
+
+## 8.171 Consolidated Acceptance Criteria Register
+
+| Category | Identifier Prefix | Count |
+|---|---|---:|
+| Authentication | UF-AUTH-AC | 15 |
+| Location discovery | UF-LOC-AC | 22 |
+| Journey planning | UF-PLAN-AC | 28 |
+| Active navigation | UF-NAV-AC | 35 |
+| Journey recovery | UF-REC-AC | 30 |
+| Saved places | UF-SAVED-AC | 12 |
+| Notifications | UF-NOTIF-AC | 12 |
+| Account management | UF-ACCOUNT-AC | 14 |
+| Contributor workflows | UF-CONTRIB-AC | 10 |
+| Administrative workflows | UF-ADMIN-AC | 30 |
+| Accessibility | UF-ACCESS-AC | 18 |
+| Exceptional flows | UF-EXCEPT-AC | 15 |
+| Total | | 241 |
+
+Acceptance criteria define expected behaviour.
+
+Their documentation does not establish that
+the corresponding functionality is implemented
+or has passed validation.
+
+## 8.172 Cross-Document Traceability
+
+| Document | User Flow Dependency |
+|---|---|
+| requirements.docs | Functional and non-functional requirements |
+| architecture.docs | System responsibilities and technical boundaries |
+| database-design.docs | Entities, relationships and lifecycle states |
+| api-specification.docs | Requests, responses and operation contracts |
+| ui-ux-design.docs | Screens, components and interaction patterns |
+| development-roadmap.docs | Implementation sequence and delivery milestones |
+
+Every implemented user flow must remain
+traceable to applicable system requirements.
+
+Conflicting specifications must be reconciled
+before affected functionality is implemented.
+
+## 8.173 Requirements Alignment
+
+User flows must preserve the following
+core MatLink requirements:
+
+- Guest-first transport discovery.
+- GPS and manual location selection.
+- Geographic coverage validation.
+- Directional matatu route discovery.
+- Direct and multi-matatu journey planning.
+- Walking connections.
+- Transparent fare estimates.
+- Active journey navigation.
+- Boarding and alighting guidance.
+- Journey deviation recovery.
+- Eligible offline navigation.
+- Accessible passenger interactions.
+- Secure account management.
+- Verified transport information.
+- Administrative data governance.
+
+New functionality must not be introduced
+without evaluating its requirements impact.
+
+## 8.174 Architecture Alignment
+
+User flows must respect the approved
+system responsibility boundaries.
+
+### Mobile Application
+
+- Passenger interaction.
+- Device permissions.
+- Local guest state.
+- Eligible cached navigation.
+- Local location processing.
+- Manual progress confirmation.
+- Local notifications.
+- Pending synchronization management.
+
+### Backend
+
+- Authentication and authorization.
+- Transport information retrieval.
+- Route planning.
+- Fare estimation.
+- Registered journey persistence.
+- Administrative operations.
+- Data verification and publication.
+- Routing graph management.
+
+### Database
+
+- Persistent data integrity.
+- Account ownership.
+- Historical journey preservation.
+- Transport provenance.
+- Transactional state changes.
+- Administrative audit records.
+
+External provider failures must not
+unnecessarily disable independent functionality.
+
+## 8.175 Database and API Reconciliation
+
+The following areas require explicit
+cross-document reconciliation:
+
+- Journey state revisions.
+- Single active journey restrictions.
+- Superseded journey legs.
+- Walking-only journey graph references.
+- Per-leg routing graph references.
+- Saved place stage references.
+- Resource version tracking.
+- Durable idempotency records.
+- Submission baseline versions.
+- Published transport record revisions.
+- Account deletion processing.
+- Operational restriction enforcement.
+- Asynchronous operation tracking.
+
+These items are outstanding design dependencies.
+
+Their presence in user flows does not
+automatically establish database support
+or an implemented API contract.
+
+## 8.176 UI and UX Design Handoff
+
+The UI and UX specification must translate
+approved user flows into screen designs
+and interaction patterns.
+
+### Passenger Design Areas
+
+- First launch and authentication.
+- Home and location selection.
+- Destination search.
+- Coverage information.
+- Nearby stage discovery.
+- Stage and route details.
+- Journey preferences.
+- Journey recommendations.
+- Journey details.
+- Active navigation.
+- Boarding and alighting confirmation.
+- Transfer guidance.
+- Journey recalculation.
+- Journey completion.
+- Journey history.
+- Saved places.
+- Profile and settings.
+- Privacy and account management.
+
+### Administrative Design Areas
+
+- Administrative authentication.
+- Dashboard.
+- Town and coverage management.
+- Place and stage management.
+- Route and sequence management.
+- Fare management.
+- Transport source management.
+- Contributor submissions.
+- Verification and publication.
+- Operational restrictions.
+- Routing graph management.
+- Audit records.
+
+These are design areas rather than a
+mandatory one-screen-per-flow inventory.
+
+Related interactions may share screens
+where usability supports consolidation.
+
+## 8.177 Required Interface States
+
+The UI and UX specification must account for
+applicable interface states across all flows.
+
+- Initial.
+- Loading.
+- Success.
+- Empty.
+- Error.
+- Offline.
+- Stale information.
+- Pending synchronization.
+- Permission denied.
+- Unauthorized.
+- Confirmation required.
+- Operation pending.
+
+Every critical operation must communicate
+its current state and available next action.
+
+## 8.178 End-to-End Validation Scenarios
+
+| ID | Scenario | Expected Outcome |
+|---|---|---|
+| UF-E2E-01 | Guest plans a direct matatu journey | Valid recommendation without registration |
+| UF-E2E-02 | Registered passenger plans a multi-matatu journey | Correct ordered journey legs |
+| UF-E2E-03 | Passenger denies location permission | Manual planning remains available |
+| UF-E2E-04 | Passenger selects an unsupported location | Coverage limitation communicated |
+| UF-E2E-05 | Passenger requests a walking-only journey | Eligible pedestrian guidance |
+| UF-E2E-06 | Passenger receives incomplete fare information | Fare uncertainty communicated |
+| UF-E2E-07 | Passenger completes an active journey | Correct terminal state |
+| UF-E2E-08 | Passenger misses an alighting stage | Eligible recovery options |
+| UF-E2E-09 | Passenger loses connectivity | Eligible cached navigation |
+| UF-E2E-10 | Connectivity returns | Safe progress synchronization |
+| UF-E2E-11 | Journey revision conflict occurs | Authoritative state reconciliation |
+| UF-E2E-12 | Passenger uses a screen reader | Accessible essential journey controls |
+| UF-E2E-13 | Strict accessibility constraint cannot be satisfied | No silent constraint relaxation |
+| UF-E2E-14 | Contributor submits a transport correction | Authorized review workflow |
+| UF-E2E-15 | Administrator publishes verified route information | Controlled publication |
+| UF-E2E-16 | Administrator activates a validated graph | Consistent active graph version |
+| UF-E2E-17 | Administrator applies an urgent closure | Affected recommendations invalidated |
+| UF-E2E-18 | Passenger requests account deletion | Accurate deletion request status |
+
+These scenarios complement the detailed
+acceptance criteria rather than replacing them.
+
+## 8.179 User Flow Testing Strategy
+
+Validation must include:
+
+- Individual user flow testing.
+- End-to-end journey testing.
+- API integration testing.
+- State transition testing.
+- Permission handling testing.
+- Offline and synchronization testing.
+- Authentication and authorization testing.
+- Accessibility testing.
+- Administrative workflow testing.
+- Representative device testing.
+- Field usability testing.
+
+Testing must include successful,
+unsuccessful and interrupted workflows.
+
+## 8.180 MVP Release Validation
+
+Before release, the implementation must
+demonstrate the applicable MVP capabilities:
+
+- Guest journey planning.
+- Registered journey persistence.
+- Supported geographic coverage.
+- Direct and multi-matatu routing.
+- Transparent fare uncertainty.
+- Manual and location-assisted navigation.
+- Journey recovery.
+- Eligible offline guidance.
+- Accessible essential interactions.
+- Secure administrative workflows.
+- Verified transport data.
+- Consistent routing graph activation.
+
+Release approval requires implementation
+evidence and completed validation.
+
+Documentation completion alone does not
+establish release readiness.
+
+## 8.181 Outstanding User Flow Decisions
+
+The following decisions remain open:
+
+1. Initial pilot town and coverage boundaries.
+2. Initial supported application languages.
+3. Minimum supported mobile operating systems.
+4. Location accuracy and freshness thresholds.
+5. Boarding and alighting proximity thresholds.
+6. Route deviation detection thresholds.
+7. Background location behaviour.
+8. Pedestrian routing provider capabilities.
+9. Offline cache retention and storage limits.
+10. Recommendation expiration duration.
+11. Synchronization retry and conflict policies.
+12. Account verification and recovery mechanisms.
+13. Account deletion processing and retention.
+14. Administrative authentication and MFA.
+15. Contributor evidence collection standards.
+16. Transport verification frequency.
+17. Accessibility research and testing participants.
+18. Guest-to-account data migration policy.
+
+These decisions must be resolved at the
+appropriate design or implementation milestone.
+
+## 8.182 Future Release Boundaries
+
+The following capabilities remain outside
+the initial MVP unless separately approved:
+
+- Digital fare payments.
+- Electronic ticketing.
+- Live vehicle tracking.
+- Guaranteed vehicle arrival predictions.
+- Fleet management.
+- Ride-hailing.
+- Nationwide transport coverage.
+- Fully offline route generation.
+- Remote push notification infrastructure.
+- Automatic guest-to-account data migration.
+- Real-time vehicle occupancy information.
+
+Future capabilities require corresponding
+requirements and architecture revisions.
+
+## 8.183 User Flow Change Management
+
+Changes to approved user flows must consider:
+
+- Affected passenger or administrative roles.
+- Functional requirements.
+- Security and privacy requirements.
+- Accessibility requirements.
+- Database dependencies.
+- API contract dependencies.
+- Interface design dependencies.
+- Acceptance criteria.
+- Implementation milestones.
+
+Material changes must be documented
+and reconciled across affected specifications.
+
+## 8.184 Specification Precedence
+
+Section 8 contains the revised version 1.1
+user flow specification.
+
+Where Section 8 explicitly revises an earlier
+user flow, the revised behaviour takes precedence.
+
+Earlier sections remain historical context.
+
+Internal inconsistencies and cross-document
+conflicts must be resolved before implementation.
+
+This document does not independently override
+approved security, database integrity or
+API contract requirements.
+
+## 8.185 Final Documentation Checklist
+
+- [x] User roles and access documented.
+- [x] Authentication workflows documented.
+- [x] Location and coverage workflows documented.
+- [x] Destination discovery documented.
+- [x] Stage discovery documented.
+- [x] Journey planning documented.
+- [x] Active navigation documented.
+- [x] Journey lifecycle documented.
+- [x] Journey recovery documented.
+- [x] Offline behaviour documented.
+- [x] Saved places documented.
+- [x] Notification workflows documented.
+- [x] Account management documented.
+- [x] Contributor workflows documented.
+- [x] Administrative workflows documented.
+- [x] Accessibility requirements documented.
+- [x] Exceptional flows documented.
+- [x] Acceptance criteria documented.
+- [x] Cross-document dependencies identified.
+- [ ] Outstanding design decisions resolved.
+- [ ] Cross-document conflicts fully reconciled.
+- [ ] UI and UX designs validated.
+- [ ] Implementation completed.
+- [ ] Acceptance testing completed.
+- [ ] MVP release approved.
+
+## 8.186 Revised User Flow Specification Conclusion
+
+MatLink version 1.1 defines the intended
+passenger, contributor and administrative
+experiences for the initial transport
+navigation platform.
+
+The specification prioritizes:
+
+- Accessible public transport discovery.
+- Reliable and transparent journey planning.
+- Passenger-controlled navigation.
+- Graceful recovery from interruptions.
+- Responsible handling of passenger information.
+- Verified transport data.
+- Maintainable administrative workflows.
+
+The revised user flows provide the behavioural
+foundation for interface design, implementation
+and acceptance testing.
+
+Document Version: 1.1
+Document Status: Revised Draft
+Target Release: MVP

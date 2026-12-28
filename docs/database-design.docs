@@ -1,7 +1,7 @@
 # MatLink
 # Database Design Document
 
-**Document Version:** 1.0  
+**Document Version:** 1.1
 **Project:** MatLink  
 **Database:** PostgreSQL with PostGIS  
 **Document Status:** Proposed Design
@@ -735,3 +735,2588 @@ The `route_stages` relationship will form an important foundation for route disc
 The database design prioritizes geographic searches, data integrity, transport information verification, fare history, and future scalability.
 
 This document will guide the creation of the database schema, migrations, repositories, and backend data-access logic.
+---
+
+# 12. Database Design Refinements
+
+This section defines the revised database requirements for
+MatLink version 1.1. Where conflicts exist, these refinements
+supersede the earlier proposed design.
+
+## 12.1 Database Design Principles
+
+- Maintain relational data integrity.
+- Normalize operational data to Third Normal Form (3NF).
+- Use denormalization only where performance or historical
+  preservation justifies it.
+- Separate transport information from personal user data.
+- Support guest journey planning without mandatory registration.
+- Preserve historical journey and fare information.
+- Support incremental expansion across Kenyan towns.
+- Avoid unnecessary infrastructure complexity during the MVP.
+
+## 12.2 Database Naming Conventions
+
+- Table names must use plural snake_case.
+- Column names must use snake_case.
+- Primary keys must use id.
+- Foreign keys must use the referenced entity name followed by _id.
+- Index names must begin with idx_.
+- Unique constraints must begin with uq_.
+- Check constraints must begin with chk_.
+- Foreign key constraints must begin with fk_.
+- Migration files must follow a consistent sequential naming convention.
+
+## 12.3 Standard Data Types
+
+| Data Type | Purpose |
+|---|---|
+| UUID | Primary and foreign identifiers |
+| TEXT | Variable-length textual information |
+| VARCHAR | Bounded textual information |
+| INTEGER | Sequence numbers and durations |
+| BIGINT | Large counters |
+| BOOLEAN | Binary states |
+| TIMESTAMPTZ | Timezone-aware timestamps |
+| NUMERIC(10,2) | Monetary values |
+| JSONB | Structured metadata and historical snapshots |
+| GEOGRAPHY(POINT,4326) | Geographic coordinates |
+| GEOGRAPHY(MULTIPOLYGON,4326) | Geographic boundaries |
+
+Additional standards:
+
+- Store timestamps consistently in UTC.
+- Display timestamps using the appropriate local timezone.
+- Store monetary values using exact numeric types.
+- Use KES as the default currency for Kenyan transport.
+- Store durations in seconds in the revised physical schema.
+- Store distances in metres.
+- Never represent unknown values as zero.
+- Use NOT NULL constraints for mandatory attributes.
+
+## 12.4 PostgreSQL Extensions
+
+The following extensions are proposed:
+
+| Extension | Purpose |
+|---|---|
+| postgis | Geographic storage and spatial queries |
+| pg_trgm | Approximate text and destination searches |
+| btree_gist | Combined exclusion constraints for fare validity |
+
+Extensions must be enabled through version-controlled
+database migrations.
+
+Extension availability must be verified before deployment.
+
+UUID generation should use PostgreSQL's supported
+gen_random_uuid() function.
+
+
+## 12.5 Revised Entity Inventory
+
+The revised database design contains 16 tables.
+
+| Table | Responsibility |
+|---|---|
+| users | Registered user accounts |
+| auth_sessions | Authentication and session management |
+| towns | Supported geographic areas |
+| places | Searchable destinations |
+| stages | Matatu boarding and alighting locations |
+| matatu_routes | Directed matatu route variants |
+| route_stages | Ordered stage occurrences |
+| fares | Estimated fares and fare history |
+| saved_places | User-defined saved locations |
+| journeys | Complete passenger journeys |
+| journey_legs | Walking and matatu journey segments |
+| journey_events | Journey progress and navigation events |
+| data_submissions | Proposed transport data changes |
+| transport_sources | Transport data provenance |
+| admin_audit_logs | Administrative accountability |
+| routing_graph_versions | Routing network version management |
+
+The four additional supporting tables are:
+
+- auth_sessions
+- transport_sources
+- admin_audit_logs
+- routing_graph_versions
+
+## 12.6 Revised Entity Relationships
+
+| Parent | Child | Relationship |
+|---|---|---|
+| users | auth_sessions | One-to-Many |
+| users | saved_places | One-to-Many |
+| users | journeys | One-to-Many |
+| users | data_submissions | One-to-Many |
+| users | admin_audit_logs | One-to-Many |
+| towns | places | One-to-Many |
+| towns | stages | One-to-Many |
+| towns | matatu_routes | One-to-Many |
+| towns | routing_graph_versions | One-to-Many |
+| matatu_routes | route_stages | One-to-Many |
+| stages | route_stages | One-to-Many |
+| matatu_routes | fares | One-to-Many |
+| route_stages | fares | One-to-Many per boarding or alighting reference |
+| journeys | journey_legs | One-to-Many |
+| journeys | journey_events | One-to-Many |
+| journey_legs | journey_events | One-to-Many |
+| routing_graph_versions | journeys | One-to-Many |
+| transport_sources | stages | One-to-Many |
+| transport_sources | matatu_routes | One-to-Many |
+| transport_sources | fares | One-to-Many |
+
+## 12.7 Logical Data Domains
+
+The database entities are organized into six logical domains.
+
+### Identity and Authentication
+
+- users
+- auth_sessions
+
+### Geographic Information
+
+- towns
+- places
+- stages
+
+### Transport Network
+
+- matatu_routes
+- route_stages
+- fares
+- routing_graph_versions
+
+### Passenger Journeys
+
+- journeys
+- journey_legs
+- journey_events
+- saved_places
+
+### Transport Data Governance
+
+- transport_sources
+- data_submissions
+
+### Administrative Accountability
+
+- admin_audit_logs
+
+These domains represent logical boundaries within a single
+PostgreSQL database.
+
+Separate databases and microservices are not required for
+the MVP.
+
+## 12.8 Common Entity Standards
+
+Where applicable, entities must include:
+
+- id
+- created_at
+- updated_at
+- created_by
+- updated_by
+
+Transport entities must additionally support:
+
+- source identification.
+- verification status.
+- publication status.
+- operational status, where applicable.
+- last verification timestamp.
+- responsible reviewer.
+
+Historical and append-only records do not require updated_at
+unless modification is explicitly permitted.
+
+Foreign key columns must use the same data type as their
+referenced primary keys.
+
+Database constraints must enforce mandatory relationships
+and prevent invalid records.
+
+
+## 12.9 Revised User Entity
+
+Table: users
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| full_name | VARCHAR(150) | Required |
+| email | VARCHAR(254) | Required, unique |
+| password_hash | TEXT | Required for password authentication |
+| role | VARCHAR(30) | Required |
+| is_active | BOOLEAN | Default TRUE |
+| email_verified_at | TIMESTAMPTZ | Nullable |
+| last_login_at | TIMESTAMPTZ | Nullable |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+| deleted_at | TIMESTAMPTZ | Nullable |
+
+### Supported Roles
+
+- PASSENGER
+- ADMINISTRATOR
+- DATA_CONTRIBUTOR
+
+### User Constraints
+
+- Email addresses must be normalized before storage.
+- Email uniqueness must be enforced case-insensitively.
+- Password hashes must never be returned through the API.
+- Argon2id is the proposed password hashing algorithm.
+- Public registration must not grant administrative privileges.
+- Deactivated accounts must not create authenticated sessions.
+- Role values must be enforced through database constraints.
+- Administrative role changes must be audited.
+
+## 12.10 Authentication Sessions
+
+Table: auth_sessions
+
+Stores authentication session information and supports
+refresh token rotation and session revocation.
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| user_id | UUID | Foreign key, required |
+| refresh_token_hash | TEXT | Required, unique |
+| token_family_id | UUID | Required |
+| replaced_by_session_id | UUID | Nullable foreign key |
+| device_name | VARCHAR(150) | Nullable |
+| created_at | TIMESTAMPTZ | Required |
+| last_used_at | TIMESTAMPTZ | Nullable |
+| expires_at | TIMESTAMPTZ | Required |
+| revoked_at | TIMESTAMPTZ | Nullable |
+| revocation_reason | TEXT | Nullable |
+
+### Session Rules
+
+- Every session must belong to an existing user.
+- Raw refresh tokens must never be stored.
+- Expired sessions must not authorize requests.
+- Revoked sessions must not authorize requests.
+- Refresh tokens must be rotated after successful use.
+- Token rotation must be performed transactionally.
+- Reuse of a rotated token must trigger token-family revocation.
+- Account deactivation must revoke all active sessions.
+- Password resets must revoke existing sessions.
+- Users must be able to terminate their own sessions.
+- Expired session records must follow a defined retention policy.
+
+### Session Indexes
+
+- Unique index on refresh_token_hash.
+- Index on user_id.
+- Index on expires_at.
+- Index on token_family_id.
+- Partial index for non-revoked sessions.
+
+## 12.11 Guest User Data Management
+
+MatLink must support journey planning without requiring
+account registration.
+
+### Guest Access Rules
+
+- Guests must not require records in the users table.
+- Guests may search destinations and nearby stages.
+- Guests may request direct and multi-matatu journeys.
+- Guests may receive fare estimates.
+- Guests may access active journey navigation.
+- Guest journey state should primarily remain on the device.
+- Temporary server-side journey records must have an
+  expiration policy and secure access credentials.
+- A journey UUID alone must not authorize access.
+- Guest location information must not be retained unnecessarily.
+- Permanent account-based journey history requires registration.
+
+## 12.12 Account Lifecycle and Privacy
+
+The account lifecycle must support:
+
+1. Account registration.
+2. Email verification.
+3. Authentication.
+4. Profile updates.
+5. Password recovery.
+6. Session management.
+7. Account deactivation.
+8. Account deletion.
+
+### Account Deletion Rules
+
+- Revoke all active authentication sessions.
+- Delete personal saved places.
+- Delete or appropriately anonymize personal journey records.
+- Remove unnecessary personal identifiers.
+- Retain administrative records only where justified.
+- Prevent deleted accounts from authenticating.
+- Ensure deleted personal data is not restored into active
+  systems through routine backup recovery.
+
+### Privacy Requirements
+
+- Collect only information necessary for platform operation.
+- Restrict access to personal information.
+- Do not store continuous passenger location histories by default.
+- Apply documented data retention and deletion policies.
+- Support applicable requirements of the Kenya Data Protection
+  Act, 2019.
+- Record relevant administrative actions without exposing
+  passwords, tokens or unnecessary personal information.
+
+Exact retention periods must be established before
+production deployment.
+
+
+## 12.13 Revised Town Entity
+
+Table: towns
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| name | VARCHAR(150) | Required |
+| county | VARCHAR(100) | Required |
+| country_code | CHAR(2) | Default KE |
+| timezone | VARCHAR(100) | Default Africa/Nairobi |
+| boundary | GEOGRAPHY(MULTIPOLYGON,4326) | Nullable |
+| center_location | GEOGRAPHY(POINT,4326) | Required |
+| coverage_status | VARCHAR(30) | Required |
+| is_active | BOOLEAN | Default FALSE |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Coverage Statuses
+
+- PLANNED
+- DATA_COLLECTION
+- PILOT
+- SUPPORTED
+- SUSPENDED
+
+### Town Rules
+
+- Town names must not be globally unique.
+- Town identity must account for county and country.
+- Only active towns with appropriate coverage status
+  may support public journey planning.
+- Geographic boundaries must be validated before publication.
+- Missing boundaries must not imply unlimited coverage.
+- Transport coverage must be determined using available
+  verified network data.
+- Unsupported locations must return clear coverage information.
+- Town activation must require administrative approval.
+
+## 12.14 Revised Place Entity
+
+Table: places
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| town_id | UUID | Foreign key, required |
+| name | VARCHAR(200) | Required |
+| aliases | TEXT[] | Default empty array |
+| category | VARCHAR(50) | Required |
+| description | TEXT | Nullable |
+| location | GEOGRAPHY(POINT,4326) | Required |
+| address | TEXT | Nullable |
+| source_id | UUID | Foreign key, nullable |
+| external_reference | TEXT | Nullable |
+| verification_status | VARCHAR(30) | Required |
+| publication_status | VARCHAR(30) | Required |
+| last_verified_at | TIMESTAMPTZ | Nullable |
+| verified_by | UUID | Foreign key, nullable |
+| is_active | BOOLEAN | Default TRUE |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Supported Place Categories
+
+- EDUCATION
+- HEALTHCARE
+- SHOPPING
+- RESIDENTIAL
+- GOVERNMENT
+- LANDMARK
+- COMMERCIAL
+- TRANSPORT
+- RECREATION
+- RELIGIOUS
+- OTHER
+
+### Place Rules
+
+- Every stored place must have valid coordinates.
+- Place names may contain English or Kiswahili terminology.
+- Alternative names must support destination discovery.
+- Search must support partial and approximate name matching.
+- Duplicate places should be identified using names,
+  coordinates and external references.
+- External provider data must comply with applicable
+  storage and licensing restrictions.
+- Unpublished or inactive places must not appear
+  in public destination searches.
+- Place deletion must not invalidate historical journeys.
+
+## 12.15 Revised Stage Entity
+
+Table: stages
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| town_id | UUID | Foreign key, required |
+| name | VARCHAR(200) | Required |
+| aliases | TEXT[] | Default empty array |
+| description | TEXT | Nullable |
+| landmark_description | TEXT | Nullable |
+| location | GEOGRAPHY(POINT,4326) | Required |
+| stage_type | VARCHAR(30) | Required |
+| wheelchair_accessibility | VARCHAR(20) | Default UNKNOWN |
+| accessibility_notes | TEXT | Nullable |
+| boarding_instructions | TEXT | Nullable |
+| source_id | UUID | Foreign key, nullable |
+| verification_status | VARCHAR(30) | Required |
+| publication_status | VARCHAR(30) | Required |
+| operational_status | VARCHAR(30) | Required |
+| last_verified_at | TIMESTAMPTZ | Nullable |
+| verified_by | UUID | Foreign key, nullable |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Stage Types
+
+- TERMINAL
+- ROADSIDE
+- INTERCHANGE
+- DESIGNATED_STOP
+- OTHER
+
+### Accessibility Statuses
+
+- ACCESSIBLE
+- PARTIALLY_ACCESSIBLE
+- NOT_ACCESSIBLE
+- UNKNOWN
+
+### Verification Statuses
+
+- PENDING
+- VERIFIED
+- REJECTED
+- NEEDS_REVIEW
+
+### Publication Statuses
+
+- DRAFT
+- PUBLISHED
+- ARCHIVED
+
+### Operational Statuses
+
+- ACTIVE
+- TEMPORARILY_CLOSED
+- INACTIVE
+- CLOSED
+
+### Stage Rules
+
+- Every stage must belong to a supported town record.
+- Every stage must contain valid geographic coordinates.
+- Multiple routes may serve the same physical stage.
+- Stages with similar names must remain distinguishable.
+- Opposite-side boarding locations may require separate
+  stage records where their physical positions differ.
+- Landmark descriptions should help passengers locate
+  informal matatu boarding points.
+- Unknown accessibility must not be presented as accessible.
+- Stage accessibility does not guarantee vehicle accessibility.
+- Verification, publication and operational statuses
+  must be managed independently.
+- Closed and inactive stages must not be recommended.
+- Temporarily closed stages must be excluded from
+  new journey recommendations while closed.
+- Historical references must be preserved.
+
+## 12.16 Geographic Query Standards
+
+All geographic coordinates must use WGS84 with SRID 4326.
+
+Coordinate conventions:
+
+- Latitude must be between -90 and 90.
+- Longitude must be between -180 and 180.
+- PostGIS point construction must use longitude first.
+- Geographic distances must be expressed in metres.
+- Spatial search radii must be configurable.
+
+Example point construction:
+
+    ST_SetSRID(
+        ST_MakePoint(longitude, latitude),
+        4326
+    )::geography
+
+### Nearby Stage Discovery
+
+Nearby stage queries must:
+
+1. Validate the supplied coordinates.
+2. Identify the relevant supported transport area.
+3. Filter unpublished and unavailable stages.
+4. Apply the configured search radius.
+5. Calculate geographic distances.
+6. Return eligible stages ordered by distance.
+7. Apply pagination or result limits.
+
+The proposed spatial functions are:
+
+- ST_DWithin for radius-based searches.
+- ST_Distance for geographic distance calculations.
+- ST_Covers for geographic boundary checks.
+- ST_IsValid for geometry validation.
+
+### Spatial Indexes
+
+GiST indexes must be considered for:
+
+- towns.boundary
+- towns.center_location
+- places.location
+- stages.location
+
+### Geographic Accuracy
+
+- Straight-line distance must not be presented as
+  actual walking distance.
+- Walking distance and duration should use pedestrian
+  routing information when available.
+- GPS uncertainty must be handled by the application.
+- Missing pedestrian routing information must be
+  communicated to passengers.
+- Geographic proximity alone must not establish
+  whether a walking connection is safe or accessible.
+- Geographic searches must not assume that the
+  nearest stage is always the most suitable stage.
+
+
+## 12.17 Revised Matatu Route Entity
+
+Table: matatu_routes
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| town_id | UUID | Foreign key, required |
+| name | VARCHAR(200) | Required |
+| route_code | VARCHAR(50) | Required |
+| variant_code | VARCHAR(50) | Required |
+| origin_name | VARCHAR(200) | Required |
+| destination_name | VARCHAR(200) | Required |
+| direction | VARCHAR(30) | Required |
+| description | TEXT | Nullable |
+| is_circular | BOOLEAN | Default FALSE |
+| source_id | UUID | Foreign key, nullable |
+| verification_status | VARCHAR(30) | Required |
+| publication_status | VARCHAR(30) | Required |
+| operational_status | VARCHAR(30) | Required |
+| last_verified_at | TIMESTAMPTZ | Nullable |
+| verified_by | UUID | Foreign key, nullable |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Route Directions
+
+- OUTBOUND
+- INBOUND
+- CLOCKWISE
+- COUNTERCLOCKWISE
+- ONE_WAY
+
+### Route Constraints
+
+- Every route must belong to an existing town.
+- Route codes must not be globally unique.
+- The combination of town_id, route_code and variant_code
+  must be unique.
+- Different travel directions must be represented explicitly.
+- Routes sharing a public route number may have different
+  operational variants.
+- Every published route must contain at least two ordered
+  stage occurrences.
+- Circular routes may return to their starting stage.
+- Circular routes must have an explicitly defined traversal.
+- Inactive, closed and unpublished routes must not be
+  recommended for new journeys.
+- Route changes must preserve historical journey information.
+- Route publication must require successful validation.
+
+### Route Variant Example
+
+| Route Code | Variant | Direction |
+|---|---|---|
+| 101 | 101-A | OUTBOUND |
+| 101 | 101-B | INBOUND |
+| 101 | 101-C | OUTBOUND |
+
+These route identifiers are illustrative and do not
+represent verified Kenyan transport routes.
+
+## 12.18 Revised Route Stage Entity
+
+Table: route_stages
+
+Represents individual occurrences of physical stages
+within an ordered matatu route.
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| route_id | UUID | Foreign key, required |
+| stage_id | UUID | Foreign key, required |
+| sequence_number | INTEGER | Required, positive |
+| boarding_allowed | BOOLEAN | Default TRUE |
+| alighting_allowed | BOOLEAN | Default TRUE |
+| distance_from_previous_metres | INTEGER | Nullable |
+| duration_from_previous_seconds | INTEGER | Nullable |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Route Stage Constraints
+
+- Every occurrence must reference an existing route.
+- Every occurrence must reference an existing stage.
+- Sequence numbers must be positive.
+- The combination of route_id and sequence_number
+  must be unique.
+- Published route sequences must be contiguous.
+- A physical stage may occur multiple times within
+  the same route.
+- Repeated stages must have distinct occurrence identifiers.
+- Distances and durations must not be negative.
+- The first occurrence must not have a preceding segment.
+- Boarding and alighting restrictions must be respected.
+- Route stages must belong to the route's supported
+  geographic area during the MVP.
+
+### Circular Route Example
+
+| Occurrence | Physical Stage | Sequence |
+|---|---|---|
+| RS1 | Stage A | 1 |
+| RS2 | Stage B | 2 |
+| RS3 | Stage C | 3 |
+| RS4 | Stage A | 4 |
+
+Stage A appears twice but each occurrence has a
+different route_stage identifier.
+
+The routing engine must distinguish these occurrences
+when calculating valid journeys.
+
+### Route Traversal Rules
+
+A passenger may board at one occurrence and alight
+at a later occurrence on the same directed route.
+
+The boarding sequence must be less than the
+alighting sequence.
+
+Reverse travel must not be inferred automatically.
+
+Circular route traversal must be bounded to prevent
+infinite routing loops.
+
+## 12.19 Transport Network and Graph Versioning
+
+The transport network must be represented as a
+directed graph by the routing engine.
+
+### Physical Nodes
+
+Physical nodes represent geographic transport stages.
+
+### Route-Specific Nodes
+
+Route-specific nodes represent individual stage
+occurrences within directed routes.
+
+### Graph Edge Types
+
+- BOARDING
+- RIDING
+- ALIGHTING
+- WALKING
+
+### Graph Construction Rules
+
+- Only eligible published transport records may
+  participate in the public routing graph.
+- Riding edges must respect route sequence and direction.
+- Boarding edges must respect boarding restrictions.
+- Alighting edges must respect alighting restrictions.
+- Walking connections must respect configured distance limits.
+- Transfer connections must not assume that geographic
+  proximity guarantees pedestrian accessibility.
+- Routing costs must not be negative.
+- Unknown fares must not be interpreted as zero.
+- Invalid or disconnected network data must be reported.
+- Graph construction must produce reproducible results
+  from the same versioned transport dataset.
+
+### Routing Graph Versions
+
+Table: routing_graph_versions
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| town_id | UUID | Foreign key, required |
+| version_number | BIGINT | Required, positive |
+| status | VARCHAR(30) | Required |
+| dataset_checksum | TEXT | Required |
+| snapshot_reference | TEXT | Nullable until built |
+| node_count | INTEGER | Nullable until built |
+| edge_count | INTEGER | Nullable until built |
+| validation_report | JSONB | Nullable |
+| created_by | UUID | Foreign key, nullable |
+| created_at | TIMESTAMPTZ | Required |
+| validated_at | TIMESTAMPTZ | Nullable |
+| activated_at | TIMESTAMPTZ | Nullable |
+| retired_at | TIMESTAMPTZ | Nullable |
+
+### Graph Version Statuses
+
+- BUILDING
+- VALIDATING
+- READY
+- ACTIVE
+- RETIRED
+- FAILED
+
+### Graph Version Constraints
+
+- Version numbers must be unique within each town.
+- Node and edge counts must not be negative.
+- Only successfully validated graph versions may
+  become active.
+- An active graph must have a valid snapshot reference.
+- Only one graph version may be active per town.
+- Active graph snapshots must be immutable.
+- Previous graph versions must be retained according
+  to the defined retention policy.
+- Graph activation must be performed transactionally.
+- Failed graph builds must not replace active versions.
+- Historical journeys must retain their original graph
+  version and relevant route snapshots.
+
+### Transport Network Update Workflow
+
+1. Receive proposed transport data.
+2. Validate submitted information.
+3. Review and approve eligible changes.
+4. Publish approved transport records.
+5. Build a new routing graph snapshot.
+6. Validate graph connectivity and route integrity.
+7. Activate the validated graph version.
+8. Retire the previous active version.
+9. Record the administrative operation.
+
+New journeys must use the currently active graph version.
+
+Existing active journeys must retain their original
+journey information unless an explicit recalculation
+is performed.
+
+Urgent stage or route closures must invalidate affected
+recommendations even while a replacement graph is
+being prepared.
+
+The routing graph may be constructed and maintained
+in backend memory during the MVP.
+
+A dedicated graph database is not required.
+
+
+## 12.20 Revised Journey Leg Design
+
+Table: journey_legs
+
+A journey leg represents an individual segment of a
+complete passenger journey.
+
+### Supported Leg Types
+
+- WALK
+- MATATU
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| journey_id | UUID | Foreign key, required |
+| leg_type | VARCHAR(20) | Required |
+| sequence_number | INTEGER | Required, positive |
+| route_id | UUID | Foreign key, nullable |
+| boarding_route_stage_id | UUID | Foreign key, nullable |
+| alighting_route_stage_id | UUID | Foreign key, nullable |
+| origin | GEOGRAPHY(POINT,4326) | Required |
+| destination | GEOGRAPHY(POINT,4326) | Required |
+| origin_name | VARCHAR(200) | Nullable |
+| destination_name | VARCHAR(200) | Nullable |
+| distance_metres | INTEGER | Nullable |
+| estimated_duration_seconds | INTEGER | Nullable |
+| estimated_fare_min | NUMERIC(10,2) | Nullable |
+| estimated_fare_max | NUMERIC(10,2) | Nullable |
+| fare_status | VARCHAR(20) | Required |
+| route_snapshot | JSONB | Nullable |
+| navigation_instructions | JSONB | Nullable |
+| status | VARCHAR(20) | Required |
+| started_at | TIMESTAMPTZ | Nullable |
+| completed_at | TIMESTAMPTZ | Nullable |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Walking Leg Rules
+
+- Walking legs must contain origin and destination coordinates.
+- Walking legs must not reference matatu routes.
+- Walking legs must not reference route stage occurrences.
+- Walking legs must not incur matatu fares.
+- Walking distance must be distinguished from straight-line distance.
+- Missing pedestrian routing information must be communicated.
+- Accessibility must not be assumed from distance alone.
+
+### Matatu Leg Rules
+
+- Matatu legs must reference a valid route.
+- Boarding and alighting occurrences must belong to that route.
+- Boarding must occur before alighting in the directed sequence.
+- Boarding and alighting restrictions must be respected.
+- Unknown fares must remain nullable.
+- Historical route information must be preserved.
+- Fare estimates must not be presented as guaranteed prices.
+
+### Leg Statuses
+
+- PENDING
+- ACTIVE
+- COMPLETED
+- SKIPPED
+- CANCELLED
+
+### General Leg Constraints
+
+- Sequence numbers must be unique within each journey.
+- Distances and durations must not be negative.
+- Minimum fare must not exceed maximum fare.
+- Only one leg may be active within a journey at a time.
+- Completed legs must retain their historical information.
+- Leg status changes must follow valid state transitions.
+
+## 12.21 Revised Journey Entity
+
+Table: journeys
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| user_id | UUID | Foreign key, nullable |
+| graph_version_id | UUID | Foreign key, required |
+| origin | GEOGRAPHY(POINT,4326) | Required |
+| destination | GEOGRAPHY(POINT,4326) | Required |
+| origin_name | VARCHAR(200) | Nullable |
+| destination_name | VARCHAR(200) | Nullable |
+| estimated_fare_min | NUMERIC(10,2) | Nullable |
+| estimated_fare_max | NUMERIC(10,2) | Nullable |
+| fare_status | VARCHAR(20) | Required |
+| currency | CHAR(3) | Default KES |
+| estimated_duration_seconds | INTEGER | Nullable |
+| actual_duration_seconds | INTEGER | Nullable |
+| total_walking_distance_metres | INTEGER | Nullable |
+| transfer_count | INTEGER | Required |
+| status | VARCHAR(20) | Required |
+| planning_preferences | JSONB | Nullable |
+| started_at | TIMESTAMPTZ | Nullable |
+| completed_at | TIMESTAMPTZ | Nullable |
+| cancelled_at | TIMESTAMPTZ | Nullable |
+| expires_at | TIMESTAMPTZ | Nullable |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Journey Statuses
+
+- PLANNED
+- ACTIVE
+- COMPLETED
+- CANCELLED
+
+### Fare Availability Statuses
+
+- AVAILABLE
+- PARTIAL
+- UNAVAILABLE
+
+### Journey State Transitions
+
+PLANNED -> ACTIVE
+PLANNED -> CANCELLED
+ACTIVE -> COMPLETED
+ACTIVE -> CANCELLED
+
+Completed and cancelled journeys are terminal states.
+
+### Journey Rules
+
+- Every persisted journey must reference a routing graph version.
+- A journey must contain at least one valid leg.
+- Journey legs must form a continuous travel sequence.
+- Transfer count must not be negative.
+- Journey duration must not be negative.
+- Journey fare estimates must reflect eligible matatu legs.
+- Missing leg fares must produce a partial or unavailable estimate.
+- Guest journeys must follow the guest retention policy.
+- Registered users must only access their own journeys.
+- Journey completion must stop active location tracking.
+- Journey cancellation must stop active location tracking.
+- Historical journeys must not change when transport data changes.
+
+## 12.22 Journey Planning and Historical Preservation
+
+A complete journey may contain multiple walking and
+matatu legs.
+
+### Example Multi-Matatu Journey
+
+| Sequence | Type | Origin | Destination |
+|---|---|---|---|
+| 1 | WALK | Passenger location | Stage A |
+| 2 | MATATU | Stage A | Stage B |
+| 3 | WALK | Stage B | Stage C |
+| 4 | MATATU | Stage C | Stage D |
+| 5 | WALK | Stage D | Final destination |
+
+The example is illustrative.
+
+### Historical Snapshots
+
+Journey snapshots should preserve:
+
+- Route names and identifiers.
+- Boarding and alighting stage names.
+- Relevant geographic coordinates.
+- Route stage occurrence identifiers.
+- Estimated fare ranges.
+- Fare verification information.
+- Estimated travel durations.
+- Walking instructions.
+- Routing graph version.
+
+### Journey Recalculation
+
+Recalculation may be required when:
+
+- A passenger deviates from the planned route.
+- A stage becomes unavailable.
+- A matatu route becomes unavailable.
+- A passenger misses a transfer.
+- The passenger requests an alternative journey.
+
+Recalculation must not overwrite completed legs.
+
+A revised journey plan must preserve completed progress
+and record the graph version used for the replacement plan.
+
+Historical snapshots must retain the original information
+for each affected leg.
+
+## 12.23 Revised Journey Event Entity
+
+Table: journey_events
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| journey_id | UUID | Foreign key, required |
+| journey_leg_id | UUID | Foreign key, nullable |
+| event_type | VARCHAR(50) | Required |
+| event_source | VARCHAR(30) | Required |
+| idempotency_key | UUID | Required |
+| description | TEXT | Nullable |
+| metadata | JSONB | Nullable |
+| occurred_at | TIMESTAMPTZ | Required |
+| recorded_at | TIMESTAMPTZ | Required |
+
+### Supported Event Types
+
+- JOURNEY_STARTED
+- BOARDING_STAGE_APPROACHED
+- BOARDING_CONFIRMED
+- LEG_STARTED
+- TRANSFER_REQUIRED
+- ALIGHTING_STAGE_APPROACHED
+- ALIGHTING_CONFIRMED
+- LEG_COMPLETED
+- ROUTE_DEVIATION_DETECTED
+- JOURNEY_RECALCULATED
+- LOCATION_UNAVAILABLE
+- JOURNEY_COMPLETED
+- JOURNEY_CANCELLED
+
+### Event Sources
+
+- MOBILE_APPLICATION
+- BACKEND_SYSTEM
+- USER_ACTION
+
+### Event Rules
+
+- Every event must reference an existing journey.
+- Referenced legs must belong to the same journey.
+- Event records should be append-only.
+- Duplicate event submissions must be prevented.
+- Idempotency keys must be unique within each journey.
+- Events received offline must support delayed synchronization.
+- Event timestamps must distinguish occurrence from receipt.
+- Event metadata must not contain authentication credentials.
+- Continuous GPS coordinates must not be stored by default.
+- Event retention must follow the applicable privacy policy.
+
+## 12.24 Revised Saved Place Entity
+
+Table: saved_places
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| user_id | UUID | Foreign key, required |
+| place_id | UUID | Foreign key, nullable |
+| label | VARCHAR(100) | Required |
+| location | GEOGRAPHY(POINT,4326) | Required |
+| address | TEXT | Nullable |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Saved Place Rules
+
+- Every saved place must belong to a registered user.
+- Users may create custom saved locations.
+- Saved locations may reference existing destinations.
+- Users may rename and delete their saved places.
+- Users must not access another user's saved locations.
+- Deleting a public place must not delete a user's saved coordinates.
+- Account deletion must remove associated saved places.
+- Saved location information must be treated as personal data.
+
+
+## 12.25 Revised Fare Entity
+
+Table: fares
+
+Stores estimated fare ranges between boarding and
+alighting occurrences on directed matatu routes.
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| route_id | UUID | Foreign key, required |
+| boarding_route_stage_id | UUID | Foreign key, required |
+| alighting_route_stage_id | UUID | Foreign key, required |
+| minimum_amount | NUMERIC(10,2) | Required |
+| maximum_amount | NUMERIC(10,2) | Required |
+| currency | CHAR(3) | Default KES |
+| source_id | UUID | Foreign key, nullable |
+| verification_status | VARCHAR(30) | Required |
+| publication_status | VARCHAR(30) | Required |
+| effective_from | TIMESTAMPTZ | Required |
+| effective_until | TIMESTAMPTZ | Nullable |
+| last_verified_at | TIMESTAMPTZ | Nullable |
+| verified_by | UUID | Foreign key, nullable |
+| notes | TEXT | Nullable |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Fare Constraints
+
+- Every fare must reference an existing directed route.
+- Boarding and alighting occurrences must belong to
+  the same referenced route.
+- Boarding must occur before alighting.
+- Minimum and maximum amounts must not be negative.
+- Minimum amount must not exceed maximum amount.
+- Currency must use a valid ISO 4217 currency code.
+- Effective end time must be later than start time.
+- Published verified fare periods must not overlap
+  for the same route and occurrence pair.
+- Historical fare records must be preserved.
+- Unknown fares must not be represented as zero.
+- Fare estimates must not be presented as fixed prices.
+
+### Illustrative Fare Records
+
+| Route | Boarding | Alighting | Minimum | Maximum |
+|---|---|---|---|---|
+| Route A | Stage A | Stage B | KES 30 | KES 50 |
+| Route A | Stage A | Stage C | KES 50 | KES 80 |
+| Route B | Stage C | Stage D | KES 40 | KES 60 |
+
+These values are illustrative and do not represent
+verified transport fares.
+
+## 12.26 Fare Estimation and Aggregation
+
+Fare estimates must support both direct journeys
+and journeys involving multiple matatus.
+
+### Direct Journey
+
+The estimated fare range must be obtained from the
+applicable fare record for the selected boarding
+and alighting occurrences.
+
+### Multi-Matatu Journey
+
+The estimated minimum fare is the sum of all
+available minimum matatu leg fares.
+
+The estimated maximum fare is the sum of all
+available maximum matatu leg fares.
+
+Walking legs must not contribute to matatu fares.
+
+### Fare Availability
+
+AVAILABLE:
+
+All required matatu leg fares are available.
+
+PARTIAL:
+
+At least one required matatu leg fare is available,
+but one or more other leg fares are unavailable.
+
+UNAVAILABLE:
+
+No applicable matatu fare estimates are available.
+
+### Example
+
+| Leg | Minimum | Maximum |
+|---|---|---|
+| First matatu | KES 50 | KES 80 |
+| Walking transfer | KES 0 | KES 0 |
+| Second matatu | KES 40 | KES 60 |
+| Total | KES 90 | KES 140 |
+
+The estimated journey fare is KES 90 to KES 140.
+
+If the second matatu fare is unavailable, the
+application must identify the estimate as partial.
+
+The available subtotal must not be presented
+as the complete journey fare.
+
+### Fare Ranking Rules
+
+- Unknown fares must not receive a zero-cost advantage.
+- Journeys with incomplete fare information must
+  be identified during ranking.
+- Cheapest-route recommendations must account
+  for fare availability.
+- Fare uncertainty must be communicated clearly.
+- Fare comparisons must use compatible currencies.
+
+## 12.27 Fare Validity and Historical Records
+
+Fare validity periods must use half-open intervals.
+
+A fare is applicable when:
+
+    effective_from <= requested_time
+
+and:
+
+    effective_until IS NULL
+
+or:
+
+    requested_time < effective_until
+
+### Fare Update Workflow
+
+1. Receive updated fare information.
+2. Identify the associated route and stage occurrences.
+3. Validate the proposed fare range.
+4. Verify the source and supporting information.
+5. Obtain administrative approval.
+6. Close the previous applicable fare validity period.
+7. Insert the new fare record.
+8. Record the administrative operation.
+
+Closing the previous fare and inserting the new
+record must occur within a database transaction.
+
+Historical fare records must not be overwritten
+simply because a new estimate becomes available.
+
+PostgreSQL exclusion constraints using btree_gist
+should prevent overlapping published and verified
+fare validity periods.
+
+### Historical Journey Preservation
+
+When a journey is planned, the applicable fare
+estimate must be preserved within its journey legs.
+
+Subsequent fare updates must not change historical
+journey estimates.
+
+A recalculated journey may use newer fare information,
+but completed legs must retain their original estimates.
+
+## 12.28 Fare Verification and Uncertainty
+
+Matatu fares may fluctuate due to:
+
+- Time of day.
+- Passenger demand.
+- Weather conditions.
+- Traffic conditions.
+- Public holidays.
+- Transport disruptions.
+- Operator pricing decisions.
+
+The MVP must support verified estimated fare ranges
+rather than guaranteed real-time prices.
+
+### Fare Verification Rules
+
+- Fare records should identify their information source.
+- Verification timestamps must be retained.
+- Conflicting fare reports must undergo review.
+- Outdated estimates must be flagged for review.
+- Rejected fare submissions must not replace
+  published fare information.
+- Unverified information must not be described
+  as verified.
+- Missing fares must not prevent otherwise valid
+  journey recommendations.
+- Passengers must be informed that actual fares
+  may differ from displayed estimates.
+
+### Future Fare Capabilities
+
+Future releases may introduce:
+
+- Time-dependent fare estimates.
+- Peak-hour pricing models.
+- Community fare reporting.
+- Historical fare trend analysis.
+- Demand-based fare prediction.
+- Operator-provided pricing information.
+
+These capabilities are outside the initial
+database implementation scope.
+
+MatLink will not process transport payments,
+issue tickets or guarantee operator prices
+during the MVP.
+
+
+## 12.29 Transport Data Sources
+
+Table: transport_sources
+
+Stores information about the origin and reliability
+of transport data used by MatLink.
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| name | VARCHAR(200) | Required |
+| source_type | VARCHAR(50) | Required |
+| description | TEXT | Nullable |
+| reference_url | TEXT | Nullable |
+| licensing_notes | TEXT | Nullable |
+| reliability_status | VARCHAR(30) | Required |
+| is_active | BOOLEAN | Default TRUE |
+| last_reviewed_at | TIMESTAMPTZ | Nullable |
+| created_by | UUID | Foreign key, nullable |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Supported Source Types
+
+- FIELD_RESEARCH
+- TRANSPORT_OPERATOR
+- SACCO
+- GOVERNMENT_AGENCY
+- OPEN_DATASET
+- MAPPING_PROVIDER
+- COMMUNITY_CONTRIBUTION
+- ADMINISTRATIVE_RESEARCH
+
+### Source Reliability Statuses
+
+- UNASSESSED
+- TRUSTED
+- LIMITED
+- UNRELIABLE
+
+### Source Management Rules
+
+- Transport information should identify its source.
+- Source reliability must be assessed independently
+  from individual record verification.
+- Trusted sources must not bypass data validation.
+- Source licensing restrictions must be documented.
+- External datasets must comply with applicable
+  usage and redistribution requirements.
+- Conflicting information must undergo review.
+- Inactive sources must remain available for
+  historical provenance.
+- Source reliability changes must be audited.
+- Sensitive contributor information must not be
+  exposed through public transport APIs.
+
+## 12.30 Revised Data Submission Entity
+
+Table: data_submissions
+
+Stores proposed additions, corrections and updates
+to transport information.
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| submitted_by | UUID | Foreign key, required |
+| source_id | UUID | Foreign key, nullable |
+| town_id | UUID | Foreign key, required |
+| entity_type | VARCHAR(30) | Required |
+| entity_reference | UUID | Nullable |
+| operation_type | VARCHAR(30) | Required |
+| proposed_data | JSONB | Required |
+| previous_data | JSONB | Nullable |
+| evidence_reference | TEXT | Nullable |
+| review_status | VARCHAR(30) | Required |
+| review_notes | TEXT | Nullable |
+| reviewed_by | UUID | Foreign key, nullable |
+| reviewed_at | TIMESTAMPTZ | Nullable |
+| applied_at | TIMESTAMPTZ | Nullable |
+| created_at | TIMESTAMPTZ | Required |
+| updated_at | TIMESTAMPTZ | Required |
+
+### Supported Entity Types
+
+- TOWN
+- PLACE
+- STAGE
+- MATATU_ROUTE
+- ROUTE_STAGE
+- FARE
+
+### Supported Operations
+
+- CREATE
+- UPDATE
+- DEACTIVATE
+- REACTIVATE
+- CORRECT
+
+### Review Statuses
+
+- PENDING
+- UNDER_REVIEW
+- CHANGES_REQUESTED
+- APPROVED
+- REJECTED
+- APPLIED
+- CANCELLED
+
+### Submission Rules
+
+- Every submission must identify its contributor.
+- Contributors must have appropriate permissions.
+- Proposed data must follow an entity-specific schema.
+- Existing entity references must be validated.
+- Polymorphic entity references must be validated
+  by the backend within the relevant transaction.
+- Submitted information must not automatically
+  modify operational transport records.
+- Administrative review must be recorded.
+- Rejected submissions must retain review information.
+- Approved submissions must pass final validation
+  before being applied.
+- Approval and application must be separate states.
+- Applied submissions must not be applied twice.
+- Conflicting concurrent changes must be detected.
+- Historical submission records must be preserved
+  according to the applicable retention policy.
+
+## 12.31 Administrative Review and Publication
+
+Transport data must follow a controlled lifecycle
+before becoming publicly available.
+
+### Data Lifecycle
+
+1. Data collection.
+2. Submission.
+3. Structural validation.
+4. Geographic validation.
+5. Source assessment.
+6. Administrative review.
+7. Approval or rejection.
+8. Publication.
+9. Routing graph rebuild, where applicable.
+10. Ongoing monitoring and re-verification.
+
+### Verification Requirements
+
+Stage verification must assess:
+
+- Stage name and alternative names.
+- Geographic coordinates.
+- Boarding and alighting availability.
+- Operational status.
+- Accessibility information.
+- Supporting evidence.
+
+Route verification must assess:
+
+- Route identity.
+- Travel direction.
+- Ordered stage occurrences.
+- Boarding and alighting restrictions.
+- Operational availability.
+- Geographic consistency.
+- Supporting evidence.
+
+Fare verification must assess:
+
+- Route identity.
+- Boarding and alighting occurrences.
+- Minimum and maximum fare amounts.
+- Effective validity period.
+- Currency.
+- Source reliability.
+
+### Publication Rules
+
+- Draft information must not appear in public searches.
+- Verification must not automatically imply publication.
+- Publication must require appropriate authorization.
+- Invalid transport records must not be published.
+- Published routes must pass route integrity validation.
+- Graph-dependent changes must be coordinated with
+  routing graph activation.
+- Failed graph builds must not expose inconsistent
+  route recommendations.
+- Urgent closures must override stale graph information.
+- Published data must retain verification timestamps.
+- Administrative publication actions must be audited.
+
+### Conflicting Information
+
+When multiple sources provide conflicting information:
+
+- Preserve the relevant submissions.
+- Compare available evidence.
+- Assess source reliability.
+- Request additional verification where necessary.
+- Record the administrative decision.
+- Publish only information that satisfies the
+  applicable verification requirements.
+
+## 12.32 Administrative Audit Logs
+
+Table: admin_audit_logs
+
+Records significant administrative operations
+for accountability and investigation.
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | UUID | Primary key |
+| actor_user_id | UUID | Foreign key, nullable |
+| actor_type | VARCHAR(30) | Required |
+| action | VARCHAR(50) | Required |
+| entity_type | VARCHAR(50) | Required |
+| entity_id | UUID | Nullable |
+| previous_values | JSONB | Nullable |
+| new_values | JSONB | Nullable |
+| reason | TEXT | Nullable |
+| request_id | UUID | Nullable |
+| occurred_at | TIMESTAMPTZ | Required |
+
+### Actor Types
+
+- ADMINISTRATOR
+- DATA_CONTRIBUTOR
+- SYSTEM
+
+### Auditable Operations
+
+- USER_ROLE_CHANGED
+- USER_ACCOUNT_DEACTIVATED
+- TRANSPORT_SOURCE_CREATED
+- TRANSPORT_SOURCE_UPDATED
+- TOWN_ACTIVATED
+- STAGE_CREATED
+- STAGE_UPDATED
+- STAGE_DEACTIVATED
+- ROUTE_CREATED
+- ROUTE_UPDATED
+- ROUTE_DEACTIVATED
+- ROUTE_SEQUENCE_CHANGED
+- FARE_CREATED
+- FARE_UPDATED
+- SUBMISSION_APPROVED
+- SUBMISSION_REJECTED
+- SUBMISSION_APPLIED
+- TRANSPORT_DATA_PUBLISHED
+- GRAPH_VERSION_ACTIVATED
+- GRAPH_VERSION_RETIRED
+
+### Audit Log Rules
+
+- Audit records must be append-only.
+- Administrative actions must identify their actor.
+- Automated operations must identify the system actor.
+- Relevant before and after values must be preserved.
+- Password hashes and authentication tokens must
+  never appear in audit records.
+- Personal information must be minimized.
+- Audit records must not be publicly accessible.
+- Audit access must require appropriate permissions.
+- Ordinary administrators must not modify audit logs.
+- Critical database changes and their audit records
+  must be committed within the same transaction.
+- Audit retention must follow documented legal
+  and operational requirements.
+
+## 12.33 Transport Data Quality Management
+
+MatLink must monitor the quality and reliability
+of its transport dataset.
+
+### Data Quality Dimensions
+
+- Accuracy
+- Completeness
+- Consistency
+- Timeliness
+- Geographic validity
+- Source traceability
+- Operational reliability
+
+### Data Quality Checks
+
+- Missing stage coordinates.
+- Invalid geographic coordinates.
+- Duplicate physical stages.
+- Duplicate route identifiers.
+- Missing route stage sequences.
+- Invalid route directions.
+- Disconnected transport routes.
+- Invalid boarding or alighting references.
+- Overlapping fare validity periods.
+- Missing transport data sources.
+- Outdated verification timestamps.
+- Published routes referencing unavailable stages.
+- Invalid routing graph snapshots.
+
+### Re-verification Requirements
+
+- Transport information must be reviewed periodically.
+- Verification intervals must be configurable.
+- Frequently changing information may require
+  more frequent review.
+- Outdated information must be flagged.
+- Stale information must not be described as
+  recently verified.
+- Unresolved critical issues must prevent publication
+  or invalidate affected recommendations.
+- Data quality reports must support administrative
+  prioritization and corrective action.
+
+### MVP Data Collection Approach
+
+Initial transport data may be collected through:
+
+- Structured field research.
+- Transport operator engagement.
+- SACCO engagement.
+- Authorized public datasets.
+- Administrative research.
+- Manual verification.
+
+Public crowdsourcing and automated transport
+data ingestion may be introduced in later releases.
+
+The MVP must prioritize reliable transport coverage
+over the quantity of unverified information.
+
+
+## 12.34 Database Integrity and Constraints
+
+Database integrity must be enforced at both the
+database and application layers.
+
+Application validation must not replace database
+constraints where PostgreSQL can enforce the rule.
+
+### Primary Key Constraints
+
+- Every table must have a primary key.
+- Entity identifiers must use UUID.
+- Primary identifiers must remain immutable.
+- Identifiers must not expose personal information.
+
+### Foreign Key Constraints
+
+- Foreign keys must enforce entity relationships.
+- Mandatory relationships must use NOT NULL.
+- Optional relationships must explicitly allow NULL.
+- Referenced entities must exist before dependent
+  records are created.
+- Cross-entity consistency must be validated.
+
+Composite foreign keys should be used where
+necessary to enforce route ownership and journey
+leg ownership.
+
+### Unique Constraints
+
+| Table | Unique Columns |
+|---|---|
+| users | Normalized email |
+| auth_sessions | refresh_token_hash |
+| matatu_routes | town_id, route_code, variant_code |
+| route_stages | route_id, sequence_number |
+| journeys | id |
+| journey_legs | journey_id, sequence_number |
+| journey_events | journey_id, idempotency_key |
+| routing_graph_versions | town_id, version_number |
+
+Partial unique indexes must enforce:
+
+- One active routing graph per town.
+- One active journey leg per journey.
+
+### Check Constraints
+
+Database check constraints must enforce:
+
+- Valid status values.
+- Valid role values.
+- Positive sequence numbers.
+- Non-negative distances.
+- Non-negative durations.
+- Non-negative fare amounts.
+- Minimum fare not exceeding maximum fare.
+- Valid fare validity periods.
+- Valid session expiration periods.
+- Valid journey leg types.
+- Conditional route references for journey legs.
+- Consistent fare availability and nullable amounts.
+- Valid completion and cancellation timestamps.
+
+Cross-row and cross-table rules must be enforced
+using foreign keys, exclusion constraints, transactional
+validation or database triggers where appropriate.
+
+### Foreign Key Deletion Policies
+
+| Relationship | Deletion Policy |
+|---|---|
+| Users to authentication sessions | CASCADE |
+| Users to saved places | CASCADE |
+| Users to journeys | Controlled deletion or anonymization |
+| Users to administrative audit logs | SET NULL |
+| Users to data submissions | Controlled anonymization or restricted deletion |
+| Towns to transport records | RESTRICT |
+| Stages to route stages | RESTRICT |
+| Routes to route stages | RESTRICT |
+| Routes to fares | RESTRICT |
+| Places to saved places | SET NULL |
+| Journeys to journey legs | CASCADE |
+| Journeys to journey events | CASCADE |
+| Graph versions to journeys | RESTRICT |
+| Transport sources to published records | RESTRICT |
+
+User deletion must follow the privacy policy and
+must not rely solely on foreign key behaviour.
+
+Transport records referenced by historical journeys
+should be archived or deactivated rather than deleted.
+
+Published route revisions must not overwrite stage
+occurrences required by historical fares or journeys.
+
+Historical snapshots must preserve the original
+transport information.
+
+## 12.35 Database Indexing and Query Performance
+
+Indexes must support actual application query patterns.
+
+Unnecessary indexes must be avoided because they
+increase storage and write-operation overhead.
+
+### B-Tree Indexes
+
+| Table | Indexed Columns | Purpose |
+|---|---|---|
+| users | Normalized email | Authentication |
+| auth_sessions | user_id | Session management |
+| auth_sessions | expires_at | Session cleanup |
+| auth_sessions | token_family_id | Token reuse detection |
+| towns | country_code, county, name | Geographic lookup |
+| places | town_id | Destination filtering |
+| stages | town_id, operational_status | Stage filtering |
+| matatu_routes | town_id, route_code | Route discovery |
+| route_stages | route_id, sequence_number | Route traversal |
+| route_stages | stage_id | Routes serving a stage |
+| fares | route_id, boarding_route_stage_id, alighting_route_stage_id | Fare lookup |
+| journeys | user_id, created_at | Journey history |
+| journeys | expires_at | Guest journey cleanup |
+| journey_legs | journey_id, sequence_number | Journey retrieval |
+| journey_events | journey_id, occurred_at | Event history |
+| saved_places | user_id | Saved destination lookup |
+| data_submissions | review_status, created_at | Review queue |
+| admin_audit_logs | actor_user_id, occurred_at | Administrative history |
+| admin_audit_logs | entity_type, entity_id, occurred_at | Entity audit history |
+| routing_graph_versions | town_id, status | Graph management |
+
+Indexes already created by primary key and unique
+constraints must not be duplicated unnecessarily.
+
+### Spatial Indexes
+
+GiST indexes must support geographic searches on:
+
+- towns.boundary
+- towns.center_location
+- places.location
+- stages.location
+
+Spatial queries must use index-compatible operations
+where possible.
+
+ST_DWithin should be preferred for radius filtering.
+
+ST_Distance should be used for distance calculation
+after candidate filtering.
+
+### Text Search Indexes
+
+PostgreSQL pg_trgm should support approximate
+destination and stage name searches.
+
+Search capabilities should include:
+
+- Partial name matching.
+- Case-insensitive matching.
+- Alternative name matching.
+- Common spelling variations.
+- Typographical error tolerance.
+
+GIN trigram indexes should be evaluated for
+normalized searchable names.
+
+Alternative names must use an appropriate indexed
+search representation rather than requiring
+unbounded sequential scans.
+
+### Partial Indexes
+
+Partial indexes should be considered for:
+
+- Active authentication sessions.
+- Published transport records.
+- Active matatu routes.
+- Available matatu stages.
+- Pending administrative submissions.
+- Active routing graph versions.
+- Active passenger journey legs.
+
+### Query Performance Standards
+
+- Frequently executed queries must be parameterized.
+- Large result sets must support pagination.
+- Queries must retrieve only required columns.
+- N+1 query patterns must be avoided.
+- Database connection pooling must be configured.
+- Query execution timeouts must be defined.
+- Expensive queries must be monitored.
+- Index effectiveness must be evaluated using
+  EXPLAIN and EXPLAIN ANALYZE.
+- Performance testing must use representative
+  transport datasets.
+- Database optimization must support the performance
+  targets defined in the requirements document.
+
+Database partitioning and read replicas are not
+required for the initial MVP.
+
+They may be considered when measured workload
+justifies their introduction.
+
+## 12.36 Transactions and Concurrency Management
+
+Transactions must protect operations involving
+multiple dependent database changes.
+
+### Transactional Operations
+
+The following operations must be atomic:
+
+- User registration and initial account creation.
+- Authentication token rotation.
+- Route creation and stage sequence insertion.
+- Route revision and publication.
+- Fare validity updates.
+- Journey creation and leg insertion.
+- Journey state transitions.
+- Journey recalculation.
+- Data submission application.
+- Routing graph activation.
+- Administrative changes and audit recording.
+
+If any required operation fails, the transaction
+must roll back.
+
+### Transaction Isolation
+
+READ COMMITTED is the proposed default PostgreSQL
+transaction isolation level.
+
+Operations requiring stronger consistency must
+use appropriate row-level locking or stronger
+transaction isolation.
+
+### Concurrency Rules
+
+- Concurrent fare updates must not create
+  overlapping validity periods.
+- Concurrent graph activation must not produce
+  multiple active versions for the same town.
+- Concurrent journey updates must not produce
+  multiple active journey legs.
+- A data submission must not be applied twice.
+- Refresh token rotation must prevent concurrent
+  unauthorized token reuse.
+- Concurrent administrative updates must detect
+  conflicting record changes.
+- Retried requests must not create duplicate records
+  where idempotency is required.
+
+### Transaction Management Standards
+
+- Transactions must remain as short as possible.
+- External API calls must not occur inside long-running
+  database transactions.
+- Database locks must be acquired consistently.
+- Deadlocks must be handled appropriately.
+- Serialization failures may be retried using
+  bounded retry policies.
+- Transactions must support context cancellation.
+- Failed transactions must not expose partial changes.
+
+## 12.37 Database Migrations and Environment Management
+
+Database schema changes must be managed through
+version-controlled SQL migrations.
+
+### Migration Standards
+
+- Every schema change must have a migration.
+- Migration files must follow sequential naming.
+- Applied migrations must not be modified.
+- Schema changes must be reviewed before deployment.
+- Migrations must be tested in development and staging.
+- Production schema changes must be reproducible.
+- Destructive migrations must require explicit approval.
+- Rollback or forward-recovery procedures must
+  be documented.
+
+### Proposed Migration Structure
+
+database/
+    migrations/
+        000001_enable_extensions.up.sql
+        000001_enable_extensions.down.sql
+        000002_create_users.up.sql
+        000002_create_users.down.sql
+    seeds/
+    queries/
+    README.md
+
+The example represents a proposed directory
+structure, not existing implementation files.
+
+### Migration Implementation Order
+
+1. Enable required PostgreSQL extensions.
+2. Create user and authentication tables.
+3. Create town and transport source tables.
+4. Create place and stage tables.
+5. Create matatu route tables.
+6. Create route stage tables.
+7. Create fare tables.
+8. Create routing graph version tables.
+9. Create journey tables.
+10. Create journey leg and event tables.
+11. Create saved place tables.
+12. Create data submission tables.
+13. Create administrative audit tables.
+14. Add remaining constraints and indexes.
+15. Insert approved development seed data.
+
+Foreign key dependencies must determine the
+final migration order.
+
+### Environment Management
+
+MatLink must maintain separate database environments:
+
+- Development
+- Testing
+- Staging
+- Production
+
+Each environment must use separate credentials
+and configuration.
+
+Production personal data must not be copied into
+development or testing environments without an
+approved anonymization process.
+
+### Seed Data Requirements
+
+Development and testing seed data should include:
+
+- Sample user accounts.
+- Sample towns.
+- Sample destinations.
+- Sample matatu stages.
+- Directed matatu routes.
+- Circular routes.
+- Multiple route variants.
+- Transfer connections.
+- Estimated fare ranges.
+- Missing fare scenarios.
+- Inactive transport records.
+- Unverified transport records.
+- Sample passenger journeys.
+
+Seed data must be clearly identified as synthetic
+unless it has been collected and verified.
+
+Development seed scripts must not automatically
+populate production environments.
+
+### Migration Tooling
+
+A version-controlled SQL migration tool must be
+selected for the Go backend.
+
+The proposed options include golang-migrate
+and Goose.
+
+Only one migration framework should be adopted.
+
+Migration execution should be integrated into
+the deployment and continuous integration workflow.
+
+
+## 12.38 Database Security and Access Control
+
+The MatLink database must implement defence-in-depth
+security principles to protect personal information,
+transport records and administrative operations.
+
+### Database Access Roles
+
+| Role | Responsibility |
+|---|---|
+| Migration role | Authorized schema modifications |
+| Application role | Required application operations |
+| Read-only role | Authorized reporting and diagnostics |
+| Backup role | Database backup operations |
+| Maintenance role | Authorized database maintenance |
+
+### Access Control Requirements
+
+- Apply the principle of least privilege.
+- Restrict direct access to the production database.
+- The application must not connect as a superuser.
+- Application credentials must not permit schema changes.
+- Administrative operations must require authorization.
+- Database roles must have explicitly defined permissions.
+- Production credentials must remain separate from
+  development and testing credentials.
+- Unused database accounts must be disabled.
+- Database permissions must be reviewed periodically.
+
+### Connection Security
+
+- Production database connections must use TLS.
+- Database certificates must be validated.
+- Database credentials must remain outside source code.
+- Secrets must not be committed to Git repositories.
+- Database network access must be restricted.
+- Production PostgreSQL must not be publicly accessible.
+- Credentials must support secure rotation.
+- Connection failures must not expose sensitive information.
+
+### SQL Injection Prevention
+
+- Database queries must use parameterized statements.
+- User input must not be concatenated into SQL statements.
+- Dynamic identifiers must use validated allowlists.
+- Repository methods must validate expected input types.
+- Database error responses must not expose internal
+  schema information to passengers.
+
+### Personal Data Protection
+
+Sensitive information includes:
+
+- User email addresses.
+- Authentication credentials.
+- Saved locations.
+- Journey origins and destinations.
+- Journey history.
+- Administrative account information.
+
+Personal information must be protected through:
+
+- Access restrictions.
+- Encryption in transit.
+- Encryption at rest.
+- Data minimization.
+- Appropriate retention policies.
+- Secure deletion procedures.
+- Controlled administrative access.
+
+Continuous passenger location histories must not
+be collected or stored by default.
+
+### Security Incident Management
+
+Database security incidents must support:
+
+1. Incident identification.
+2. Access restriction and containment.
+3. Credential revocation or rotation.
+4. Investigation using authorized audit records.
+5. Data integrity assessment.
+6. Secure recovery.
+7. Documentation and corrective action.
+
+Applicable notification obligations must be assessed
+under Kenyan data protection requirements.
+
+## 12.39 Database Backups and Disaster Recovery
+
+MatLink must maintain a documented backup and
+recovery strategy for production data.
+
+### Backup Requirements
+
+- Production backups must be automated.
+- Backup storage must be encrypted.
+- Backup access must be restricted.
+- Backups must be stored separately from the
+  primary database infrastructure.
+- Backup failures must generate operational alerts.
+- Backup integrity must be checked regularly.
+- Restoration procedures must be tested periodically.
+- Backup retention must follow the privacy policy.
+- Backup credentials must use least-privilege access.
+
+### Proposed Backup Strategy
+
+| Backup Method | Purpose |
+|---|---|
+| Logical backup | Portable database recovery |
+| Physical backup | Complete database recovery |
+| WAL archiving | Point-in-time recovery |
+| Pre-migration backup | Recovery before significant schema changes |
+
+The final backup configuration will depend on the
+selected PostgreSQL hosting environment.
+
+### Recovery Objectives
+
+Recovery Point Objective (RPO):
+
+Defines the maximum acceptable amount of data loss
+measured in time.
+
+Recovery Time Objective (RTO):
+
+Defines the maximum acceptable time required to
+restore database availability.
+
+Provisional MVP targets:
+
+| Objective | Proposed Target |
+|---|---|
+| RPO | 1 hour or less |
+| RTO | 4 hours or less |
+
+These targets must be validated against infrastructure
+costs and operational requirements before production.
+
+### Recovery Procedure
+
+1. Identify the database failure.
+2. Assess the affected data and infrastructure.
+3. Restrict access to affected systems.
+4. Identify an appropriate recovery point.
+5. Restore the database in an isolated environment.
+6. Validate schema and data integrity.
+7. Verify required PostgreSQL extensions.
+8. Validate transport records and routing graph references.
+9. Reconcile account deletion and privacy obligations.
+10. Verify application connectivity.
+11. Restore production service.
+12. Document the incident and recovery outcome.
+
+### Routing Graph Recovery
+
+Routing graph snapshots must either be recoverable
+from backup storage or reproducible from the
+corresponding immutable transport dataset.
+
+Graph recovery must preserve:
+
+- Graph version identifiers.
+- Dataset checksums.
+- Route direction information.
+- Stage occurrence references.
+- Historical journey relationships.
+
+Recovered graph versions must pass validation
+before activation.
+
+## 12.40 Database Monitoring and Maintenance
+
+Database health must be monitored throughout
+the operational lifecycle of MatLink.
+
+### Monitoring Metrics
+
+| Metric | Purpose |
+|---|---|
+| Database availability | Service health |
+| Active connections | Connection pool utilization |
+| Query execution time | Query performance |
+| Slow query count | Performance investigation |
+| CPU utilization | Processing capacity |
+| Memory utilization | Resource management |
+| Disk utilization | Storage capacity |
+| Transaction failures | Operational reliability |
+| Deadlock count | Concurrency investigation |
+| Lock wait duration | Database contention |
+| Cache hit ratio | Query efficiency |
+| Backup status | Recovery readiness |
+| WAL archive status | Recovery continuity |
+| Database growth rate | Capacity planning |
+| Autovacuum activity | Database maintenance |
+
+### Operational Alerts
+
+Alerts should be generated for:
+
+- Database unavailability.
+- Repeated connection failures.
+- Abnormal query latency.
+- Connection pool exhaustion.
+- Low available disk space.
+- Repeated transaction failures.
+- Failed database backups.
+- Failed WAL archiving.
+- Unusual authentication activity.
+- Failed migration operations.
+- Significant database integrity failures.
+
+Alert thresholds must be configurable and based
+on measured production workloads.
+
+### Routine Maintenance
+
+Database maintenance must include:
+
+- Monitoring PostgreSQL autovacuum.
+- Maintaining accurate query planner statistics.
+- Reviewing slow queries.
+- Evaluating index utilization.
+- Monitoring database and index bloat.
+- Reviewing database storage growth.
+- Applying supported security updates.
+- Removing expired authentication sessions.
+- Removing expired temporary guest journeys.
+- Reviewing transport data verification status.
+- Testing backup restoration.
+- Reviewing database access permissions.
+
+### Proposed Maintenance Schedule
+
+| Frequency | Maintenance Activity |
+|---|---|
+| Continuous | Database health and availability monitoring |
+| Daily | Backup verification and operational review |
+| Weekly | Slow query and storage utilization review |
+| Monthly | Index and access permission review |
+| Quarterly | Recovery testing and security assessment |
+
+### Capacity Management
+
+- Monitor database growth over time.
+- Establish storage capacity thresholds.
+- Evaluate connection pool requirements.
+- Optimize queries before increasing infrastructure.
+- Review indexes using measured query patterns.
+- Introduce additional infrastructure only when
+  operational evidence demonstrates the need.
+
+### Logging Requirements
+
+Database and backend logs must:
+
+- Support operational troubleshooting.
+- Include relevant timestamps.
+- Support request correlation.
+- Record significant database failures.
+- Exclude plaintext passwords.
+- Exclude authentication tokens.
+- Minimize personal and geographic information.
+- Follow documented retention policies.
+
+Database monitoring must not become an unnecessary
+source of passenger surveillance.
+
+
+## 12.41 Database Testing Requirements
+
+Database testing must validate the correctness,
+security, reliability and performance of the
+MatLink database implementation.
+
+Testing must use an isolated PostgreSQL environment
+with the required PostGIS extensions enabled.
+
+### Database Test Cases
+
+| ID | Test Requirement |
+|---|---|
+| DBT-001 | Verify successful execution of all database migrations |
+| DBT-002 | Verify primary key uniqueness |
+| DBT-003 | Verify foreign key integrity |
+| DBT-004 | Reject duplicate normalized email addresses |
+| DBT-005 | Reject invalid user roles and entity statuses |
+| DBT-006 | Verify authentication session expiration and revocation |
+| DBT-007 | Reject invalid geographic coordinates |
+| DBT-008 | Verify nearby stage discovery using spatial queries |
+| DBT-009 | Verify destination search and alternative names |
+| DBT-010 | Reject duplicate route sequence numbers |
+| DBT-011 | Verify directed and circular route traversal |
+| DBT-012 | Reject invalid boarding and alighting references |
+| DBT-013 | Reject negative or inconsistent fare amounts |
+| DBT-014 | Reject overlapping published fare validity periods |
+| DBT-015 | Verify historical fare preservation |
+| DBT-016 | Verify walking and matatu journey leg constraints |
+| DBT-017 | Verify valid journey state transitions |
+| DBT-018 | Prevent multiple active legs within one journey |
+| DBT-019 | Prevent duplicate journey event submissions |
+| DBT-020 | Prevent multiple active graph versions per town |
+| DBT-021 | Verify transaction rollback and concurrency handling |
+| DBT-022 | Verify backup restoration and data integrity |
+
+### Migration Testing
+
+Migration tests must verify:
+
+- Successful migration from an empty database.
+- Successful application of incremental migrations.
+- Correct creation of required extensions.
+- Correct creation of tables and relationships.
+- Correct creation of indexes and constraints.
+- Preservation of existing data during schema changes.
+- Documented rollback or forward-recovery procedures.
+- Reproducibility across supported environments.
+
+### Repository Integration Testing
+
+Backend repository tests must verify:
+
+- User registration and account retrieval.
+- Authentication session management.
+- Destination search.
+- Nearby stage discovery.
+- Directed route retrieval.
+- Route stage ordering.
+- Fare retrieval and validity filtering.
+- Journey creation and retrieval.
+- Journey event recording.
+- Saved place management.
+- Administrative submission processing.
+- Audit log creation.
+- Routing graph version management.
+
+Integration tests must use a real PostgreSQL
+test database rather than relying exclusively
+on mocked database behaviour.
+
+### Spatial Testing
+
+Spatial tests must include:
+
+- Valid and invalid coordinates.
+- Locations inside supported towns.
+- Locations outside supported coverage.
+- Nearby stages within configured radii.
+- Stages outside configured radii.
+- Multiple stages at similar distances.
+- Geographic boundary validation.
+- Longitude and latitude ordering.
+- Spatial index utilization.
+
+### Transport Network Testing
+
+Transport network tests must include:
+
+- Direct matatu routes.
+- Routes travelling in opposite directions.
+- Multiple variants of the same route.
+- Circular routes.
+- Repeated physical stages.
+- Multi-matatu transfers.
+- Walking connections.
+- Unavailable stages.
+- Inactive routes.
+- Disconnected transport networks.
+- Graph version activation and retirement.
+- Urgent transport closures.
+
+### Security Testing
+
+Database security tests must verify:
+
+- Parameterized query usage.
+- Resistance to SQL injection.
+- Database role permissions.
+- Unauthorized personal data access prevention.
+- Authentication session revocation.
+- User data ownership enforcement.
+- Account deletion and anonymization.
+- Protection of administrative audit records.
+- Exclusion of credentials from logs.
+- Secure production database connections.
+
+### Concurrency Testing
+
+Concurrent operations must be tested for:
+
+- Duplicate account registration.
+- Refresh token rotation.
+- Simultaneous fare updates.
+- Concurrent route modifications.
+- Duplicate submission application.
+- Concurrent journey state updates.
+- Duplicate journey events.
+- Simultaneous graph activation.
+
+Tests must verify that database constraints and
+transaction management prevent inconsistent states.
+
+### Performance Testing
+
+Performance tests must evaluate:
+
+- Destination search latency.
+- Nearby stage query latency.
+- Route retrieval performance.
+- Fare lookup performance.
+- Journey history retrieval.
+- Routing dataset loading.
+- Concurrent database connections.
+- Index effectiveness.
+- Database resource utilization.
+
+Performance tests must use representative datasets
+and support the targets established in the MatLink
+requirements document.
+
+Exact dataset sizes and concurrency targets must
+be established before production readiness testing.
+
+## 12.42 Database Acceptance Criteria
+
+The database implementation will be considered
+ready for MVP integration when:
+
+- DBA-001: All required migrations execute successfully.
+- DBA-002: All 16 proposed tables are implemented.
+- DBA-003: Primary and foreign key constraints are enforced.
+- DBA-004: Required geographic queries operate correctly.
+- DBA-005: Directed route sequences are represented accurately.
+- DBA-006: Circular routes and repeated stages are supported.
+- DBA-007: Multi-matatu journeys can be represented.
+- DBA-008: Walking and matatu journey legs are supported.
+- DBA-009: Fare estimates and historical fares are preserved.
+- DBA-010: Unknown fares remain distinguishable from zero.
+- DBA-011: Authentication sessions support secure revocation.
+- DBA-012: Guest journey data follows privacy requirements.
+- DBA-013: Transport verification and publication are supported.
+- DBA-014: Administrative operations are auditable.
+- DBA-015: Routing graph versions can be managed safely.
+- DBA-016: Database transactions preserve data consistency.
+- DBA-017: Required security controls are implemented.
+- DBA-018: Database performance meets agreed requirements.
+- DBA-019: Backup restoration has been successfully tested.
+- DBA-020: All critical database tests pass.
+
+Acceptance criteria must be supported by documented
+test results before production deployment.
+
+## 12.43 Requirements and Architecture Traceability
+
+The database design must remain consistent with
+the MatLink requirements and architecture documents.
+
+| Functional Area | Supporting Database Entities |
+|---|---|
+| Account management | users, auth_sessions |
+| Guest access | Temporary journey state where required |
+| Geographic coverage | towns |
+| Destination search | places |
+| Nearby stage discovery | stages |
+| Route discovery | matatu_routes, route_stages |
+| Direct journey planning | matatu_routes, route_stages, fares |
+| Multi-matatu planning | route_stages, stages, routing_graph_versions |
+| Fare estimation | fares, journey_legs |
+| Journey navigation | journeys, journey_legs, journey_events |
+| Saved destinations | saved_places |
+| Transport verification | transport_sources, data_submissions |
+| Administrative accountability | admin_audit_logs |
+| Network version management | routing_graph_versions |
+
+Changes to functional requirements must be evaluated
+for their impact on database entities, constraints,
+repositories, migrations and API contracts.
+
+## 12.44 Outstanding Database Design Decisions
+
+The following decisions remain open.
+
+| Decision | Status |
+|---|---|
+| Initial supported town | Pending |
+| PostgreSQL hosting provider | Pending |
+| PostgreSQL and PostGIS versions | Pending |
+| SQL migration framework | Pending |
+| Database access library configuration | Pending |
+| Connection pool limits | Pending |
+| Default spatial search radius | Pending |
+| Maximum walking transfer distance | Pending |
+| Transport verification intervals | Pending |
+| Authentication session retention | Pending |
+| Guest journey retention | Pending |
+| Registered journey retention | Pending |
+| Administrative audit retention | Pending |
+| Routing graph snapshot storage | Pending |
+| Route revision storage strategy | Pending |
+| Journey recalculation versioning | Pending |
+| Backup retention periods | Pending |
+| Final recovery objectives | Pending |
+| Monitoring and alerting tools | Pending |
+| Production performance test dataset | Pending |
+
+These decisions must be resolved before their
+dependent implementation or deployment activities.
+
+Unresolved decisions must not be treated as
+confirmed implementation requirements.
+
+## 12.45 Implementation Boundaries
+
+The initial database implementation will prioritize:
+
+- PostgreSQL and PostGIS.
+- Relational data integrity.
+- Secure authentication.
+- Geographic destination discovery.
+- Matatu transport network representation.
+- Direct and multi-matatu journey planning.
+- Fare estimation and historical preservation.
+- Passenger journey management.
+- Transport data verification.
+- Administrative accountability.
+- Routing graph version management.
+
+The following capabilities are excluded from
+the initial database implementation:
+
+- Digital transport payments.
+- Ticketing and reservations.
+- Live matatu fleet tracking.
+- Vehicle ownership management.
+- Automated dynamic pricing.
+- Dedicated graph databases.
+- Distributed database architecture.
+- Large-scale analytics infrastructure.
+- Nationwide transport coverage at launch.
+
+Additional capabilities may be introduced when
+validated requirements justify their implementation.
+
+## 12.46 Revised Database Design Conclusion
+
+MatLink version 1.1 defines a proposed relational
+and geospatial database architecture using
+PostgreSQL and PostGIS.
+
+The revised design contains 16 database entities
+organized across six logical data domains.
+
+The design supports:
+
+- Secure registered user authentication.
+- Guest journey planning.
+- Geographic destination discovery.
+- Nearby matatu stage identification.
+- Directed and circular transport routes.
+- Multi-matatu journey planning.
+- Walking and transport journey segments.
+- Estimated fare ranges.
+- Historical transport information.
+- Transport data verification.
+- Administrative accountability.
+- Routing network version management.
+- Database security and disaster recovery.
+
+This document provides the foundation for the
+physical database schema, SQL migrations,
+backend repositories and database integration tests.
+
+The database design remains proposed until
+implementation, testing and acceptance criteria
+have been completed.
+
+---
+
+END OF DATABASE DESIGN DOCUMENT

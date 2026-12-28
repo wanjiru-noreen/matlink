@@ -1,9 +1,9 @@
 # MatLink
 # Software Requirements Specification (SRS)
 
-**Document Version:** 1.0  
+**Document Version:** 1.1
 **Project:** MatLink  
-**Document Status:** Initial Specification
+**Document Status:** Revised Specification
 
 ---
 
@@ -17,7 +17,7 @@ It establishes the system's expected behaviour, capabilities, limitations, and q
 
 ## 1.2 Project Overview
 
-MatLink is a public transport navigation platform designed to help passengers navigate towns using matatus.
+MatLink is a mobile-first public transport navigation platform designed to simplify public transport journeys within Kenya, initially focusing on matatu-based transport.
 
 The platform enables passengers to identify suitable matatu stages, discover routes to their destinations, estimate fares and travel times, navigate transfers, and receive guidance on where to alight.
 
@@ -192,7 +192,7 @@ Functional requirements describe what MatLink must do.
 
 **FR-004:** The system shall securely manage user authentication.
 
-**FR-005:** The system shall allow users to access basic journey-planning functionality without requiring an account, where feasible.
+**FR-005:** The system shall allow users to access basic journey-planning functionality without requiring an account.
 
 **FR-006:** The system shall allow users to manage their account settings.
 
@@ -376,11 +376,11 @@ Non-functional requirements define how well the system should operate.
 
 ## 5.1 Performance
 
-**NFR-001:** The application should load its primary interface within a reasonable time under normal network conditions.
+**NFR-001:** The application should load its primary interface within 3 seconds under defined normal operating conditions.
 
-**NFR-002:** Destination searches should return results promptly.
+**NFR-002:** Destination searches should return results within 2 seconds at the 95th percentile under defined normal operating conditions.
 
-**NFR-003:** Route planning should produce results within an acceptable response time.
+**NFR-003:** Route planning should return results within 5 seconds at the 95th percentile under defined normal operating conditions.
 
 **NFR-004:** Location updates should not cause noticeable application performance problems.
 
@@ -676,6 +676,12 @@ The MVP will focus on delivering the essential journey-planning experience.
 - Walking directions to the final destination.
 - Estimated walking and travel times.
 - Basic journey tracking.
+- Basic administrative transport data management.
+- Transport data verification.
+- Guest journey planning.
+- Basic accessibility support.
+- Handling unavailable routes and fares.
+- Graceful handling of connectivity and GPS loss.
 
 ## 10.2 Planned for Later Releases
 
@@ -744,3 +750,258 @@ MatLink aims to simplify public transport navigation by providing passengers wit
 This specification establishes the initial functional and non-functional requirements that will guide the design, architecture, implementation, and testing of the platform.
 
 The requirements may be refined as the project progresses and additional information becomes available.
+---
+
+# 14. Supplementary Requirements and Release Controls
+
+The following requirements extend the original specification
+and shall be applied alongside the preceding sections.
+
+## 14.1 Product Scope and Boundaries
+
+MatLink shall initially focus on matatu-based public
+transport navigation within selected Kenyan towns.
+
+The platform shall prioritize accessibility, reliability,
+affordability, inclusivity, and ease of use.
+
+The initial release shall exclude:
+
+- Digital fare payments.
+- Ticketing and reservations.
+- Fleet management.
+- Vehicle dispatch.
+- Guaranteed live vehicle tracking.
+- Guaranteed fares and arrival times.
+- Ride-hailing services.
+- Emergency response services.
+- Nationwide coverage at launch.
+
+Additional transport modes may be supported in future releases.
+
+## 14.2 Additional Stakeholders and User Classes
+
+- Transport operators and SACCOs.
+- Mapping and technology providers.
+- Passengers with disabilities.
+- Passengers using low-cost mobile devices.
+- Passengers with limited internet connectivity.
+- Passengers with limited digital literacy.
+
+## 14.3 Additional Functional Requirements
+
+### Transport Data Quality
+
+**FR-082:** The system shall record the source and last
+verification date of transport information.
+
+**FR-083:** The system shall distinguish verified,
+unverified, outdated, and unavailable information.
+
+**FR-084:** Administrators shall be able to review
+and resolve conflicting transport information.
+
+**FR-085:** The system shall prevent inactive routes
+and stages from appearing in new recommendations.
+
+### Journey Exceptions
+
+**FR-086:** The system shall detect possible journey
+deviations when sufficient location data is available.
+
+**FR-087:** Passengers shall be able to recalculate
+journeys from their current or manually selected location.
+
+**FR-088:** Previously available journey instructions
+shall remain accessible when GPS is unavailable.
+
+**FR-089:** The system shall communicate when transport
+coverage is insufficient.
+
+**FR-090:** Unavailable fare information shall be
+distinguished from a zero-cost journey.
+
+### Privacy and Account Controls
+
+**FR-091:** Registered users shall be able to request
+account and personal data deletion, subject to lawful
+retention requirements.
+
+**FR-092:** Users shall be able to review applicable
+privacy information.
+
+**FR-093:** Active location tracking shall stop when
+the journey ends or location permission is withdrawn.
+
+## 14.4 Additional Non-Functional Requirements
+
+**NFR-042:** The interface shall target applicable
+WCAG 2.2 Level AA accessibility criteria.
+
+**NFR-043:** Interactive elements shall support
+accessible labels and screen-reader navigation.
+
+**NFR-044:** The application shall support scalable
+text without loss of essential functionality.
+
+**NFR-045:** Personal information shall be handled
+in accordance with applicable Kenyan data protection
+legislation.
+
+**NFR-046:** The system shall enforce appropriate
+personal data retention and deletion policies.
+
+**NFR-047:** Sensitive information shall not be
+exposed through application logs.
+
+**NFR-048:** The backend shall implement input
+validation and appropriate rate limiting.
+
+**NFR-049:** Administrative actions shall be auditable.
+
+**NFR-050:** The application shall minimize unnecessary
+mobile data and battery consumption.
+
+**NFR-051:** The system shall support localization
+without requiring architectural redesign.
+
+**NFR-052:** Critical backend failures shall be
+recorded for investigation.
+
+**NFR-053:** Performance targets shall be validated
+against documented device, network, dataset, and
+concurrent-user test conditions.
+
+## 14.5 Additional Business Rules
+
+**BR-016:** Inactive or invalid transport routes
+shall not be recommended.
+
+**BR-017:** Unknown fare values shall not be treated
+as zero.
+
+**BR-018:** Transport estimates shall communicate
+their uncertainty where applicable.
+
+**BR-019:** Basic journey planning shall not require
+passenger registration.
+
+**BR-020:** Route direction and stage ordering
+shall be respected during journey planning.
+
+**BR-021:** Location tracking shall be limited to
+authorized and necessary functionality.
+
+**BR-022:** Transport information shall retain
+appropriate source and verification metadata.
+
+## 14.6 Transport Data Governance
+
+Transport information shall support:
+
+- Source attribution.
+- Collection dates.
+- Last verification dates.
+- Verification status.
+- Responsible contributors or administrators.
+- Operational status.
+- Relevant update history.
+
+Data management procedures shall address:
+
+- Collection and validation.
+- Duplicate detection.
+- Conflict resolution.
+- Administrative verification.
+- Publication and deactivation.
+- Access control.
+- Data retention and deletion.
+- Data licensing.
+
+Personal location information shall not be retained
+indefinitely without a defined lawful purpose.
+
+## 14.7 External Service Requirements
+
+External providers shall be evaluated based on:
+
+- Geographic coverage within Kenya.
+- Reliability.
+- Pricing and usage limits.
+- Licensing restrictions.
+- Privacy requirements.
+- Integration capabilities.
+
+The application shall handle provider outages,
+timeouts, rate limits, and unavailable geographic
+coverage without crashing.
+
+## 14.8 Project Risks and Dependencies
+
+- Incomplete transport datasets.
+- Changing matatu routes and stages.
+- Fluctuating fares.
+- Mapping provider costs.
+- GPS inaccuracies.
+- Network interruptions.
+- Transport data verification challenges.
+- Data protection and regulatory compliance.
+- Mobile operating system restrictions.
+
+The initial launch town shall be selected based
+on transport data availability and feasibility.
+
+## 14.9 MVP Release Controls
+
+Passenger registration shall remain optional.
+
+Administrative authentication and transport data
+management are required for the MVP.
+
+Basic journey guidance shall not depend on live
+matatu tracking or advanced notification services.
+
+Features outside the approved MVP shall not delay
+the initial release unless required for security,
+accessibility, or essential system operation.
+
+## 14.10 Additional Acceptance Criteria
+
+16. Passengers can plan journeys without an account.
+17. Administrators can manage and verify transport data.
+18. Unauthorized users cannot access administrative functions.
+19. Inactive routes and stages are excluded from new journeys.
+20. Unknown fares are clearly identified.
+21. Location tracking stops when authorization is withdrawn.
+22. Essential journey information supports screen readers.
+23. Journey planning handles unavailable external services.
+24. The application meets approved performance targets.
+25. Transport information displays appropriate verification status.
+
+## 14.11 Product Success Metrics
+
+MatLink shall evaluate:
+
+- Successful journey-planning rate.
+- Route and stage information accuracy.
+- Fare estimation accuracy.
+- Journey completion rate.
+- Route-planning response time.
+- User satisfaction.
+- Accessibility compliance.
+- Transport data freshness.
+
+Quantitative product targets shall be established
+and validated during pilot testing.
+
+## 14.12 Requirements Traceability
+
+Each functional and non-functional requirement
+shall be associated with its implementation status
+and relevant test cases.
+
+Requirements shall be reviewed before each release.
+
+A release shall not be approved while unresolved
+critical security, privacy, or core journey-planning
+defects remain.

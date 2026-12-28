@@ -1,5 +1,15 @@
 # MatLink UI/UX Design
 
+**Project:** MatLink
+
+**Document Type:** UI/UX Design Specification
+
+**Document Version:** 1.1
+
+**Document Status:** Revised Draft
+
+**Target Release:** MVP
+
 ## 1. Introduction
 
 ### 1.1 Purpose
@@ -485,3 +495,4751 @@ MatLink's interface should make public transport navigation understandable, pred
 The design should prioritise the passenger's immediate needs: knowing where to go, which matatu to board, how much the journey may cost, and where to alight.
 
 Every screen and interaction should contribute to making the passenger's journey easier.
+---
+
+## 17. Revised UI/UX Design Specification
+
+## 17.1 Revised Design Purpose
+
+This specification defines the visual,
+interactive and experiential requirements
+for MatLink.
+
+MatLink is a Kenya-first public transport
+navigation platform designed to make
+matatu journeys easier to understand,
+plan and complete.
+
+The interface must support passengers
+before, during and after their journeys.
+
+The design must translate the approved
+system requirements and user flows into
+consistent and implementable interfaces.
+
+## 17.2 Product Design Vision
+
+MatLink should make public transport
+navigation understandable even for
+passengers unfamiliar with a town.
+
+Passengers should be able to determine:
+
+- Where they are.
+- Where they want to go.
+- Which stage to board from.
+- Which matatu to take.
+- Where to transfer.
+- Where to alight.
+- How much the journey may cost.
+- How long the journey may take.
+- What to do when plans change.
+
+The interface must communicate uncertainty
+rather than create false confidence.
+
+## 17.3 Design Objectives
+
+| ID | Objective |
+|---|---|
+| UX-OBJ-01 | Simplify public transport discovery |
+| UX-OBJ-02 | Reduce passenger navigation confusion |
+| UX-OBJ-03 | Support independent journey planning |
+| UX-OBJ-04 | Communicate fare estimates transparently |
+| UX-OBJ-05 | Make boarding and alighting instructions clear |
+| UX-OBJ-06 | Support direct and multi-matatu journeys |
+| UX-OBJ-07 | Support passengers with accessibility needs |
+| UX-OBJ-08 | Maintain usability during connectivity limitations |
+| UX-OBJ-09 | Establish trust through reliable information |
+| UX-OBJ-10 | Maintain consistent interaction patterns |
+| UX-OBJ-11 | Protect passenger privacy |
+| UX-OBJ-12 | Support efficient administrative operations |
+
+## 17.4 Target Design Platforms
+
+### Passenger Application
+
+- Android smartphones.
+- iOS smartphones.
+- Flutter-based interface implementation.
+- Adaptive mobile layouts.
+
+### Administrative Interface
+
+- Responsive web interface.
+- Desktop-first operational workflows.
+- Keyboard-accessible interactions.
+- Tablet-compatible layouts where appropriate.
+
+The administrative frontend technology
+remains an outstanding architecture decision.
+
+A public passenger web application is
+not required for the initial MVP.
+
+## 17.5 Target User Groups
+
+| User Group | Primary Design Need |
+|---|---|
+| Daily commuters | Fast and repeatable journey planning |
+| First-time passengers | Clear step-by-step guidance |
+| Students | Affordable and understandable transport options |
+| Visitors | Local transport terminology and landmarks |
+| Passengers with disabilities | Accessible and reliable interactions |
+| Low-connectivity passengers | Lightweight and recoverable experiences |
+| Data contributors | Efficient transport information submission |
+| Administrators | Accurate and controlled data management |
+
+These groups represent preliminary
+design assumptions.
+
+User research must validate their needs
+before finalizing detailed personas.
+
+## 17.6 Design Scope
+
+The MVP design must cover:
+
+- Guest and registered passenger experiences.
+- Location and destination discovery.
+- Stage and route exploration.
+- Journey planning and comparison.
+- Active journey navigation.
+- Walking and transfer guidance.
+- Journey recovery.
+- Offline and synchronization states.
+- Saved places and journey history.
+- Notifications and preferences.
+- Profile and privacy management.
+- Contributor workflows.
+- Administrative workflows.
+- Accessibility and exceptional states.
+
+Future functionality must not unnecessarily
+complicate the initial passenger experience.
+
+## 17.7 Design Specification Dependencies
+
+| Document | Design Dependency |
+|---|---|
+| requirements.docs | Product capabilities and constraints |
+| architecture.docs | Application and service responsibilities |
+| database-design.docs | Data availability and lifecycle states |
+| api-specification.docs | Supported operations and response states |
+| user-flows.docs | Passenger and administrative behaviour |
+| development-roadmap.docs | Design and implementation priorities |
+
+The interface must not imply functionality
+that is unsupported by the system.
+
+Cross-document inconsistencies must be
+resolved before affected designs are approved.
+
+## 17.8 Design Decision Governance
+
+The following design decisions require
+explicit review and approval:
+
+- Brand identity.
+- Logo and application icon.
+- Primary and secondary colours.
+- Semantic colour tokens.
+- Typography.
+- Iconography.
+- Information architecture.
+- Navigation patterns.
+- Component styles.
+- Map visualization.
+- Motion and animation.
+- Accessibility standards.
+- Light and dark appearance support.
+
+Proposed design values must not be
+represented as approved brand standards.
+
+## 17.9 Design Success Measurement
+
+Design validation should evaluate:
+
+- Journey planning completion rate.
+- Time required to plan a journey.
+- Boarding stage identification accuracy.
+- Alighting stage identification accuracy.
+- Fare estimate comprehension.
+- Transfer instruction comprehension.
+- Journey recovery success.
+- Accessibility task completion.
+- Passenger confidence and satisfaction.
+- Administrative task completion.
+
+Measurement thresholds must be established
+through research and prototype testing.
+
+
+## 17.10 Core Design Principles
+
+| Principle | Design Requirement |
+|---|---|
+| Clarity | Make essential transport information immediately understandable |
+| Simplicity | Minimize unnecessary steps and decisions |
+| Accessibility | Support different passenger abilities and needs |
+| Consistency | Maintain predictable components and interactions |
+| Transparency | Communicate uncertainty and information limitations |
+| Efficiency | Reduce the effort required to plan and complete journeys |
+| User control | Allow passengers to confirm and change decisions |
+| Resilience | Support recovery from errors and interruptions |
+| Privacy | Minimize unnecessary personal information collection |
+| Safety | Avoid interactions that encourage unsafe travel behaviour |
+
+These principles apply to all passenger
+and administrative interfaces.
+
+## 17.11 Kenya-First Passenger Experience
+
+MatLink must reflect the realities of
+Kenyan public transport.
+
+Design considerations include:
+
+- Informal boarding and alighting stages.
+- Locally recognized landmarks.
+- Directional matatu routes.
+- Multiple names for the same location.
+- Variable transport fares.
+- Uncertain vehicle availability.
+- Multi-matatu connections.
+- Limited mobile data.
+- Unreliable GPS accuracy.
+- Different levels of digital literacy.
+
+Local transport terminology should remain
+recognizable and understandable.
+
+Design assumptions must be validated
+through research with actual passengers.
+
+## 17.12 Guest-First Experience
+
+Passengers must be able to discover
+transport information without registration.
+
+The guest experience must support:
+
+- Location selection.
+- Destination search.
+- Stage discovery.
+- Journey planning.
+- Journey comparison.
+- Active navigation.
+- Journey recovery.
+- Device-local saved places.
+- Eligible local notifications.
+
+Registration should be introduced when
+account-based functionality becomes relevant.
+
+Authentication must not create unnecessary
+barriers to essential transport navigation.
+
+## 17.13 Passenger Journey Experience
+
+| Journey Phase | Passenger Need | Design Priority |
+|---|---|---|
+| Discovery | Understand available transport | Find relevant information |
+| Planning | Identify suitable routes | Clear journey comparison |
+| Preparation | Know where to board | Actionable instructions |
+| Boarding | Identify the correct matatu | Direction and landmark clarity |
+| Travelling | Understand journey progress | Immediate navigation guidance |
+| Transferring | Find the next connection | Ordered transfer instructions |
+| Alighting | Know where to exit | Timely and understandable alerts |
+| Completion | Reach the destination | Clear final walking guidance |
+| Recovery | Respond to unexpected changes | Passenger-controlled alternatives |
+
+Each phase must communicate the current
+situation and the next available action.
+
+## 17.14 Cognitive Load Management
+
+The interface must reduce unnecessary
+mental effort during journey planning
+and active navigation.
+
+Design requirements:
+
+- Establish a clear primary action.
+- Group related information.
+- Use familiar terminology.
+- Avoid excessive simultaneous choices.
+- Present essential information first.
+- Reveal additional details progressively.
+- Maintain predictable interaction patterns.
+- Preserve relevant information between screens.
+
+Passengers should not need to memorize
+route details across multiple screens.
+
+## 17.15 Information Hierarchy
+
+### Journey Planning
+
+Prioritize:
+
+1. Origin and destination.
+2. Available journey options.
+3. Estimated fare and duration.
+4. Number of transfers.
+5. Walking requirements.
+6. Accessibility information.
+7. Transport warnings.
+8. Additional route details.
+
+### Active Navigation
+
+Prioritize:
+
+1. Current required action.
+2. Next boarding, transfer or alighting point.
+3. Relevant safety and operational warnings.
+4. Current journey progress.
+5. Remaining journey information.
+6. Additional map and route details.
+
+Information hierarchy must adapt to
+the passenger's current journey context.
+
+## 17.16 Progressive Disclosure
+
+MatLink should present information
+according to immediate passenger needs.
+
+### Primary Information
+
+Information required to make the
+current decision or complete an action.
+
+### Secondary Information
+
+Supporting details that improve
+understanding and confidence.
+
+### Detailed Information
+
+Additional transport information,
+route breakdowns and technical details.
+
+Essential warnings and accessibility
+limitations must not be hidden behind
+optional disclosure controls.
+
+## 17.17 Trust and Information Transparency
+
+The interface must distinguish between:
+
+- Verified transport information.
+- Estimated transport information.
+- Unknown information.
+- Outdated information.
+- Temporarily unavailable information.
+- Confirmed operational restrictions.
+
+Fare estimates must not appear as
+guaranteed transport prices.
+
+Estimated journey duration must not
+appear as a guaranteed arrival time.
+
+GPS-based progress must not be presented
+as confirmed passenger actions.
+
+Relevant information freshness should
+be communicated where available.
+
+## 17.18 Passenger Control and Feedback
+
+The interface must allow passengers to:
+
+- Adjust origin and destination.
+- Modify journey preferences.
+- Compare eligible journey alternatives.
+- Confirm boarding and alighting.
+- Review proposed recalculation changes.
+- Resume an interrupted journey.
+- Cancel an active journey.
+- Manage optional permissions.
+
+Every important action must provide
+appropriate feedback.
+
+Destructive and consequential operations
+require explicit confirmation.
+
+The interface must distinguish pending
+operations from confirmed outcomes.
+
+## 17.19 Context-Aware Interaction Design
+
+MatLink must account for passengers
+using the application while:
+
+- Walking.
+- Waiting at a stage.
+- Travelling inside a matatu.
+- Transferring between routes.
+- Using a device with one hand.
+- Travelling in unfamiliar surroundings.
+- Experiencing limited connectivity.
+- Experiencing bright outdoor lighting.
+
+Active navigation should prioritize
+readable instructions, accessible controls
+and minimal interaction requirements.
+
+Passengers must not be encouraged to
+interact with the application when unsafe.
+
+## 17.20 Inclusive and Resilient Experience
+
+Accessibility and resilience must be
+integrated into the core design.
+
+The application must provide:
+
+- Text alternatives to essential map information.
+- Accessible labels and interaction controls.
+- Manual alternatives to GPS-assisted workflows.
+- Visible alternatives to audio notifications.
+- Clear offline and stale information indicators.
+- Understandable error recovery actions.
+- Support for eligible cached journey guidance.
+
+WCAG 2.2 Level AA remains the proposed
+accessibility baseline.
+
+Detailed accessibility validation will
+be defined in the corresponding section.
+
+## 17.21 Administrative Experience Principles
+
+Administrative interfaces must prioritize:
+
+- Data accuracy.
+- Efficient information entry.
+- Clear record lifecycle states.
+- Traceable administrative actions.
+- Explicit verification and publication controls.
+- Prevention of accidental destructive operations.
+- Understandable validation feedback.
+- Concurrent modification recovery.
+- Accessible keyboard interactions.
+
+Verification, publication and graph activation
+must remain distinguishable operations.
+
+Administrative efficiency must not
+compromise transport data integrity.
+
+## 17.22 Design Anti-Patterns
+
+MatLink must avoid:
+
+- Mandatory registration before journey planning.
+- Unnecessary onboarding screens.
+- Map-only navigation instructions.
+- Colour-only status communication.
+- Hidden accessibility limitations.
+- Misleading fare precision.
+- Excessive permission requests.
+- Unnecessary notification interruptions.
+- Unconfirmed automatic journey changes.
+- Indefinite loading indicators.
+- Misleading success confirmations.
+- Unnecessary decorative animation.
+- Confusing administrative approval controls.
+
+Visual attractiveness must not compromise
+usability, accessibility or performance.
+
+## 17.23 Design Principle Acceptance Criteria
+
+UX-PRIN-AC-01:
+Essential transport information is clearly prioritized.
+
+UX-PRIN-AC-02:
+Core journey planning does not require registration.
+
+UX-PRIN-AC-03:
+Local transport terminology remains understandable.
+
+UX-PRIN-AC-04:
+Journey information adapts to the current travel phase.
+
+UX-PRIN-AC-05:
+Secondary information does not overwhelm primary actions.
+
+UX-PRIN-AC-06:
+Estimated information is distinguishable from confirmed information.
+
+UX-PRIN-AC-07:
+Unknown information is communicated transparently.
+
+UX-PRIN-AC-08:
+Passengers retain control over consequential journey changes.
+
+UX-PRIN-AC-09:
+Essential navigation information has accessible alternatives.
+
+UX-PRIN-AC-10:
+Connectivity limitations provide appropriate recovery options.
+
+UX-PRIN-AC-11:
+Important actions provide understandable feedback.
+
+UX-PRIN-AC-12:
+Administrative lifecycle operations remain distinguishable.
+
+UX-PRIN-AC-13:
+Interface interactions do not encourage unsafe behaviour.
+
+UX-PRIN-AC-14:
+Design decisions are validated through representative user research.
+
+
+## 17.24 Brand Identity Direction
+
+MatLink adopts a contemporary urban
+mobility visual identity.
+
+The approved brand colour direction is:
+
+- Primary: Deep Indigo (#312E81).
+- Secondary: Vibrant Orange (#FB923C).
+
+The visual identity should communicate
+clarity, reliability, energy and accessibility.
+
+Logo design, application icon and typography
+remain separate design decisions.
+
+## 17.25 Brand Colour Scales
+
+The following supporting colour scales
+are proposed design tokens.
+
+| Scale | Indigo | Orange |
+|---|---|---|
+| 50 | #EEF2FF | #FFF7ED |
+| 100 | #E0E7FF | #FFEDD5 |
+| 200 | #C7D2FE | #FED7AA |
+| 300 | #A5B4FC | #FDBA74 |
+| 400 | #818CF8 | #FB923C |
+| 500 | #6366F1 | #F97316 |
+| 600 | #4F46E5 | #EA580C |
+| 700 | #4338CA | #C2410C |
+| 800 | #3730A3 | #9A3412 |
+| 900 | #312E81 | #7C2D12 |
+| 950 | #1E1B4B | #431407 |
+
+Primary brand identity uses Indigo 900.
+
+Secondary brand identity uses Orange 400.
+
+Supporting shades must be selected according
+to component requirements and contrast.
+
+## 17.26 Light Appearance Colour Tokens
+
+| Token | Value |
+|---|---|
+| brand.primary | #312E81 |
+| brand.secondary | #FB923C |
+| background.default | #F9FAFB |
+| surface.default | #FFFFFF |
+| surface.subtle | #F3F4F6 |
+| surface.selected | #E0E7FF |
+| text.primary | #111827 |
+| text.secondary | #475569 |
+| text.muted | #64748B |
+| text.on-primary | #FFFFFF |
+| text.on-secondary | #111827 |
+| border.default | #E2E8F0 |
+| border.interactive | #64748B |
+| border.focus | #4F46E5 |
+
+These are proposed implementation tokens.
+
+Components should reference semantic tokens
+instead of hardcoded colour values.
+
+## 17.27 Semantic Colour Tokens
+
+| Status | Foreground | Background |
+|---|---|---|
+| Success | #15803D | #DCFCE7 |
+| Warning | #92400E | #FEF3C7 |
+| Error | #B91C1C | #FEE2E2 |
+| Information | #1D4ED8 | #DBEAFE |
+| Offline | #475569 | #F1F5F9 |
+
+Semantic colours must communicate consistent
+meaning throughout the application.
+
+Every essential status must also include
+an appropriate text label or accessible
+non-colour indicator.
+
+## 17.28 Interactive Colour Tokens
+
+| Component State | Proposed Value |
+|---|---|
+| Primary default | #312E81 |
+| Primary hover | #3730A3 |
+| Primary pressed | #1E1B4B |
+| Primary foreground | #FFFFFF |
+| Secondary default | #FB923C |
+| Secondary pressed | #F97316 |
+| Secondary foreground | #111827 |
+| Selected background | #E0E7FF |
+| Selected foreground | #312E81 |
+| Disabled background | #E2E8F0 |
+| Disabled foreground | #64748B |
+| Focus indicator | #4F46E5 |
+
+Hover states apply to supported pointer
+interactions, including administrative web.
+
+Disabled controls must expose their
+disabled state programmatically.
+
+Focus indicators must remain distinguishable
+from surrounding component colours.
+
+## 17.29 Map and Journey Colour Tokens
+
+| Token | Proposed Value |
+|---|---|
+| map.current-location | #2563EB |
+| map.origin | #111827 |
+| map.destination | #B91C1C |
+| map.walking | #475569 |
+| map.matatu.primary | #312E81 |
+| map.matatu.secondary | #0F766E |
+| map.transfer | #FB923C |
+| map.transfer-outline | #9A3412 |
+| map.inactive-route | #94A3B8 |
+| map.restricted | #B91C1C |
+
+Walking segments should use dashed lines.
+
+Matatu segments should use solid lines.
+
+Boarding, alighting and transfer points
+must use distinguishable markers.
+
+Additional journey legs must remain
+identifiable through labels, ordering
+and marker patterns.
+
+Map colours require validation against
+the selected mapping provider's basemap.
+
+## 17.30 Proposed Dark Appearance Tokens
+
+| Token | Proposed Value |
+|---|---|
+| background.default | #0F172A |
+| surface.default | #1E293B |
+| surface.elevated | #334155 |
+| surface.selected | #312E81 |
+| text.primary | #F8FAFC |
+| text.secondary | #CBD5E1 |
+| text.muted | #94A3B8 |
+| action.primary | #A5B4FC |
+| action.on-primary | #111827 |
+| action.secondary | #FB923C |
+| action.on-secondary | #111827 |
+| border.default | #475569 |
+| border.interactive | #94A3B8 |
+| border.focus | #A5B4FC |
+| status.success | #86EFAC |
+| status.warning | #FCD34D |
+| status.error | #FCA5A5 |
+| status.information | #93C5FD |
+| status.offline | #CBD5E1 |
+
+Dark appearance remains a proposed feature.
+
+Complete dark semantic surfaces and map
+tokens require additional design validation.
+
+MVP dark appearance implementation
+requires explicit approval.
+
+## 17.31 Colour Accessibility Standards
+
+The design targets WCAG 2.2 Level AA.
+
+Applicable contrast requirements include:
+
+- Normal text: minimum 4.5:1.
+- Large text: minimum 3:1.
+- Essential non-text interface indicators:
+  minimum 3:1 against relevant adjacent colours.
+
+Large text follows the applicable WCAG
+size and weight definitions.
+
+White text must not be used on the
+default vibrant orange background.
+
+Dark foreground text should be used
+on the default orange background.
+
+All applicable component states must
+undergo contrast validation.
+
+Colour contrast alone does not establish
+complete accessibility compliance.
+
+## 17.32 Colour Usage Guidelines
+
+Indigo should dominate:
+
+- Primary actions.
+- Brand identity.
+- Selected navigation states.
+- Important interactive elements.
+
+Orange should support:
+
+- Brand accents.
+- Selected highlights.
+- Transfer markers.
+- Appropriate secondary actions.
+
+Neutral colours should dominate:
+
+- Application backgrounds.
+- Information surfaces.
+- Body text.
+- Supporting content.
+
+Semantic colours must retain their
+defined functional meanings.
+
+Decorative colour must not compete
+with essential journey instructions.
+
+## 17.33 Design Token Implementation
+
+The design system should organize colours
+into three token levels:
+
+1. Primitive colour tokens.
+2. Semantic colour tokens.
+3. Component-specific colour tokens.
+
+Figma colour variables should correspond
+to implementation theme tokens.
+
+Flutter interfaces should use centralized
+theme definitions and reusable components.
+
+Administrative interfaces should preserve
+the same brand and semantic foundations.
+
+Platform-specific adaptations are permitted
+where accessibility and usability require them.
+
+## 17.34 Colour System Acceptance Criteria
+
+UX-COLOR-AC-01:
+The approved brand direction uses deep indigo and vibrant orange.
+
+UX-COLOR-AC-02:
+Colour values are managed through reusable design tokens.
+
+UX-COLOR-AC-03:
+Primary and secondary colours have consistent usage rules.
+
+UX-COLOR-AC-04:
+Semantic statuses remain distinguishable from decorative accents.
+
+UX-COLOR-AC-05:
+Applicable text combinations meet WCAG AA contrast requirements.
+
+UX-COLOR-AC-06:
+Essential non-text indicators meet applicable contrast requirements.
+
+UX-COLOR-AC-07:
+Essential information does not rely exclusively on colour.
+
+UX-COLOR-AC-08:
+Walking and matatu segments use distinguishable visual patterns.
+
+UX-COLOR-AC-09:
+Transfer points have recognizable markers and labels.
+
+UX-COLOR-AC-10:
+Interactive states remain visually distinguishable.
+
+UX-COLOR-AC-11:
+Map colours are validated against the selected basemap.
+
+UX-COLOR-AC-12:
+Dark appearance is not considered approved until separately validated.
+
+
+## 17.35 Approved Typography Direction
+
+MatLink adopts the following font families:
+
+- Plus Jakarta Sans: headings and display text.
+- Inter: body text and interface elements.
+
+Plus Jakarta Sans establishes the visual
+personality of the application.
+
+Inter prioritizes readability across
+navigation, forms and numerical information.
+
+Both font families should be bundled locally
+to avoid runtime font download dependencies.
+
+Font licenses must be retained with
+the distributed font assets.
+
+## 17.36 Typography Scale
+
+The following typography scale is proposed.
+
+| Token | Font | Size | Line Height | Weight |
+|---|---|---|---|---|
+| display.large | Plus Jakarta Sans | 32 | 40 | 700 |
+| heading.h1 | Plus Jakarta Sans | 24 | 32 | 700 |
+| heading.h2 | Plus Jakarta Sans | 20 | 28 | 600 |
+| heading.h3 | Plus Jakarta Sans | 18 | 26 | 600 |
+| body.large | Inter | 18 | 28 | 400 |
+| body.default | Inter | 16 | 24 | 400 |
+| body.small | Inter | 14 | 20 | 400 |
+| label.large | Inter | 16 | 24 | 600 |
+| label.default | Inter | 14 | 20 | 500 |
+| label.small | Inter | 12 | 18 | 500 |
+| caption.default | Inter | 12 | 18 | 400 |
+| data.primary | Inter | 24 | 32 | 700 |
+| data.secondary | Inter | 16 | 24 | 600 |
+
+Mobile typography uses logical pixels
+and must respect system text scaling.
+
+Web typography should use scalable
+relative units where appropriate.
+
+## 17.37 Typography Usage
+
+Plus Jakarta Sans should be used for:
+
+- Screen titles.
+- Section headings.
+- Welcome messages.
+- Major informational headings.
+
+Inter should be used for:
+
+- Navigation instructions.
+- Body content.
+- Buttons and form labels.
+- Search results.
+- Stage and route information.
+- Fare estimates.
+- Journey durations.
+- Administrative tables.
+- Error and status messages.
+
+Essential instructions must not use
+small caption styles.
+
+Numerical comparisons should use tabular
+figures where supported.
+
+## 17.38 Typography Accessibility
+
+Typography must support:
+
+- System text scaling.
+- Appropriate line spacing.
+- Clear visual hierarchy.
+- Readable text contrast.
+- Multiline content.
+- English and Kiswahili text.
+- Longer translated interface labels.
+
+Essential information must not be clipped
+or hidden when text size increases.
+
+Fixed-height containers must not prevent
+accessible text expansion.
+
+Font fallback behaviour must be tested.
+
+## 17.39 Spacing System
+
+MatLink adopts a proposed four-unit
+spacing foundation.
+
+| Token | Value | Usage |
+|---|---|---|
+| spacing.none | 0 | No separation |
+| spacing.xxs | 4 | Micro spacing |
+| spacing.xs | 8 | Icon and label spacing |
+| spacing.sm | 12 | Compact component spacing |
+| spacing.md | 16 | Standard component padding |
+| spacing.lg | 20 | Default mobile screen margins |
+| spacing.xl | 24 | Component separation |
+| spacing.2xl | 32 | Section separation |
+| spacing.3xl | 40 | Large separation |
+| spacing.4xl | 48 | Major sections |
+| spacing.5xl | 64 | Extended separation |
+
+Spacing values are expressed in logical
+pixels for the mobile application.
+
+Spacing may adapt to screen size and
+accessibility requirements.
+
+## 17.40 Component Geometry
+
+| Component | Proposed Specification |
+|---|---|
+| Standard button height | 48 |
+| Large button height | 56 |
+| Minimum input height | 52 |
+| Minimum touch target | 48 x 48 |
+| Button corner radius | 12 |
+| Input corner radius | 12 |
+| Card corner radius | 16 |
+| Bottom sheet corner radius | 24 |
+| Small badge corner radius | 8 |
+| Standard icon size | 24 |
+| Supporting icon size | 20 |
+| Default screen padding | 20 |
+| Standard card padding | 16 |
+
+All values use logical pixels.
+
+Component heights represent minimum
+or default dimensions, not mandatory
+fixed heights.
+
+Components must expand when required
+by content and accessibility settings.
+
+## 17.41 Iconography System
+
+Lucide Icons is the proposed
+primary iconography library.
+
+The final library selection depends on:
+
+- Flutter compatibility.
+- Licensing requirements.
+- Icon availability.
+- Visual consistency.
+- Accessibility support.
+- Application bundle size.
+
+Icons should maintain consistent stroke
+weights, proportions and visual alignment.
+
+Custom transport icons may be developed
+for locally recognizable matatu concepts.
+
+## 17.42 Functional Icon Register
+
+| Function | Proposed Icon |
+|---|---|
+| Home | House |
+| Explore | Compass |
+| Journeys | Route |
+| Saved places | Bookmark |
+| Profile | User Round |
+| Matatu | Bus |
+| Walking | Footprints |
+| Transfer | Arrow Left Right |
+| Destination | Map Pin |
+| Current location | Locate Fixed |
+| Duration | Clock |
+| Fare | Wallet |
+| Accessibility | Accessibility |
+| Notifications | Bell |
+| Offline | Wifi Off |
+| Settings | Settings |
+| Search | Search |
+| Success | Circle Check |
+| Warning | Triangle Alert |
+| Error | Circle Alert |
+| Information | Info |
+| Back | Chevron Left |
+| Close | X |
+| Refresh | Refresh Cw |
+
+Icon identifiers must be confirmed
+against the selected library version.
+
+Boarding, alighting and transfer icons
+must remain distinguishable.
+
+Unfamiliar icons require visible labels.
+
+Interactive icons require accessible names.
+
+## 17.43 Responsive Layout Foundation
+
+Passenger interfaces should use
+adaptive layouts based on available
+screen width and content requirements.
+
+Proposed layout categories:
+
+| Category | Logical Width |
+|---|---|
+| Compact | Below 360 |
+| Standard mobile | 360 to 599 |
+| Expanded | 600 to 839 |
+| Large | 840 and above |
+
+These categories are preliminary
+layout references rather than fixed
+device classifications.
+
+Layouts must respect:
+
+- Device safe areas.
+- System navigation areas.
+- On-screen keyboards.
+- Orientation changes.
+- Display cutouts.
+- System text scaling.
+- Available viewport dimensions.
+
+## 17.44 Mobile Layout Grid
+
+The proposed mobile design grid uses:
+
+- Four flexible columns.
+- Default outer margins of 20.
+- Default column gutters of 16.
+- Consistent vertical spacing tokens.
+
+Compact layouts may reduce margins
+and gutters where necessary.
+
+Primary actions should remain accessible
+without unnecessary horizontal scrolling.
+
+Maps may extend beyond standard content
+margins when appropriate.
+
+## 17.45 Administrative Layout Grid
+
+The administrative interface should
+use a responsive desktop-first layout.
+
+Proposed foundations include:
+
+- Twelve-column flexible desktop grid.
+- Persistent navigation on wider screens.
+- Collapsible navigation on smaller screens.
+- Responsive forms and information panels.
+- Accessible tables and filtering controls.
+- Clear page titles and primary actions.
+
+Dense information must remain readable.
+
+Administrative tables may support
+controlled horizontal scrolling where
+the data structure requires it.
+
+## 17.46 Elevation and Surface Hierarchy
+
+MatLink should use restrained elevation
+to communicate interface relationships.
+
+| Level | Usage |
+|---|---|
+| Level 0 | Background and flat content |
+| Level 1 | Cards and information surfaces |
+| Level 2 | Floating map controls |
+| Level 3 | Bottom sheets and menus |
+| Level 4 | Dialogues and modal overlays |
+
+Elevation should not rely exclusively
+on shadows.
+
+Borders, surface colours and spacing
+should support visual separation.
+
+## 17.47 Motion and Animation
+
+Motion should communicate interaction
+feedback and changes in interface state.
+
+Proposed motion durations:
+
+| Token | Duration |
+|---|---|
+| motion.fast | 100 ms |
+| motion.standard | 200 ms |
+| motion.slow | 300 ms |
+
+Motion should support:
+
+- Screen transitions.
+- Expandable information panels.
+- Bottom sheet transitions.
+- Selection feedback.
+- Map camera movement.
+- Loading feedback.
+
+Decorative animation must not delay
+essential passenger actions.
+
+Reduced-motion preferences must be
+respected where supported.
+
+## 17.48 Design Token Governance
+
+Typography, spacing, geometry,
+iconography and motion values should
+be managed centrally.
+
+Figma styles and variables should
+correspond to implementation tokens.
+
+Flutter components should consume
+shared theme definitions.
+
+Administrative components should use
+equivalent semantic design tokens.
+
+Approved font families must remain
+consistent across supported platforms.
+
+Changes to design tokens require
+review and accessibility validation.
+
+## 17.49 Layout and Typography Acceptance Criteria
+
+UX-LAYOUT-AC-01:
+Plus Jakarta Sans is used for approved heading styles.
+
+UX-LAYOUT-AC-02:
+Inter is used for body and functional interface text.
+
+UX-LAYOUT-AC-03:
+Font assets are available without runtime downloads.
+
+UX-LAYOUT-AC-04:
+Typography supports accessible text scaling.
+
+UX-LAYOUT-AC-05:
+Essential instructions remain readable at increased text sizes.
+
+UX-LAYOUT-AC-06:
+Spacing uses consistent reusable tokens.
+
+UX-LAYOUT-AC-07:
+Interactive controls meet minimum touch target requirements.
+
+UX-LAYOUT-AC-08:
+Components expand to accommodate longer content.
+
+UX-LAYOUT-AC-09:
+Iconography maintains consistent visual treatment.
+
+UX-LAYOUT-AC-10:
+Interactive icons provide accessible names.
+
+UX-LAYOUT-AC-11:
+Essential transport icons remain distinguishable.
+
+UX-LAYOUT-AC-12:
+Passenger layouts adapt to available screen dimensions.
+
+UX-LAYOUT-AC-13:
+Administrative layouts support responsive operation.
+
+UX-LAYOUT-AC-14:
+Layouts respect device safe areas and keyboard visibility.
+
+UX-LAYOUT-AC-15:
+Motion respects applicable reduced-motion preferences.
+
+UX-LAYOUT-AC-16:
+Design tokens remain consistent between design and implementation.
+
+
+## 17.50 Information Architecture Objectives
+
+MatLink's information architecture must:
+
+- Organize functionality around passenger needs.
+- Provide predictable navigation paths.
+- Minimize unnecessary navigation depth.
+- Support guest and registered experiences.
+- Preserve relevant journey context.
+- Separate passenger and administrative workflows.
+- Support future transport modes without unnecessary MVP complexity.
+
+Navigation labels must use understandable
+passenger-oriented terminology.
+
+## 17.51 Passenger Navigation Structure
+
+The proposed primary navigation contains:
+
+| Destination | Purpose |
+|---|---|
+| Home | Journey planning |
+| Explore | Transport discovery |
+| Journeys | Active, planned and previous journeys |
+| Saved | Frequently visited locations |
+| Profile | Account and application preferences |
+
+Primary navigation should remain consistent
+across eligible passenger screens.
+
+Icons must be accompanied by visible labels.
+
+## 17.52 Home Information Architecture
+
+Home contains:
+
+- Current or manually selected origin.
+- Destination search.
+- Journey preferences.
+- Nearby transport discovery.
+- Saved destination shortcuts.
+- Active journey resume control.
+- Route planning action.
+
+Journey planning remains the primary
+purpose of the Home destination.
+
+Secondary content must not obstruct
+the main planning workflow.
+
+## 17.53 Explore Information Architecture
+
+Explore contains:
+
+- Nearby matatu stages.
+- Map and list discovery modes.
+- Stage search.
+- Stage details.
+- Available matatu routes.
+- Route details.
+- Nearby places.
+- Transport coverage information.
+
+Passengers must be able to transition
+from transport discovery into journey
+planning without unnecessary re-entry.
+
+## 17.54 Journeys Information Architecture
+
+Journeys contains:
+
+- Active journey.
+- Planned journeys.
+- Completed journey history.
+- Cancelled journey history.
+- Journey details.
+- Journey recovery.
+- Repeat journey action.
+
+Registered passengers may access
+supported synchronized journey records.
+
+Guest passengers may access eligible
+device-local journey information.
+
+Repeating a previous journey must
+request current transport information.
+
+## 17.55 Saved Places Information Architecture
+
+Saved contains:
+
+- Saved place list.
+- Saved place details.
+- Add saved place.
+- Edit saved place.
+- Remove saved place.
+- Plan journey to saved place.
+
+Guest saved places remain device-local.
+
+Registered saved places support
+eligible account synchronization.
+
+Guest information must not be uploaded
+automatically during registration.
+
+## 17.56 Profile Information Architecture
+
+Profile contains:
+
+- Guest or registered account status.
+- Sign-in and registration access.
+- Account information.
+- Journey preferences.
+- Accessibility preferences.
+- Notification preferences.
+- Location permissions.
+- Privacy information.
+- Data management.
+- Account deletion.
+- Sign-out.
+- Help and application information.
+
+Account-specific functionality must
+clearly communicate authentication
+requirements.
+
+## 17.57 Navigation Hierarchy
+
+Passenger navigation uses:
+
+1. Primary destination navigation.
+2. Feature-level navigation.
+3. Detail-level navigation.
+4. Contextual actions and overlays.
+
+Frequently used functionality should
+remain accessible with minimal navigation.
+
+Related screens should preserve
+appropriate navigation context.
+
+Navigation depth must be evaluated
+through usability testing.
+
+## 17.58 Guest Navigation
+
+Guests must access essential transport
+navigation without mandatory registration.
+
+Guest navigation supports:
+
+- Home.
+- Explore.
+- Local journey navigation.
+- Local saved places.
+- Application preferences.
+
+Account-only actions may present
+contextual authentication options.
+
+Authentication must not interrupt
+an active guest journey unnecessarily.
+
+## 17.59 Authentication Navigation
+
+Authentication screens include:
+
+- Welcome.
+- Sign in.
+- Registration.
+- Authentication feedback.
+- Session recovery.
+
+Password recovery is included only
+when supported by the approved backend.
+
+Successful authentication should
+return passengers to their intended
+destination where appropriate.
+
+Cancelled authentication should allow
+eligible guest workflows to continue.
+
+## 17.60 Journey Planning Navigation
+
+The primary planning sequence is:
+
+Home
+-> Origin selection
+-> Destination selection
+-> Journey preferences
+-> Route results
+-> Journey details
+-> Start journey
+
+Passengers must be able to return
+to earlier planning steps without
+unnecessarily losing valid selections.
+
+Changes to origin, destination or
+preferences must invalidate affected
+route recommendations.
+
+Expired recommendations require
+revalidation before journey start.
+
+## 17.61 Active Journey Navigation
+
+Active navigation should use a
+dedicated journey-focused interface.
+
+The interface must provide:
+
+- Current navigation instruction.
+- Current journey leg.
+- Next relevant stage.
+- Journey progress.
+- Transfer and alighting guidance.
+- Manual progress controls.
+- Journey recovery.
+- Cancellation access.
+
+Primary bottom navigation may be
+temporarily hidden to prioritize
+active journey instructions.
+
+Leaving the active journey screen
+must not automatically cancel the journey.
+
+## 17.62 Active Journey Resume
+
+An active journey resume control
+should be available on eligible
+primary passenger screens.
+
+The control should communicate:
+
+- Active destination.
+- Current journey context.
+- Relevant offline or synchronization status.
+- Resume action.
+
+The resume control must not expose
+another account's journey information.
+
+The application must restore the
+appropriate journey state after interruption.
+
+## 17.63 Journey Recovery Navigation
+
+Recovery follows the sequence:
+
+Active journey
+-> Identify journey issue
+-> Review recovery options
+-> Preview alternative journey
+-> Confirm selected alternative
+-> Resume navigation
+
+Passengers must be able to dismiss
+a recovery preview without applying it.
+
+Completed journey legs must remain
+preserved after confirmed recalculation.
+
+## 17.64 Contextual Navigation Components
+
+Bottom sheets may support:
+
+- Journey preferences.
+- Map marker information.
+- Stage previews.
+- Route filters.
+- Alternative route selection.
+
+Dialogues may support:
+
+- Journey cancellation.
+- Saved place deletion.
+- Account deletion.
+- Consequential administrative actions.
+
+Essential information must remain
+accessible without gesture-only controls.
+
+Modal interfaces must support
+accessible dismissal and focus management.
+
+## 17.65 Back Navigation and State Preservation
+
+Back navigation must behave predictably.
+
+The application should preserve:
+
+- Valid origin and destination selections.
+- Journey preferences.
+- Relevant search context.
+- Appropriate list scroll position.
+- Active journey state.
+- Eligible unsaved form information.
+
+Leaving a form with unsaved consequential
+changes should provide appropriate feedback.
+
+Back navigation must not trigger
+unintended destructive operations.
+
+## 17.66 Administrative Information Architecture
+
+The proposed administrative navigation
+contains:
+
+| Destination | Function |
+|---|---|
+| Dashboard | Operational overview |
+| Towns | Coverage management |
+| Places | Place information management |
+| Stages | Boarding and alighting stage management |
+| Routes | Directional route and sequence management |
+| Fares | Fare estimates and validity management |
+| Sources | Transport data source management |
+| Submissions | Contributor review and application |
+| Routing Graphs | Graph build and activation |
+| Audit Logs | Administrative action history |
+| Account | Administrative account access |
+
+Navigation visibility must reflect
+authorized administrative capabilities.
+
+## 17.67 Contributor Information Architecture
+
+Contributor navigation should include:
+
+- Submission overview.
+- Create submission.
+- Submission details.
+- Submission status.
+- Requested corrections.
+- Eligible submission editing.
+- Submission cancellation.
+- Account information.
+
+Contributors must not receive
+administrative publication or
+graph activation controls.
+
+The interface must distinguish
+submission approval from application.
+
+## 17.68 Administrative Navigation Patterns
+
+Administrative interfaces should use:
+
+- Persistent sidebar navigation on wider screens.
+- Collapsible navigation on smaller screens.
+- Breadcrumbs for nested resources.
+- Page titles and contextual actions.
+- Search, filtering and pagination.
+- Record details and editing interfaces.
+- Explicit lifecycle operation controls.
+
+Verification, publication and graph
+activation must remain separate actions.
+
+Frontend navigation restrictions
+must not replace backend authorization.
+
+## 17.69 Navigation State Management
+
+Navigation must account for:
+
+- Guest sessions.
+- Authenticated sessions.
+- Expired authentication.
+- Active journeys.
+- Offline operation.
+- Pending synchronization.
+- Unavailable resources.
+- Insufficient permissions.
+- Application interruption.
+
+Navigation restoration must respect
+current account ownership and
+resource availability.
+
+Sensitive navigation state must be
+isolated between accounts.
+
+## 17.70 Deep Linking and Notification Navigation
+
+Supported notification interactions
+should open the relevant journey context.
+
+Deep links must validate:
+
+- Resource availability.
+- Authentication requirements.
+- Account ownership.
+- Current journey state.
+- User authorization.
+
+Opening a notification must not
+automatically confirm boarding,
+alighting or journey completion.
+
+External deep linking scope remains
+an outstanding implementation decision.
+
+## 17.71 Information Architecture Acceptance Criteria
+
+UX-IA-AC-01:
+Primary passenger destinations are clearly identifiable.
+
+UX-IA-AC-02:
+Journey planning remains accessible from Home.
+
+UX-IA-AC-03:
+Transport discovery supports transition into journey planning.
+
+UX-IA-AC-04:
+Essential guest navigation does not require registration.
+
+UX-IA-AC-05:
+Account-only functionality communicates access requirements.
+
+UX-IA-AC-06:
+Navigation labels remain understandable and accessible.
+
+UX-IA-AC-07:
+Valid planning context is preserved during back navigation.
+
+UX-IA-AC-08:
+Changed planning inputs invalidate affected recommendations.
+
+UX-IA-AC-09:
+Active journeys can be resumed after interruption.
+
+UX-IA-AC-10:
+Leaving active navigation does not automatically cancel a journey.
+
+UX-IA-AC-11:
+Journey recovery requires explicit confirmation.
+
+UX-IA-AC-12:
+Modal navigation supports accessible interaction.
+
+UX-IA-AC-13:
+Administrative navigation reflects authorized capabilities.
+
+UX-IA-AC-14:
+Contributor and administrator capabilities remain distinguishable.
+
+UX-IA-AC-15:
+Navigation state remains isolated between accounts.
+
+UX-IA-AC-16:
+Notification navigation does not trigger unconfirmed journey actions.
+
+UX-IA-AC-17:
+Navigation supports appropriate offline recovery.
+
+UX-IA-AC-18:
+Information architecture is validated through usability testing.
+
+
+## 17.72 Passenger Screen Design Standards
+
+Every passenger interface must define:
+
+- Screen purpose.
+- Entry and exit conditions.
+- Primary and secondary actions.
+- Required information.
+- Relevant API dependencies.
+- Loading, empty and error states.
+- Offline behaviour.
+- Authentication requirements.
+- Accessibility requirements.
+
+Related functions may share a screen
+or use contextual interface components.
+
+## 17.73 Passenger Screen Inventory
+
+| ID | Screen or Interface | Priority |
+|---|---|---|
+| PS-01 | Splash | MVP |
+| PS-02 | Welcome | MVP |
+| PS-03 | Sign in | MVP |
+| PS-04 | Registration | MVP |
+| PS-05 | Home | MVP |
+| PS-06 | Origin selection | MVP |
+| PS-07 | Destination search | MVP |
+| PS-08 | Explore | MVP |
+| PS-09 | Nearby stages | MVP |
+| PS-10 | Stage details | MVP |
+| PS-11 | Route details | MVP |
+| PS-12 | Journey preferences | MVP |
+| PS-13 | Route results | MVP |
+| PS-14 | Journey details | MVP |
+| PS-15 | Alternative journeys | MVP |
+| PS-16 | Active journey | MVP |
+| PS-17 | Boarding guidance | MVP |
+| PS-18 | Transfer guidance | MVP |
+| PS-19 | Alighting guidance | MVP |
+| PS-20 | Journey recovery | MVP |
+| PS-21 | Journey completion | MVP |
+| PS-22 | My journeys | MVP |
+| PS-23 | Journey history details | MVP |
+| PS-24 | Saved places | MVP |
+| PS-25 | Add or edit saved place | MVP |
+| PS-26 | Profile | MVP |
+| PS-27 | Account settings | MVP |
+| PS-28 | Accessibility preferences | MVP |
+| PS-29 | Notification preferences | MVP |
+| PS-30 | Privacy and data management | MVP |
+| PS-31 | Account deletion | MVP |
+| PS-32 | Help and application information | MVP |
+
+This inventory represents functional
+interfaces rather than a mandatory
+count of separate application pages.
+
+## 17.74 Splash and Welcome Interfaces
+
+### Splash
+
+- Display approved MatLink branding.
+- Initialize essential application services.
+- Restore eligible session information.
+- Restore eligible active journey context.
+- Avoid unnecessary startup delays.
+
+### Welcome
+
+- Explain MatLink's primary purpose.
+- Provide Continue as Guest.
+- Provide Sign In and Create Account.
+- Avoid mandatory onboarding tutorials.
+- Request permissions contextually.
+
+The application must not block guest
+navigation because authentication
+services are unavailable.
+
+## 17.75 Authentication Interfaces
+
+Sign-in requires:
+
+- Email address.
+- Password.
+- Password visibility control.
+- Sign-in action.
+- Registration access.
+- Guest continuation.
+
+Registration requires:
+
+- Full name.
+- Email address.
+- Password.
+- Applicable privacy information.
+- Registration action.
+
+Registration success must follow the
+approved authentication API contract.
+
+Forms must preserve appropriate input
+during recoverable validation failures.
+
+Password recovery must not be presented
+unless supported by the backend.
+
+## 17.76 Home Interface
+
+Home prioritizes journey planning.
+
+Required components:
+
+- Origin selection field.
+- Destination search field.
+- Current location action.
+- Journey preferences access.
+- Find Routes action.
+- Saved place shortcuts where available.
+- Active journey resume control where applicable.
+
+Nearby transport discovery may appear
+as secondary content.
+
+Location permission denial must not
+prevent manual journey planning.
+
+## 17.77 Origin and Destination Interfaces
+
+Origin selection supports:
+
+- Current GPS location.
+- Manual location search.
+- Saved locations.
+- Stage selection.
+- Map selection.
+- Location confirmation.
+
+Destination search supports:
+
+- Search input.
+- Relevant suggestions.
+- Place names and landmarks.
+- Town and location context.
+- Saved destinations.
+- Map selection.
+
+Ambiguous results must provide
+sufficient distinguishing information.
+
+Search results must not present stale
+responses as current results.
+
+## 17.78 Explore and Nearby Stages
+
+Explore provides map and list-based
+transport discovery.
+
+Stage cards should display:
+
+- Stage name.
+- Recognizable landmark.
+- Distance from selected location.
+- Operational status.
+- Relevant accessibility information.
+- Stage details action.
+
+Straight-line distance must not be
+misrepresented as walking distance.
+
+Map discovery must have an accessible
+list-based alternative.
+
+## 17.79 Stage and Route Details
+
+Stage details should communicate:
+
+- Stage name and location.
+- Landmark and boarding instructions.
+- Available directional routes.
+- Operational restrictions.
+- Accessibility status.
+- Information freshness.
+
+Route details should communicate:
+
+- Route name and direction.
+- Origin and destination.
+- Ordered stage occurrences.
+- Boarding and alighting eligibility.
+- Relevant operational warnings.
+- Available fare information.
+
+Closed or inactive routes must not
+be presented as recommended journeys.
+
+## 17.80 Journey Preferences Interface
+
+Journey preferences support:
+
+- Balanced journey.
+- Fastest journey.
+- Lowest estimated fare.
+- Fewest transfers.
+- Least walking.
+- Maximum transfers.
+- Maximum walking distance.
+- Supported accessibility preferences.
+
+Defaults must follow the approved
+route planning API contract.
+
+Strict accessibility constraints must
+not be relaxed without passenger approval.
+
+## 17.81 Route Results Interface
+
+Each journey option should display:
+
+- Journey type.
+- Estimated fare range and fare status.
+- Estimated journey duration.
+- Matatu boarding count.
+- Transfer count.
+- Total walking distance.
+- Accessibility information.
+- Relevant warnings.
+- Journey details action.
+
+Supported journey types include:
+
+- Direct matatu.
+- Multi-matatu.
+- Walking only.
+
+Journey comparison must not treat
+unknown fares as zero-cost journeys.
+
+Unavailable and incomplete planning
+outcomes require distinct feedback.
+
+## 17.82 Journey Details Interface
+
+Journey details must provide:
+
+- Origin and destination.
+- Journey overview.
+- Ordered walking and matatu legs.
+- Boarding and alighting instructions.
+- Transfer instructions.
+- Fare breakdown.
+- Estimated duration.
+- Walking distance.
+- Relevant accessibility limitations.
+- Alternative journey access.
+- Start Journey action.
+
+Expired recommendations must be
+revalidated before starting.
+
+Material changes require passenger
+review and confirmation.
+
+## 17.83 Active Journey Interface
+
+Active navigation must prioritize:
+
+- Current required action.
+- Current journey leg.
+- Next relevant stage.
+- Boarding or alighting guidance.
+- Journey progress.
+- Manual confirmation controls.
+- Recovery access.
+- Cancellation access.
+- Offline or synchronization indicators.
+
+Map information must be supported
+by readable textual instructions.
+
+The interface must not imply live
+vehicle tracking where unavailable.
+
+## 17.84 Boarding Transfer and Alighting Interfaces
+
+Boarding guidance must identify:
+
+- Correct boarding stage.
+- Matatu route and direction.
+- Recognizable landmarks.
+- Relevant fare information.
+- Boarding confirmation.
+
+Transfer guidance must identify:
+
+- Current alighting point.
+- Next boarding stage.
+- Required walking instructions.
+- Next matatu route and direction.
+
+Alighting guidance must communicate:
+
+- Expected alighting stage.
+- Approaching-stage notification.
+- Relevant location uncertainty.
+- Explicit alighting confirmation.
+
+GPS proximity alone must not confirm
+boarding or alighting.
+
+## 17.85 Journey Recovery Interface
+
+Recovery should support:
+
+- Missed boarding.
+- Missed alighting.
+- Wrong matatu.
+- Unavailable transfer.
+- Route restrictions.
+- Location uncertainty.
+- Passenger-requested alternatives.
+
+The interface must explain:
+
+- Why recovery is suggested.
+- Available alternative journeys.
+- Changes to remaining travel time.
+- Changes to remaining fare estimates.
+- Changes to walking and transfers.
+
+Passengers must confirm recalculation
+before replacing the remaining journey.
+
+Completed legs must remain preserved.
+
+## 17.86 Journey Completion Interface
+
+Journey completion should display:
+
+- Destination reached confirmation.
+- Journey summary.
+- Estimated fare information.
+- Available duration information.
+- Completed journey status.
+- Return to Home action.
+
+Estimated fares must not be represented
+as actual amounts paid.
+
+Completion must stop active location
+tracking and unnecessary notifications.
+
+Pending synchronization must remain
+distinguishable from confirmed completion.
+
+## 17.87 My Journeys Interface
+
+The interface should organize:
+
+- Active journey.
+- Planned journeys.
+- Completed journeys.
+- Cancelled journeys.
+
+Journey cards should display relevant
+origin, destination, date and status.
+
+Eligible actions include:
+
+- Resume journey.
+- Review journey details.
+- Repeat journey.
+- Delete eligible history records.
+
+Repeating a journey requires fresh
+route planning.
+
+Guest journey information remains
+subject to device-local availability.
+
+## 17.88 Saved Places Interfaces
+
+Saved places should support:
+
+- List and search where necessary.
+- Add custom location.
+- Add supported place or stage.
+- Edit saved label.
+- Remove saved place.
+- Use as origin or destination.
+
+Changed and unavailable references
+must display understandable feedback.
+
+Guest saved places remain local.
+
+Registered saved places support
+eligible account synchronization.
+
+## 17.89 Profile and Preferences Interfaces
+
+Profile should provide:
+
+- Account or guest status.
+- Account information.
+- Journey preferences.
+- Accessibility preferences.
+- Notification preferences.
+- Location permission management.
+- Privacy information.
+- Help and application information.
+- Sign-in or sign-out controls.
+
+Account-only actions must communicate
+authentication requirements.
+
+Account deletion requires explicit
+confirmation and supported security checks.
+
+## 17.90 Reusable Component Inventory
+
+| ID | Component |
+|---|---|
+| CMP-01 | Primary button |
+| CMP-02 | Secondary button |
+| CMP-03 | Text button |
+| CMP-04 | Icon button |
+| CMP-05 | Text input |
+| CMP-06 | Password input |
+| CMP-07 | Search input |
+| CMP-08 | Location selector |
+| CMP-09 | Search result row |
+| CMP-10 | Stage card |
+| CMP-11 | Route option card |
+| CMP-12 | Journey card |
+| CMP-13 | Saved place card |
+| CMP-14 | Fare display |
+| CMP-15 | Duration display |
+| CMP-16 | Journey timeline |
+| CMP-17 | Journey leg indicator |
+| CMP-18 | Status indicator |
+| CMP-19 | Warning banner |
+| CMP-20 | Offline banner |
+| CMP-21 | Active journey resume banner |
+| CMP-22 | Bottom navigation |
+| CMP-23 | Application header |
+| CMP-24 | Bottom sheet |
+| CMP-25 | Confirmation dialogue |
+| CMP-26 | Loading indicator |
+| CMP-27 | Skeleton placeholder |
+| CMP-28 | Empty state |
+| CMP-29 | Error state |
+| CMP-30 | Map marker |
+| CMP-31 | Map control |
+| CMP-32 | Preference selector |
+| CMP-33 | Notification item |
+| CMP-34 | Accessibility indicator |
+| CMP-35 | Synchronization indicator |
+| CMP-36 | Form validation message |
+
+Components must consume approved
+design system tokens.
+
+## 17.91 Component State Requirements
+
+Applicable components must define:
+
+- Default state.
+- Pressed state.
+- Focused state.
+- Selected state.
+- Disabled state.
+- Loading state.
+- Error state.
+- Success state.
+
+Pointer-based interfaces should
+also support appropriate hover states.
+
+State changes must remain accessible
+without relying exclusively on colour.
+
+## 17.92 Transport Information Components
+
+Transport-specific components must
+communicate data availability accurately.
+
+### Fare Display
+
+- Available: display estimated range.
+- Partial: display known subtotal and limitations.
+- Unavailable: display Fare unavailable.
+
+### Duration Display
+
+- Display estimated duration when available.
+- Communicate unavailable estimates.
+- Avoid unsupported arrival guarantees.
+
+### Accessibility Indicator
+
+- Communicate verified accessibility.
+- Communicate known limitations.
+- Communicate unknown accessibility.
+- Avoid unsupported accessibility guarantees.
+
+### Journey Timeline
+
+- Display ordered journey legs.
+- Distinguish walking and matatu segments.
+- Identify boarding and alighting points.
+- Identify transfers.
+- Communicate current and completed legs.
+
+## 17.93 Component Documentation Standards
+
+Each reusable component should define:
+
+- Component name and identifier.
+- Purpose.
+- Anatomy.
+- Variants.
+- Applicable states.
+- Design tokens.
+- Content requirements.
+- Interaction behaviour.
+- Accessibility semantics.
+- Responsive behaviour.
+- Implementation constraints.
+
+Figma component naming should remain
+consistent with developer handoff.
+
+## 17.94 Passenger Design Priorities
+
+Design implementation should prioritize:
+
+1. Design system foundations.
+2. Guest access and authentication.
+3. Home and location discovery.
+4. Stage and route discovery.
+5. Journey planning and comparison.
+6. Journey details.
+7. Active navigation.
+8. Journey recovery.
+9. Journey history and saved places.
+10. Account and privacy management.
+
+Accessibility and exceptional states
+must be designed alongside each feature.
+
+## 17.95 Passenger Screen Acceptance Criteria
+
+UX-SCREEN-AC-01:
+Every MVP passenger interface has a defined purpose.
+
+UX-SCREEN-AC-02:
+Guest journey planning remains accessible.
+
+UX-SCREEN-AC-03:
+Home prioritizes origin and destination selection.
+
+UX-SCREEN-AC-04:
+Manual location selection is available.
+
+UX-SCREEN-AC-05:
+Stage information includes recognizable local context.
+
+UX-SCREEN-AC-06:
+Route direction and ordered stages are understandable.
+
+UX-SCREEN-AC-07:
+Journey preferences match supported system capabilities.
+
+UX-SCREEN-AC-08:
+Direct, multi-matatu and walking-only options are distinguishable.
+
+UX-SCREEN-AC-09:
+Fare uncertainty is communicated accurately.
+
+UX-SCREEN-AC-10:
+Journey details present ordered travel instructions.
+
+UX-SCREEN-AC-11:
+Active navigation prioritizes the next required action.
+
+UX-SCREEN-AC-12:
+Boarding and alighting require appropriate confirmation.
+
+UX-SCREEN-AC-13:
+Journey recovery presents alternatives before application.
+
+UX-SCREEN-AC-14:
+Journey completion distinguishes estimates from actual outcomes.
+
+UX-SCREEN-AC-15:
+Journey history supports eligible management actions.
+
+UX-SCREEN-AC-16:
+Saved places respect guest and registered data boundaries.
+
+UX-SCREEN-AC-17:
+Account management communicates authentication requirements.
+
+UX-SCREEN-AC-18:
+Reusable components consume shared design tokens.
+
+UX-SCREEN-AC-19:
+Applicable component states are documented.
+
+UX-SCREEN-AC-20:
+Transport components communicate missing information.
+
+UX-SCREEN-AC-21:
+Essential information has accessible alternatives.
+
+UX-SCREEN-AC-22:
+Screen designs remain aligned with supported API operations.
+
+UX-SCREEN-AC-23:
+Component documentation supports developer implementation.
+
+UX-SCREEN-AC-24:
+Passenger interfaces undergo usability validation.
+
+
+## 17.96 Map Design Objectives
+
+MatLink maps must support:
+
+- Location discovery.
+- Boarding stage identification.
+- Route understanding.
+- Walking guidance.
+- Multi-matatu journeys.
+- Transfer identification.
+- Alighting guidance.
+- Destination arrival.
+
+Maps must support passenger decisions
+without introducing unnecessary complexity.
+
+Essential journey information must
+remain available outside the map.
+
+## 17.97 Map Provider Independence
+
+Map interface design should remain
+independent of the selected provider
+where reasonably possible.
+
+The selected provider must support:
+
+- Geographic coordinates.
+- Map markers.
+- Route polylines.
+- Camera controls.
+- Appropriate attribution.
+- Supported accessibility features.
+
+Offline map capabilities depend on
+provider functionality and licensing.
+
+The final mapping provider remains
+an outstanding architecture decision.
+
+## 17.98 Map Visual Hierarchy
+
+Map information should prioritize:
+
+1. Current passenger location.
+2. Current navigation instruction.
+3. Relevant journey segment.
+4. Boarding and alighting points.
+5. Transfer points.
+6. Destination.
+7. Supporting geographic context.
+
+Unrelated map information should
+not obscure essential journey guidance.
+
+## 17.99 Map Marker Standards
+
+| Marker | Visual Treatment |
+|---|---|
+| Current location | Blue location indicator |
+| Origin | Dark origin marker |
+| Destination | Red destination pin |
+| Boarding stage | Indigo outlined marker |
+| Alighting stage | Labelled stage marker |
+| Transfer point | Orange transfer marker |
+| Nearby stage | Standard transport marker |
+| Selected stage | Highlighted transport marker |
+| Restricted stage | Warning marker |
+| Saved place | Bookmark marker |
+
+Marker shapes, labels and icons must
+support identification without colour.
+
+Marker sizes and contrast must be
+validated against the selected basemap.
+
+## 17.100 Route Polyline Standards
+
+Walking segments should use dashed
+lines with appropriate contrast.
+
+Matatu segments should use solid lines.
+
+The first matatu segment uses the
+approved primary route colour.
+
+Additional segments should use
+distinguishable colours and labels.
+
+Completed segments should appear
+visually secondary while remaining
+understandable.
+
+Restricted or unavailable segments
+must communicate their status clearly.
+
+Route geometry must not imply
+greater geographic accuracy than
+the underlying transport data supports.
+
+## 17.101 Map Controls
+
+Applicable map controls include:
+
+- Zoom controls.
+- Current location.
+- Recenter map.
+- Route overview.
+- Map and list switching.
+- Selected marker dismissal.
+
+Controls must provide accessible labels
+and appropriate touch targets.
+
+Map gestures must not be the only
+method of accessing essential information.
+
+## 17.102 Location Accuracy Visualization
+
+The current location indicator should
+communicate available location accuracy.
+
+Approximate or stale location information
+must be distinguishable from reliable
+current location information.
+
+Location uncertainty may use:
+
+- Accuracy radius.
+- Last updated information.
+- Location status message.
+- Manual location confirmation.
+
+GPS accuracy must not be presented
+as guaranteed passenger positioning.
+
+## 17.103 Nearby Stage Map Experience
+
+Nearby stage discovery should support:
+
+- Stage markers.
+- Selected stage previews.
+- Map and list switching.
+- Distance information.
+- Operational status.
+- Accessibility information.
+
+Dense marker groups may use clustering
+where supported and appropriate.
+
+Selecting a marker should reveal
+relevant stage information without
+requiring unnecessary navigation.
+
+## 17.104 Journey Overview Visualization
+
+Journey overview maps should display:
+
+- Origin and destination.
+- Ordered walking segments.
+- Ordered matatu segments.
+- Boarding and alighting points.
+- Transfer points.
+- Relevant route restrictions.
+
+The initial camera position should
+show the relevant journey extent.
+
+Passengers must be able to inspect
+individual journey segments.
+
+A textual journey timeline must
+provide equivalent essential information.
+
+## 17.105 Direct Matatu Visualization
+
+Direct matatu journeys should distinguish:
+
+- Walking to the boarding stage.
+- Boarding the selected matatu.
+- Travelling along the route.
+- Alighting at the selected stage.
+- Walking to the destination.
+
+The interface must identify the
+correct route direction.
+
+A direct matatu journey must not
+be presented as requiring a transfer.
+
+## 17.106 Multi-Matatu Visualization
+
+Multi-matatu journeys must communicate:
+
+- Ordered matatu segments.
+- Individual route identities.
+- Boarding and alighting stages.
+- Transfer sequence.
+- Required transfer walking.
+- Estimated fare information.
+- Remaining journey instructions.
+
+Each segment must remain distinguishable
+through labels, sequence and visual treatment.
+
+Transfer points must not be confused
+with the final destination.
+
+## 17.107 Walking-Only Visualization
+
+Walking-only journeys should display:
+
+- Origin.
+- Destination.
+- Available walking geometry.
+- Estimated walking distance.
+- Estimated duration.
+- Relevant navigation limitations.
+
+Walking-only journeys must not display
+matatu boarding or transfer instructions.
+
+Unsupported pedestrian route geometry
+must not be represented as verified
+turn-by-turn walking guidance.
+
+## 17.108 Active Navigation Layout
+
+Active navigation should contain:
+
+- Current instruction panel.
+- Current journey leg indicator.
+- Relevant map view.
+- Upcoming stage information.
+- Manual progress confirmation.
+- Journey recovery access.
+- Offline and synchronization status.
+- Journey overview access.
+
+The current required action should
+remain visually prominent.
+
+Essential guidance must remain
+accessible when the map is unavailable.
+
+## 17.109 Navigation Instruction Hierarchy
+
+Navigation instructions should use:
+
+- Short action-oriented headings.
+- Recognizable stage names.
+- Relevant landmarks.
+- Route and direction information.
+- Distance information when available.
+- Supporting uncertainty messages.
+
+Examples include:
+
+- Walk to the boarding stage.
+- Confirm your matatu route.
+- Prepare to alight.
+- Proceed to the next boarding stage.
+
+Instructions must not encourage unsafe
+interaction while crossing roads or
+boarding moving vehicles.
+
+## 17.110 Journey Progress Visualization
+
+Journey progress should distinguish:
+
+- Completed journey legs.
+- Current journey leg.
+- Remaining journey legs.
+- Skipped or superseded legs.
+- Pending synchronization.
+
+Progress indicators must reflect
+confirmed or appropriately labelled
+estimated journey state.
+
+The interface must not advance journey
+progress solely because of uncertain
+location information.
+
+## 17.111 Boarding Guidance Design
+
+Boarding guidance should display:
+
+- Boarding stage name.
+- Recognizable landmarks.
+- Matatu route and direction.
+- Available fare estimate.
+- Boarding instructions.
+- Explicit boarding confirmation.
+
+The passenger must be able to report
+an unavailable or incorrect matatu.
+
+GPS proximity alone must not
+confirm successful boarding.
+
+## 17.112 Alighting Guidance Design
+
+Alighting guidance should communicate:
+
+- Expected alighting stage.
+- Approaching-stage information.
+- Recognizable landmarks.
+- Location uncertainty.
+- Explicit alighting confirmation.
+
+Alighting alerts may use visual,
+audio and vibration feedback according
+to permissions and preferences.
+
+Alert thresholds require field testing.
+
+The application must not guarantee
+precise alighting alerts under
+unreliable GPS conditions.
+
+## 17.113 Transfer Guidance Design
+
+Transfer guidance should communicate:
+
+- Current alighting point.
+- Next boarding stage.
+- Walking requirements.
+- Next route and direction.
+- Remaining journey context.
+- Available fare information.
+
+Transfers at the same physical stage
+must remain distinguishable from
+transfers requiring additional walking.
+
+Unavailable transfers must provide
+access to journey recovery.
+
+## 17.114 Map Camera Behaviour
+
+The map should support:
+
+- Journey overview mode.
+- Current location mode.
+- Current leg focus.
+- Manual map exploration.
+
+Manual map movement should not be
+immediately overridden by automatic
+camera movement.
+
+Passengers should have an explicit
+control to resume location following.
+
+Camera animation must respect
+reduced-motion preferences where supported.
+
+## 17.115 Journey Deviation Visualization
+
+Possible journey deviations must
+communicate uncertainty.
+
+Deviation feedback should explain:
+
+- The detected issue.
+- Available location confidence.
+- Relevant passenger confirmation.
+- Available recovery options.
+
+The application must not silently
+replace the passenger's selected journey.
+
+Recovery previews should distinguish
+completed travel from proposed
+remaining journey segments.
+
+## 17.116 Offline Map and Navigation Design
+
+When connectivity becomes unavailable,
+the interface should preserve eligible
+cached active journey information.
+
+Offline guidance should provide:
+
+- Current journey instructions.
+- Cached stage names and landmarks.
+- Remaining journey timeline.
+- Manual progress controls.
+- Synchronization status.
+- Available cached map information.
+
+Unavailable map tiles must not prevent
+access to essential textual instructions.
+
+New offline route planning must not
+be promised unless explicitly supported.
+
+## 17.117 Map Failure and Recovery States
+
+Map-related failure states include:
+
+- Location permission denied.
+- GPS unavailable.
+- Inaccurate location.
+- Stale location.
+- Map tiles unavailable.
+- Route geometry unavailable.
+- Unsupported transport coverage.
+- Connectivity failure.
+
+Each state must provide an appropriate
+explanation and available recovery action.
+
+Map service failure must not be
+misrepresented as transport unavailability.
+
+## 17.118 Map Accessibility and Safety
+
+Map experiences must support:
+
+- Accessible marker labels.
+- Textual journey instructions.
+- List-based transport discovery.
+- Distinguishable route segments.
+- Appropriate touch targets.
+- Screen reader navigation.
+- Reduced-motion preferences.
+- High-contrast essential information.
+
+Passengers must not be required to
+interpret colours or complex map
+geometry to complete a journey.
+
+Navigation instructions must prioritize
+safe passenger interaction.
+
+## 17.119 Location Privacy in Map Interfaces
+
+Location access must be contextual
+and understandable.
+
+Passengers must be able to:
+
+- Decline location permissions.
+- Select locations manually.
+- Understand active tracking status.
+- Stop active journey tracking.
+- Review relevant privacy information.
+
+Precise passenger location must not
+be exposed to unrelated accounts.
+
+Continuous GPS history must not be
+collected unnecessarily.
+
+## 17.120 Map and Navigation Acceptance Criteria
+
+UX-MAP-AC-01:
+Maps support location and transport discovery.
+
+UX-MAP-AC-02:
+Essential map information has textual alternatives.
+
+UX-MAP-AC-03:
+Map markers remain distinguishable without colour alone.
+
+UX-MAP-AC-04:
+Walking and matatu segments are visually distinguishable.
+
+UX-MAP-AC-05:
+Location uncertainty is communicated accurately.
+
+UX-MAP-AC-06:
+Nearby stage discovery supports map and list interaction.
+
+UX-MAP-AC-07:
+Direct journeys communicate correct route direction.
+
+UX-MAP-AC-08:
+Multi-matatu journeys communicate ordered segments.
+
+UX-MAP-AC-09:
+Transfer points remain distinguishable from destinations.
+
+UX-MAP-AC-10:
+Walking-only journeys omit matatu-specific instructions.
+
+UX-MAP-AC-11:
+Active navigation prioritizes the current required action.
+
+UX-MAP-AC-12:
+Journey progress reflects appropriate journey state.
+
+UX-MAP-AC-13:
+Boarding requires appropriate passenger confirmation.
+
+UX-MAP-AC-14:
+Alighting guidance communicates relevant uncertainty.
+
+UX-MAP-AC-15:
+Transfer guidance identifies the next boarding stage.
+
+UX-MAP-AC-16:
+Passengers can control map camera following.
+
+UX-MAP-AC-17:
+Journey deviations do not silently replace selected journeys.
+
+UX-MAP-AC-18:
+Offline navigation preserves eligible cached instructions.
+
+UX-MAP-AC-19:
+Map failures provide appropriate recovery options.
+
+UX-MAP-AC-20:
+Essential guidance remains available without map tiles.
+
+UX-MAP-AC-21:
+Map interaction supports applicable accessibility requirements.
+
+UX-MAP-AC-22:
+Location permissions support manual alternatives.
+
+UX-MAP-AC-23:
+Active location tracking remains transparent to passengers.
+
+UX-MAP-AC-24:
+Map and navigation designs undergo field usability testing.
+
+
+## 17.121 Administrative Design Objectives
+
+The administrative interface must support:
+
+- Accurate transport data management.
+- Efficient operational workflows.
+- Contributor submission management.
+- Transport data verification.
+- Controlled publication.
+- Routing graph management.
+- Administrative accountability.
+- Secure role-based access.
+
+Data integrity must take priority
+over decorative interface complexity.
+
+## 17.122 Administrative Screen Inventory
+
+| ID | Screen or Interface |
+|---|---|
+| AS-01 | Administrative sign in |
+| AS-02 | Dashboard |
+| AS-03 | Town management |
+| AS-04 | Town details and coverage |
+| AS-05 | Place management |
+| AS-06 | Place details and editing |
+| AS-07 | Stage management |
+| AS-08 | Stage details and editing |
+| AS-09 | Route management |
+| AS-10 | Route details and editing |
+| AS-11 | Route sequence editor |
+| AS-12 | Fare management |
+| AS-13 | Fare details and editing |
+| AS-14 | Transport source management |
+| AS-15 | Transport source details |
+| AS-16 | Submission review queue |
+| AS-17 | Submission review details |
+| AS-18 | Routing graph management |
+| AS-19 | Graph validation details |
+| AS-20 | Audit log management |
+| AS-21 | Audit event details |
+| AS-22 | Administrative account settings |
+| AS-23 | Contributor dashboard |
+| AS-24 | Contributor submission form |
+| AS-25 | Contributor submission details |
+
+The inventory describes functional
+interfaces rather than mandatory
+separate application pages.
+
+## 17.123 Administrative Authentication
+
+Administrative authentication must
+support authorized account access.
+
+The interface should provide:
+
+- Email and password authentication.
+- Secure session handling.
+- Authentication failure feedback.
+- Session expiration recovery.
+- Sign-out.
+- Additional authentication controls
+  when supported.
+
+Administrative MFA remains a proposed
+security requirement requiring
+implementation confirmation.
+
+## 17.124 Administrative Application Layout
+
+The proposed administrative layout
+contains:
+
+- Sidebar navigation.
+- Application header.
+- Page title.
+- Breadcrumb navigation.
+- Primary content area.
+- Contextual actions.
+- Account controls.
+- Operational status feedback.
+
+The layout should support responsive
+desktop-first operation.
+
+Navigation visibility must reflect
+authorized user capabilities.
+
+## 17.125 Administrative Dashboard
+
+The dashboard should prioritize
+operational information.
+
+Potential metrics include:
+
+- Supported towns.
+- Published transport stages.
+- Active matatu routes.
+- Pending contributor submissions.
+- Records requiring verification.
+- Fare records requiring review.
+- Routing graph status.
+- Recent administrative activity.
+
+Metrics must use available and
+accurately defined backend data.
+
+Unavailable metrics must not be
+represented as zero.
+
+Dedicated dashboard API requirements
+remain subject to API reconciliation.
+
+## 17.126 Administrative Data Tables
+
+Reusable data tables should support:
+
+- Search.
+- Filtering.
+- Sorting where supported.
+- Pagination.
+- Status indicators.
+- Record details.
+- Authorized row actions.
+- Loading and empty states.
+- Error recovery.
+
+Tables must distinguish between
+verification, publication and
+operational status.
+
+Unsupported bulk operations must
+not appear as available actions.
+
+## 17.127 Town and Coverage Management
+
+Town management should display:
+
+- Town name.
+- Geographic information.
+- Coverage status.
+- Operational availability.
+- Related transport records.
+- Relevant update information.
+
+Town coverage changes must communicate
+their potential passenger impact.
+
+Suspended coverage must remain
+distinguishable from unsupported
+or planned coverage.
+
+## 17.128 Place Management
+
+Place management should support:
+
+- Place creation.
+- Place editing.
+- Geographic location selection.
+- Alternative names and landmarks.
+- Source association.
+- Verification.
+- Publication.
+- Archiving.
+
+Potential duplicate places should
+be identified during data review.
+
+Coordinates must be validated before
+eligible publication.
+
+## 17.129 Stage Management
+
+Stage management should support:
+
+- Stage creation and editing.
+- Geographic location.
+- Recognizable landmarks.
+- Stage type.
+- Boarding instructions.
+- Accessibility information.
+- Transport source association.
+- Verification and publication.
+- Operational status management.
+
+Operational restrictions must remain
+distinct from permanent archival.
+
+## 17.130 Route Management
+
+Route management should display:
+
+- Route name.
+- Route code.
+- Directional variant.
+- Origin and destination.
+- Ordered stage occurrences.
+- Verification status.
+- Publication status.
+- Operational status.
+
+Administrators must be able to
+distinguish routes sharing similar
+names or route codes.
+
+Route direction must remain explicit.
+
+## 17.131 Route Sequence Editor
+
+The route sequence editor should
+support:
+
+- Adding stage occurrences.
+- Removing eligible occurrences.
+- Reordering stage occurrences.
+- Boarding eligibility.
+- Alighting eligibility.
+- Segment distance.
+- Segment duration.
+- Sequence validation.
+
+Repeated physical stages must remain
+distinguishable by occurrence.
+
+Drag-and-drop interaction may be
+supported but must have accessible
+alternative controls.
+
+Published route revisions must follow
+approved data integrity requirements.
+
+## 17.132 Fare Management
+
+Fare management should support:
+
+- Directional route selection.
+- Boarding occurrence selection.
+- Alighting occurrence selection.
+- Minimum fare amount.
+- Maximum fare amount.
+- Currency.
+- Effective validity period.
+- Transport source.
+- Verification and publication.
+
+The interface must identify invalid
+fare ranges and conflicting periods.
+
+Estimated fares must not be
+represented as guaranteed prices.
+
+## 17.133 Transport Source Management
+
+Transport source interfaces should
+display:
+
+- Source name.
+- Source type.
+- Reference information.
+- Licensing notes.
+- Reliability status.
+- Review information.
+- Operational availability.
+
+Source reliability must remain
+distinguishable from verification
+of individual transport records.
+
+Source deactivation should communicate
+potential dependent record impacts.
+
+## 17.134 Contributor Dashboard
+
+The contributor dashboard should
+support:
+
+- Creating submissions.
+- Viewing owned submissions.
+- Tracking submission status.
+- Reviewing requested corrections.
+- Editing eligible submissions.
+- Cancelling eligible submissions.
+
+Contributors must not receive
+administrative publication controls.
+
+Submission ownership must be enforced
+by backend authorization.
+
+## 17.135 Contributor Submission Interface
+
+The submission form should support:
+
+- Entity type selection.
+- Operation type selection.
+- Relevant town selection.
+- Existing record selection where applicable.
+- Proposed transport information.
+- Source association.
+- Evidence references.
+- Submission review before confirmation.
+
+Direct evidence file uploads are
+outside the current MVP API scope.
+
+The interface must preserve eligible
+form information during recoverable
+validation failures.
+
+## 17.136 Administrative Submission Review
+
+The review queue should support:
+
+- Submission status filtering.
+- Entity type filtering.
+- Town filtering.
+- Contributor information.
+- Submission date.
+- Review priority where supported.
+
+Submission details should display:
+
+- Existing record information.
+- Proposed changes.
+- Evidence references.
+- Source information.
+- Review history.
+- Applicable validation warnings.
+
+Approval, rejection and requested
+corrections must remain distinguishable.
+
+## 17.137 Change Comparison Interface
+
+Administrative review should provide
+a clear comparison between existing
+and proposed information.
+
+Changes should distinguish:
+
+- Added values.
+- Removed values.
+- Modified values.
+- Unchanged values.
+- Conflicting values.
+
+Changes must not rely exclusively
+on colour for identification.
+
+Stale submission baselines must
+provide appropriate conflict feedback.
+
+## 17.138 Verification and Publication Controls
+
+Verification and publication must
+remain separate administrative actions.
+
+The interface must distinguish:
+
+- Verification status.
+- Publication status.
+- Operational status.
+- Relevant graph availability.
+
+Approval of a contributor submission
+must not automatically imply
+verification or publication.
+
+Publication must communicate any
+remaining routing graph dependency.
+
+## 17.139 Operational Restrictions
+
+Operational status interfaces should
+support applicable temporary closures,
+inactivation and reactivation.
+
+Consequential changes should display:
+
+- Affected transport record.
+- Current operational status.
+- Proposed operational status.
+- Required reason.
+- Potential passenger impact.
+- Confirmation action.
+
+Urgent restrictions must follow
+approved backend safety and
+routing consistency requirements.
+
+## 17.140 Routing Graph Management
+
+Routing graph interfaces should display:
+
+- Associated town.
+- Graph version.
+- Build status.
+- Validation status.
+- Dataset reference.
+- Node and edge counts.
+- Creation information.
+- Activation information.
+
+Administrators should be able to
+request eligible graph builds and
+review their progress.
+
+Failed builds must provide useful
+and appropriately sanitized feedback.
+
+## 17.141 Graph Validation and Activation
+
+Graph validation details should
+communicate:
+
+- Validation outcome.
+- Detected data integrity issues.
+- Relevant connectivity issues.
+- Graph readiness.
+- Current active graph version.
+- Proposed activation version.
+
+Only eligible validated graphs
+may be presented for activation.
+
+Activation must require explicit
+administrative confirmation.
+
+The interface must not imply
+successful activation before
+backend confirmation.
+
+## 17.142 Audit Log Interface
+
+Audit log interfaces should support:
+
+- Administrative actor filtering.
+- Action filtering.
+- Entity type filtering.
+- Date range filtering.
+- Record details.
+- Request reference information.
+
+Audit event details should display
+authorized previous and new values,
+reasons and timestamps.
+
+Sensitive values must be protected.
+
+Audit records must not provide
+ordinary editing or deletion controls.
+
+## 17.143 Administrative Form Standards
+
+Administrative forms should provide:
+
+- Clear field labels.
+- Required field indicators.
+- Supporting instructions.
+- Inline validation.
+- Server validation feedback.
+- Unsaved change protection.
+- Accessible error summaries.
+- Appropriate confirmation controls.
+
+Client-side validation must not
+replace backend validation.
+
+Successful submissions must be
+confirmed by the backend.
+
+## 17.144 Administrative Conflict Recovery
+
+Concurrent modification conflicts
+must provide understandable feedback.
+
+The interface should support:
+
+- Reviewing the latest record.
+- Identifying conflicting changes.
+- Preserving eligible unsaved input.
+- Reapplying appropriate changes.
+- Cancelling the operation.
+
+Stale changes must not silently
+overwrite newer transport information.
+
+Resource versions and conditional
+requests must follow the API contract.
+
+## 17.145 Administrative Security and Privacy
+
+Administrative interfaces must:
+
+- Respect role-based access.
+- Protect sensitive information.
+- Avoid exposing authentication tokens.
+- Prevent unauthorized resource access.
+- Communicate session expiration.
+- Protect consequential operations.
+- Support appropriate auditability.
+
+Hidden interface controls must not
+be treated as security enforcement.
+
+## 17.146 Administrative Component Inventory
+
+| ID | Component |
+|---|---|
+| ADM-CMP-01 | Administrative sidebar |
+| ADM-CMP-02 | Breadcrumb navigation |
+| ADM-CMP-03 | Metric card |
+| ADM-CMP-04 | Data table |
+| ADM-CMP-05 | Filter panel |
+| ADM-CMP-06 | Pagination controls |
+| ADM-CMP-07 | Resource status indicator |
+| ADM-CMP-08 | Administrative form |
+| ADM-CMP-09 | Coordinate selector |
+| ADM-CMP-10 | Route sequence editor |
+| ADM-CMP-11 | Change comparison panel |
+| ADM-CMP-12 | Submission review panel |
+| ADM-CMP-13 | Verification control |
+| ADM-CMP-14 | Publication control |
+| ADM-CMP-15 | Graph status panel |
+| ADM-CMP-16 | Audit event panel |
+| ADM-CMP-17 | Confirmation dialogue |
+| ADM-CMP-18 | Conflict recovery panel |
+
+Administrative components should
+reuse shared design tokens and
+general-purpose components.
+
+## 17.147 Administrative Accessibility
+
+Administrative interfaces must support:
+
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible form labels.
+- Accessible table headers.
+- Screen reader compatibility.
+- Appropriate text contrast.
+- Responsive layouts.
+- Accessible sequence editing.
+- Understandable validation feedback.
+
+Complex data management operations
+must not require pointer-only interaction.
+
+## 17.148 Administrative Acceptance Criteria
+
+UX-ADMIN-AC-01:
+Administrative interfaces prioritize data integrity.
+
+UX-ADMIN-AC-02:
+Navigation reflects authorized user capabilities.
+
+UX-ADMIN-AC-03:
+Dashboard metrics accurately represent available data.
+
+UX-ADMIN-AC-04:
+Data tables support appropriate filtering and pagination.
+
+UX-ADMIN-AC-05:
+Town coverage states remain distinguishable.
+
+UX-ADMIN-AC-06:
+Place management supports geographic validation.
+
+UX-ADMIN-AC-07:
+Stage management communicates operational status.
+
+UX-ADMIN-AC-08:
+Route direction and variants remain distinguishable.
+
+UX-ADMIN-AC-09:
+Route sequence editing preserves stage occurrence identity.
+
+UX-ADMIN-AC-10:
+Fare management communicates range and validity errors.
+
+UX-ADMIN-AC-11:
+Transport source reliability is clearly represented.
+
+UX-ADMIN-AC-12:
+Contributors can manage eligible owned submissions.
+
+UX-ADMIN-AC-13:
+Submission review presents relevant proposed changes.
+
+UX-ADMIN-AC-14:
+Change comparison remains understandable without colour.
+
+UX-ADMIN-AC-15:
+Submission approval and application remain separate.
+
+UX-ADMIN-AC-16:
+Verification and publication remain separate actions.
+
+UX-ADMIN-AC-17:
+Operational restrictions communicate potential impact.
+
+UX-ADMIN-AC-18:
+Routing graph build status is clearly communicated.
+
+UX-ADMIN-AC-19:
+Graph activation requires appropriate confirmation.
+
+UX-ADMIN-AC-20:
+Audit records remain protected from ordinary modification.
+
+UX-ADMIN-AC-21:
+Administrative forms communicate validation failures.
+
+UX-ADMIN-AC-22:
+Concurrent modification conflicts support recovery.
+
+UX-ADMIN-AC-23:
+Administrative operations respect backend authorization.
+
+UX-ADMIN-AC-24:
+Reusable administrative components use shared design tokens.
+
+UX-ADMIN-AC-25:
+Administrative interfaces support keyboard accessibility.
+
+UX-ADMIN-AC-26:
+Administrative workflows undergo usability validation.
+
+
+## 17.149 Accessibility Objectives
+
+MatLink must support inclusive access
+to essential transport information.
+
+Accessibility must be incorporated
+throughout design and implementation
+rather than treated as a final adjustment.
+
+The proposed accessibility target is
+WCAG 2.2 Level AA, supplemented by
+applicable native platform requirements.
+
+Compliance must be validated through
+appropriate testing.
+
+## 17.150 Inclusive Passenger Experience
+
+MatLink should accommodate passengers with:
+
+- Visual impairments.
+- Hearing impairments.
+- Motor limitations.
+- Cognitive accessibility needs.
+- Different digital literacy levels.
+- Limited internet connectivity.
+- Lower-performance mobile devices.
+
+Essential functionality must not
+depend on a single interaction method.
+
+## 17.151 Colour and Contrast Accessibility
+
+The design system must target:
+
+- Normal text contrast of at least 4.5:1.
+- Large text contrast of at least 3:1.
+- Essential non-text contrast of at least 3:1.
+
+Colour must not be the sole indicator
+of status, selection or transport meaning.
+
+Contrast must be evaluated across
+applicable themes and component states.
+
+## 17.152 Text Scaling and Readability
+
+Passenger interfaces must respect
+supported system text scaling.
+
+Layouts must accommodate:
+
+- Larger text sizes.
+- Multiline labels.
+- Longer translated content.
+- Increased line spacing.
+- Dynamic content expansion.
+
+Essential information must not be
+truncated solely to preserve layout.
+
+Web interfaces must support applicable
+text resizing and reflow requirements.
+
+## 17.153 Screen Reader Accessibility
+
+Passenger interfaces must support
+applicable TalkBack and VoiceOver behaviour.
+
+Interactive elements must provide:
+
+- Accessible names.
+- Appropriate semantic roles.
+- Relevant state information.
+- Logical reading order.
+- Understandable action descriptions.
+
+Decorative elements should not create
+unnecessary accessibility announcements.
+
+Dynamic updates must be announced
+when relevant to passenger decisions.
+
+## 17.154 Touch and Motor Accessibility
+
+Interactive passenger controls should
+provide minimum touch targets of
+48 by 48 logical pixels.
+
+Interfaces should support:
+
+- Adequate spacing between controls.
+- Accessible alternatives to gestures.
+- Simple confirmation interactions.
+- Predictable navigation.
+- One-handed operation where practical.
+
+Essential functionality must not
+require precise dragging or complex gestures.
+
+## 17.155 Keyboard and Focus Accessibility
+
+Administrative web interfaces must
+support keyboard-based operation.
+
+Requirements include:
+
+- Logical keyboard navigation.
+- Visible focus indicators.
+- Accessible menus.
+- Accessible form controls.
+- Appropriate modal focus management.
+- Accessible table navigation.
+- Keyboard alternatives to drag-and-drop.
+
+Keyboard focus must not become trapped
+outside intentional modal interactions.
+
+## 17.156 Cognitive Accessibility
+
+Interfaces should reduce cognitive load
+through:
+
+- Plain and understandable language.
+- Consistent terminology.
+- Predictable component behaviour.
+- Clear information hierarchy.
+- Progressive disclosure.
+- Short actionable instructions.
+- Explicit error recovery guidance.
+
+Complex technical terminology should
+not appear in ordinary passenger guidance.
+
+## 17.157 Motion Accessibility
+
+The application must respect applicable
+reduced-motion preferences.
+
+Essential interactions must remain
+understandable without animation.
+
+Avoid unnecessary:
+
+- Flashing content.
+- Continuous decorative motion.
+- Disorienting map camera movement.
+- Excessive screen transitions.
+
+Animation must not delay access
+to essential transport instructions.
+
+## 17.158 Multimodal Journey Guidance
+
+Journey guidance may use:
+
+- Visual instructions.
+- Accessible textual instructions.
+- Audio alerts.
+- Vibration feedback.
+
+Available notification methods must
+respect permissions and preferences.
+
+Passengers must not depend exclusively
+on sound, vibration or colour to
+understand essential journey events.
+
+## 17.159 Language and Localization
+
+English and Kiswahili are proposed
+initial supported interface languages.
+
+Localization should support:
+
+- Externalized interface strings.
+- Local transport terminology.
+- Appropriate number formatting.
+- KES currency formatting.
+- Local date and time presentation.
+- Longer translated content.
+
+Local stage names and recognizable
+landmarks should remain understandable.
+
+Final language coverage requires
+product and implementation confirmation.
+
+## 17.160 Transport Accessibility Information
+
+Transport accessibility information
+must distinguish:
+
+- Verified accessible conditions.
+- Known accessibility limitations.
+- Partially accessible conditions.
+- Unknown accessibility information.
+
+Stage accessibility must not imply
+accessibility of an entire journey.
+
+Strict accessibility preferences
+must follow supported routing constraints.
+
+Unknown information must not be
+presented as verified accessibility.
+
+## 17.161 Responsive Design Requirements
+
+Passenger layouts must adapt to
+available screen dimensions.
+
+Responsive behaviour should consider:
+
+- Compact mobile screens.
+- Standard mobile screens.
+- Expanded mobile layouts.
+- Larger supported displays.
+- Portrait and landscape orientation.
+- Device safe areas.
+- Keyboard visibility.
+- System text scaling.
+
+Layouts should adapt content structure
+rather than proportionally scale
+every interface element.
+
+## 17.162 Administrative Responsiveness
+
+Administrative layouts should support
+desktop-first responsive operation.
+
+Wider layouts may use:
+
+- Persistent sidebar navigation.
+- Multi-column information panels.
+- Expanded data tables.
+- Side-by-side change comparisons.
+
+Smaller layouts should support:
+
+- Collapsible navigation.
+- Stacked information panels.
+- Accessible table scrolling.
+- Responsive forms.
+- Visible primary actions.
+
+Complex operations must remain usable
+on supported administrative devices.
+
+## 17.163 Low-Resource Device Experience
+
+The passenger application should
+remain usable on supported devices
+with limited processing resources.
+
+Design considerations include:
+
+- Restrained animation.
+- Optimized image assets.
+- Efficient map rendering.
+- Bounded result lists.
+- Lightweight loading feedback.
+- Avoidance of unnecessary background activity.
+
+Minimum supported device specifications
+remain an implementation decision.
+
+## 17.164 Interface State Model
+
+The following interface states must
+be considered where applicable.
+
+| State | Meaning |
+|---|---|
+| INITIAL | Interface awaiting input or initialization |
+| LOADING | Operation currently processing |
+| SUCCESS | Operation completed successfully |
+| EMPTY | Valid response contains no applicable records |
+| ERROR | Operation failed |
+| OFFLINE | Required connectivity is unavailable |
+| STALE | Displayed information may be outdated |
+| PENDING_SYNC | Local changes await synchronization |
+| UNAUTHORIZED | Authentication or authorization is required |
+| PERMISSION_DENIED | Required device permission is unavailable |
+| CONFLICT | Current information conflicts with submitted changes |
+| PARTIAL | Only part of the requested information is available |
+
+These are presentation-level states.
+
+They do not replace backend status
+enumerations or API error codes.
+
+Multiple interface conditions may
+exist simultaneously.
+
+## 17.165 Initial and Loading States
+
+Initial states should explain the
+available primary action.
+
+Loading states should communicate
+that an operation is processing.
+
+Applicable loading treatments include:
+
+- Progress indicators.
+- Skeleton placeholders.
+- Inline loading feedback.
+- Disabled duplicate submission controls.
+
+Existing valid content should remain
+available during refresh where appropriate.
+
+Loading feedback must not imply
+successful completion.
+
+## 17.166 Success States
+
+Success feedback should communicate:
+
+- Completed operation.
+- Relevant resulting information.
+- Available next action.
+
+Server-dependent operations must
+not display confirmed success before
+backend confirmation.
+
+Local success must remain distinguishable
+from synchronized server success.
+
+## 17.167 Empty States
+
+Empty states must distinguish:
+
+- No saved places.
+- No journey history.
+- No nearby stages.
+- No search results.
+- No eligible route options.
+- No administrative records.
+
+Empty states should provide relevant
+guidance or available next actions.
+
+Technical failures must not be
+represented as valid empty results.
+
+## 17.168 Error States
+
+Error messages should explain:
+
+- What could not be completed.
+- Relevant user-facing cause.
+- Available recovery action.
+
+Technical implementation details
+must not be exposed unnecessarily.
+
+Retry actions must follow applicable
+API reliability and idempotency rules.
+
+Recoverable errors should preserve
+eligible user input.
+
+## 17.169 Offline States
+
+Offline interfaces must communicate
+connectivity limitations clearly.
+
+Passengers should retain access to
+eligible cached journey instructions.
+
+Offline states must distinguish:
+
+- Available cached information.
+- Unavailable online functionality.
+- Pending local changes.
+- Actions requiring connectivity.
+
+The interface must not promise
+unsupported offline route planning.
+
+## 17.170 Stale and Partial Information
+
+Stale information should communicate
+available freshness information.
+
+Partial information must identify
+which relevant details are missing.
+
+Examples include:
+
+- Outdated fare estimates.
+- Unknown accessibility information.
+- Missing route geometry.
+- Incomplete transport information.
+
+Missing values must not be
+represented as zero or verified data.
+
+## 17.171 Synchronization States
+
+Synchronization feedback should
+distinguish:
+
+- Local changes saved.
+- Waiting for connectivity.
+- Synchronization in progress.
+- Synchronization completed.
+- Synchronization failed.
+- Synchronization conflict.
+
+Passengers must understand whether
+changes are local or server-confirmed.
+
+Pending changes must remain isolated
+between authenticated accounts.
+
+## 17.172 Authentication and Permission States
+
+Authentication feedback must distinguish
+expired sessions from insufficient
+authorization where appropriate.
+
+Permission feedback must explain:
+
+- Requested permission.
+- Relevant purpose.
+- Available manual alternatives.
+- Supported permission recovery.
+
+Denied location permissions must not
+prevent eligible manual journey planning.
+
+Notification permission denial must
+not prevent essential in-app guidance.
+
+## 17.173 Conflict and Recovery States
+
+Conflict interfaces should support:
+
+- Reviewing current information.
+- Identifying conflicting changes.
+- Preserving eligible user input.
+- Selecting an appropriate recovery action.
+- Cancelling the attempted operation.
+
+Conflicting changes must not silently
+overwrite authoritative information.
+
+Journey conflicts must preserve
+confirmed progress where applicable.
+
+## 17.174 Interface Feedback Standards
+
+Feedback should use an appropriate
+combination of:
+
+- Inline messages.
+- Status indicators.
+- Information banners.
+- Temporary notifications.
+- Confirmation dialogues.
+- Dedicated recovery interfaces.
+
+Critical information must remain
+available long enough to be understood.
+
+Temporary messages must not be the
+only source of essential instructions.
+
+## 17.175 Form Accessibility and Validation
+
+Forms must provide:
+
+- Visible field labels.
+- Accessible required field indicators.
+- Understandable validation messages.
+- Appropriate input types.
+- Logical focus order.
+- Accessible error summaries.
+- Preservation of eligible input.
+
+Placeholder text must not replace
+essential field labels.
+
+Validation feedback must not rely
+exclusively on colour.
+
+## 17.176 Accessibility Testing Requirements
+
+Accessibility validation should include:
+
+- Automated accessibility checks.
+- Manual screen reader testing.
+- Keyboard-only testing.
+- Contrast testing.
+- Text scaling testing.
+- Reduced-motion testing.
+- Responsive layout testing.
+- Accessible map alternative testing.
+- Testing with representative users.
+
+Automated testing alone does not
+establish accessibility compliance.
+
+## 17.177 Accessibility and Interface Acceptance Criteria
+
+UX-ACCESS-AC-01:
+Accessibility requirements are incorporated throughout design.
+
+UX-ACCESS-AC-02:
+Normal and large text meet applicable contrast targets.
+
+UX-ACCESS-AC-03:
+Essential information does not rely exclusively on colour.
+
+UX-ACCESS-AC-04:
+Passenger interfaces support system text scaling.
+
+UX-ACCESS-AC-05:
+Essential content remains readable at increased text sizes.
+
+UX-ACCESS-AC-06:
+Interactive controls provide accessible names and roles.
+
+UX-ACCESS-AC-07:
+Screen reader navigation follows a logical order.
+
+UX-ACCESS-AC-08:
+Passenger controls meet applicable touch target requirements.
+
+UX-ACCESS-AC-09:
+Essential gestures provide accessible alternatives.
+
+UX-ACCESS-AC-10:
+Administrative interfaces support keyboard operation.
+
+UX-ACCESS-AC-11:
+Keyboard focus remains visible and predictable.
+
+UX-ACCESS-AC-12:
+Motion respects supported accessibility preferences.
+
+UX-ACCESS-AC-13:
+Journey guidance supports appropriate multimodal feedback.
+
+UX-ACCESS-AC-14:
+Interface content supports localization requirements.
+
+UX-ACCESS-AC-15:
+Unknown transport accessibility remains distinguishable.
+
+UX-ACCESS-AC-16:
+Responsive layouts adapt to available screen dimensions.
+
+UX-ACCESS-AC-17:
+Administrative layouts support eligible smaller displays.
+
+UX-ACCESS-AC-18:
+Loading states communicate ongoing operations.
+
+UX-ACCESS-AC-19:
+Success states reflect confirmed operation outcomes.
+
+UX-ACCESS-AC-20:
+Empty states remain distinguishable from technical failures.
+
+UX-ACCESS-AC-21:
+Error states provide appropriate recovery guidance.
+
+UX-ACCESS-AC-22:
+Offline states communicate available functionality.
+
+UX-ACCESS-AC-23:
+Stale and partial information communicate limitations.
+
+UX-ACCESS-AC-24:
+Synchronization states distinguish local and server outcomes.
+
+UX-ACCESS-AC-25:
+Permission denial provides eligible alternative workflows.
+
+UX-ACCESS-AC-26:
+Conflict recovery prevents silent destructive overwrites.
+
+UX-ACCESS-AC-27:
+Essential feedback remains available and understandable.
+
+UX-ACCESS-AC-28:
+Forms provide accessible labels and validation feedback.
+
+UX-ACCESS-AC-29:
+Essential map information has accessible alternatives.
+
+UX-ACCESS-AC-30:
+Accessibility undergoes automated and manual validation.
+
+
+## 17.178 Design Execution Objectives
+
+The design execution process must
+translate approved product requirements
+into implementable and validated interfaces.
+
+Design execution includes:
+
+- User research.
+- Information architecture.
+- Wireframing.
+- Design system development.
+- High-fidelity interface design.
+- Interactive prototyping.
+- Usability testing.
+- Accessibility validation.
+- Developer handoff.
+- Implementation design quality assurance.
+
+Visual completeness alone does not
+establish implementation readiness.
+
+## 17.179 Design Tools
+
+The proposed primary design tool
+is Figma.
+
+Figma should support:
+
+- User flow visualization.
+- Wireframe development.
+- Design variables.
+- Reusable components.
+- Component variants.
+- Responsive layouts.
+- Interactive prototypes.
+- Design annotations.
+- Developer handoff.
+
+Flutter implementation must consume
+the approved design system foundations.
+
+Design tool selection does not replace
+technical implementation validation.
+
+## 17.180 User Research
+
+User research should investigate:
+
+- Existing passenger travel behaviour.
+- Matatu stage discovery methods.
+- Route identification challenges.
+- Fare uncertainty.
+- Transfer difficulties.
+- Alighting difficulties.
+- Accessibility barriers.
+- Connectivity limitations.
+- Local transport terminology.
+- Administrative data management needs.
+
+Research should include representative
+passengers, contributors and administrators.
+
+Research findings must be distinguished
+from unvalidated design assumptions.
+
+## 17.181 Research Ethics and Privacy
+
+Research activities must respect:
+
+- Informed participant consent.
+- Voluntary participation.
+- Participant privacy.
+- Appropriate data minimization.
+- Secure research information handling.
+- Applicable data protection requirements.
+
+Research recordings and precise location
+information must not be collected
+without appropriate justification and consent.
+
+Research participants must be able
+to withdraw according to the
+communicated research conditions.
+
+## 17.182 Figma Workspace Organization
+
+The proposed Figma organization includes:
+
+| Page | Purpose |
+|---|---|
+| 00 Cover | Project overview |
+| 01 Research | Research findings and requirements |
+| 02 Architecture | Information architecture and flows |
+| 03 Foundations | Colour, typography and design tokens |
+| 04 Components | Reusable component library |
+| 05 Passenger Wireframes | Low-fidelity passenger designs |
+| 06 Passenger Designs | High-fidelity passenger designs |
+| 07 Admin Wireframes | Low-fidelity administrative designs |
+| 08 Admin Designs | High-fidelity administrative designs |
+| 09 Prototypes | Interactive workflows |
+| 10 Accessibility | Exceptional and accessible states |
+| 11 Handoff | Implementation-ready specifications |
+| 12 Archive | Superseded design iterations |
+
+Workspace organization may evolve
+without changing approved product scope.
+
+## 17.183 Design Foundations
+
+The design foundation must incorporate:
+
+- Approved deep indigo and orange direction.
+- Primary brand colour #312E81.
+- Secondary brand colour #FB923C.
+- Plus Jakarta Sans for headings.
+- Inter for body and interface text.
+- Approved semantic colour tokens.
+- Typography scales.
+- Spacing tokens.
+- Component geometry.
+- Iconography standards.
+- Responsive layout foundations.
+
+Supporting tokens require contrast
+and implementation validation.
+
+Logo, application icon and final
+brand assets require separate approval.
+
+## 17.184 Wireframing Standards
+
+Wireframes must prioritize:
+
+- Screen purpose.
+- Information hierarchy.
+- Navigation.
+- Primary actions.
+- Secondary actions.
+- Content organization.
+- Exceptional states.
+- Accessibility considerations.
+
+Low-fidelity wireframes should be
+reviewed before extensive visual styling.
+
+Wireframes must remain aligned with
+approved user flows and product scope.
+
+## 17.185 High-Fidelity Design Standards
+
+High-fidelity designs should incorporate:
+
+- Approved visual identity.
+- Reusable components.
+- Consistent design tokens.
+- Representative transport content.
+- Responsive behaviour.
+- Interaction states.
+- Accessible information hierarchy.
+- Relevant exceptional states.
+
+Demonstration transport information
+must be clearly distinguished from
+verified operational transport data.
+
+High-fidelity designs must not
+introduce unsupported functionality.
+
+## 17.186 Component Library Development
+
+The component library must support:
+
+- Consistent component naming.
+- Reusable design properties.
+- Component variants.
+- Applicable interaction states.
+- Responsive behaviour.
+- Accessibility annotations.
+- Shared design tokens.
+- Implementation references.
+
+Passenger and administrative components
+should share common foundations
+where appropriate.
+
+Component duplication should be avoided
+unless justified by functional differences.
+
+## 17.187 Passenger Prototype Requirements
+
+Passenger prototypes should demonstrate:
+
+- Guest access.
+- Registration and sign in.
+- Manual and GPS location selection.
+- Destination search.
+- Nearby stage discovery.
+- Route planning.
+- Journey comparison.
+- Direct matatu navigation.
+- Multi-matatu navigation.
+- Walking-only navigation.
+- Boarding and alighting confirmation.
+- Journey recovery.
+- Journey completion.
+- Saved places.
+- Account management.
+
+Relevant failure and offline states
+must also be represented.
+
+## 17.188 Administrative Prototype Requirements
+
+Administrative prototypes should demonstrate:
+
+- Authorized administrative access.
+- Dashboard navigation.
+- Transport record creation and editing.
+- Route sequence management.
+- Fare management.
+- Contributor submission review.
+- Change comparison.
+- Verification and publication.
+- Routing graph validation and activation.
+- Audit record inspection.
+- Conflict recovery.
+
+Contributor capabilities must remain
+distinct from administrator capabilities.
+
+## 17.189 Usability Testing Methodology
+
+Usability testing should evaluate:
+
+- Task completion.
+- Independent task completion.
+- Time on task.
+- Navigation errors.
+- Information comprehension.
+- Recovery behaviour.
+- User confidence.
+- Accessibility barriers.
+
+Testing should use realistic tasks
+and representative transport scenarios.
+
+Participants should not receive
+unnecessary guidance during tasks
+intended to measure independent use.
+
+Prototype limitations must be
+documented during result interpretation.
+
+## 17.190 Passenger Usability Test Scenarios
+
+| ID | Test Scenario |
+|---|---|
+| UX-TEST-01 | Continue as guest |
+| UX-TEST-02 | Plan using manual origin |
+| UX-TEST-03 | Search and identify destination |
+| UX-TEST-04 | Discover nearby boarding stage |
+| UX-TEST-05 | Compare direct journey options |
+| UX-TEST-06 | Understand multi-matatu journey |
+| UX-TEST-07 | Interpret fare range and uncertainty |
+| UX-TEST-08 | Identify correct boarding direction |
+| UX-TEST-09 | Identify expected alighting stage |
+| UX-TEST-10 | Complete a transfer |
+| UX-TEST-11 | Recover from missed alighting |
+| UX-TEST-12 | Continue cached offline guidance |
+| UX-TEST-13 | Resume interrupted journey |
+| UX-TEST-14 | Save and reuse a destination |
+| UX-TEST-15 | Manage accessibility preferences |
+| UX-TEST-16 | Recover from denied location permission |
+
+Testing must include representative
+successful and exceptional workflows.
+
+## 17.191 Administrative Usability Test Scenarios
+
+| ID | Test Scenario |
+|---|---|
+| UX-TEST-17 | Create a transport stage |
+| UX-TEST-18 | Edit directional route sequence |
+| UX-TEST-19 | Correct an invalid fare range |
+| UX-TEST-20 | Submit proposed transport information |
+| UX-TEST-21 | Review contributor changes |
+| UX-TEST-22 | Distinguish approval from application |
+| UX-TEST-23 | Verify and publish a transport record |
+| UX-TEST-24 | Apply an operational restriction |
+| UX-TEST-25 | Review and activate an eligible graph |
+| UX-TEST-26 | Inspect an administrative audit event |
+| UX-TEST-27 | Recover from concurrent modification |
+
+Administrative testing must evaluate
+both usability and data integrity.
+
+## 17.192 Proposed Usability Success Metrics
+
+| Metric | Preliminary Target |
+|---|---|
+| Independent journey planning completion | At least 90 percent |
+| Correct boarding stage identification | At least 90 percent |
+| Correct transfer identification | At least 90 percent |
+| Fare estimate comprehension | At least 90 percent |
+| Journey recovery completion | At least 85 percent |
+| Critical unresolved usability defects | Zero at release |
+| Critical unresolved accessibility defects | Zero at release |
+
+Independent completion means completing
+the defined task without moderator assistance.
+
+Targets must be reviewed against
+research findings and participant profiles.
+
+Participant sample sizes and task
+measurement methods must be documented.
+
+These targets are not measured results.
+
+## 17.193 Field Usability Testing
+
+Field testing should evaluate MatLink
+under representative transport conditions.
+
+Relevant conditions include:
+
+- Outdoor screen visibility.
+- Crowded boarding stages.
+- Variable GPS accuracy.
+- Unstable connectivity.
+- Transport route variations.
+- Changing fare information.
+- Background noise.
+- Passenger movement.
+- Lower-performance mobile devices.
+
+Testing must prioritize participant safety.
+
+Participants must not be encouraged
+to interact with devices in unsafe
+travel situations.
+
+## 17.194 Accessibility Validation
+
+Accessibility validation must include
+applicable checks for:
+
+- Colour contrast.
+- Text scaling.
+- Screen reader operation.
+- Touch target sizes.
+- Keyboard navigation.
+- Focus management.
+- Reduced motion.
+- Accessible form validation.
+- Textual map alternatives.
+- Multimodal journey guidance.
+
+Design-level checks must be supplemented
+by testing the implemented application.
+
+Accessibility conformance must not
+be claimed solely from Figma designs.
+
+## 17.195 Usability Defect Classification
+
+| Severity | Definition |
+|---|---|
+| Critical | Blocks essential tasks or creates serious safety or accessibility risk |
+| High | Causes major task difficulty without a reasonable alternative |
+| Medium | Causes recoverable difficulty or significant confusion |
+| Low | Minor inconsistency or usability inconvenience |
+
+Critical defects must be resolved
+before release.
+
+High-severity defects require resolution
+or documented release-risk assessment.
+
+Defect classification should consider
+passenger safety and data integrity.
+
+## 17.196 Design Iteration and Validation
+
+Design iteration should follow:
+
+1. Identify observed usability problems.
+2. Document supporting evidence.
+3. Determine affected requirements.
+4. Prioritize design changes.
+5. Update affected designs.
+6. Review cross-document implications.
+7. Repeat relevant validation.
+8. Record the resulting design decision.
+
+Design changes must not silently
+introduce new product requirements.
+
+## 17.197 Developer Handoff Requirements
+
+Implementation-ready designs must include:
+
+- Screen identifiers.
+- Component identifiers.
+- Approved design tokens.
+- Layout specifications.
+- Responsive behaviour.
+- Interaction behaviour.
+- Applicable interface states.
+- Accessibility annotations.
+- API dependencies.
+- Content requirements.
+- Exportable assets.
+- Relevant acceptance criteria.
+
+Unresolved design decisions must be
+clearly identified during handoff.
+
+Developers must not infer unsupported
+business rules from visual designs.
+
+## 17.198 Design and API Traceability
+
+Passenger and administrative interfaces
+must remain traceable to relevant:
+
+- Functional requirements.
+- Non-functional requirements.
+- User flows.
+- API operations.
+- Data entities.
+- Acceptance criteria.
+
+Interface-only states must remain
+distinct from backend resource states.
+
+Unsupported API dependencies must be
+identified before implementation.
+
+## 17.199 Cross-Document Reconciliation
+
+Before implementation, reconcile:
+
+- Screen inventory with user flows.
+- Journey states with database and API contracts.
+- Journey revisions and synchronization behaviour.
+- Walking-only journey graph requirements.
+- Superseded journey leg handling.
+- Saved place stage references.
+- Administrative resource versions.
+- Transport publication and graph activation.
+- Dashboard metric availability.
+- Account deletion workflows.
+- Authentication and MFA requirements.
+- Accessibility and localization scope.
+
+Outstanding inconsistencies must not
+be considered resolved merely because
+they appear in this specification.
+
+The development roadmap must include
+appropriate reconciliation activities.
+
+## 17.200 Implementation Design Quality Assurance
+
+Implemented interfaces must be
+reviewed against approved designs.
+
+Design QA should evaluate:
+
+- Visual consistency.
+- Typography.
+- Spacing.
+- Component behaviour.
+- Responsive layouts.
+- Navigation.
+- Accessibility.
+- Interface state handling.
+- API integration behaviour.
+- Transport information accuracy.
+
+Implementation differences must be
+reviewed for functional and usability impact.
+
+Pixel similarity alone does not
+establish design quality.
+
+## 17.201 Design Approval Gates
+
+Design approval should include:
+
+| Gate | Required Outcome |
+|---|---|
+| GATE-01 | Product scope and research assumptions reviewed |
+| GATE-02 | Information architecture reviewed |
+| GATE-03 | Wireframes validated |
+| GATE-04 | Design system approved |
+| GATE-05 | High-fidelity designs reviewed |
+| GATE-06 | Interactive prototypes tested |
+| GATE-07 | Critical usability issues resolved |
+| GATE-08 | Developer handoff completed |
+| GATE-09 | Implemented interfaces validated |
+
+Approval gates may be applied
+incrementally by feature.
+
+Release approval requires validation
+of the implemented product.
+
+## 17.202 Outstanding Design Decisions
+
+The following require further review:
+
+- Final logo and application icon.
+- Supporting colour token validation.
+- Dark theme inclusion in the MVP.
+- Final navigation structure.
+- Final screen grouping and layouts.
+- Mapping provider.
+- Offline map capabilities.
+- Walking geometry availability.
+- GPS and alighting alert thresholds.
+- Kiswahili language coverage.
+- Minimum supported devices.
+- Administrative frontend framework.
+- Administrative MFA implementation.
+- Dashboard metric API requirements.
+- Contributor portal deployment structure.
+- Research participant sample sizes.
+- Final usability success thresholds.
+
+Decisions must be recorded before
+dependent implementation activities.
+
+## 17.203 Consolidated Acceptance Criteria Register
+
+| Category | Identifier Prefix | Count |
+|---|---|---|
+| Design principles | UX-PRIN-AC | 14 |
+| Colour system | UX-COLOR-AC | 12 |
+| Typography and layout | UX-LAYOUT-AC | 16 |
+| Information architecture | UX-IA-AC | 18 |
+| Passenger screens | UX-SCREEN-AC | 24 |
+| Maps and navigation | UX-MAP-AC | 24 |
+| Administrative interfaces | UX-ADMIN-AC | 26 |
+| Accessibility and states | UX-ACCESS-AC | 30 |
+| Design validation | UX-VALID-AC | 20 |
+| Total | All categories | 184 |
+
+Acceptance criteria describe intended
+validation requirements.
+
+They do not represent completed tests
+or verified implementation outcomes.
+
+## 17.204 Design Validation Acceptance Criteria
+
+UX-VALID-AC-01:
+Design execution remains aligned with product requirements.
+
+UX-VALID-AC-02:
+Research assumptions remain distinguishable from findings.
+
+UX-VALID-AC-03:
+Research activities respect participant privacy.
+
+UX-VALID-AC-04:
+Wireframes establish clear information hierarchy.
+
+UX-VALID-AC-05:
+High-fidelity designs use approved visual foundations.
+
+UX-VALID-AC-06:
+Reusable components support consistent implementation.
+
+UX-VALID-AC-07:
+Passenger prototypes cover essential MVP workflows.
+
+UX-VALID-AC-08:
+Administrative prototypes cover essential operational workflows.
+
+UX-VALID-AC-09:
+Prototypes include relevant exceptional states.
+
+UX-VALID-AC-10:
+Usability testing evaluates independent task completion.
+
+UX-VALID-AC-11:
+Usability testing includes representative transport scenarios.
+
+UX-VALID-AC-12:
+Field testing prioritizes participant safety.
+
+UX-VALID-AC-13:
+Accessibility validation includes manual testing.
+
+UX-VALID-AC-14:
+Critical usability defects are resolved before release.
+
+UX-VALID-AC-15:
+Design iterations retain appropriate decision traceability.
+
+UX-VALID-AC-16:
+Developer handoff includes relevant interaction specifications.
+
+UX-VALID-AC-17:
+Designs remain traceable to supported API operations.
+
+UX-VALID-AC-18:
+Cross-document inconsistencies are identified and reconciled.
+
+UX-VALID-AC-19:
+Implemented interfaces undergo design quality assurance.
+
+UX-VALID-AC-20:
+Outstanding design decisions remain explicitly documented.
+
+## 17.205 Specification Precedence and Change Management
+
+Section 17 contains the revised
+UI/UX design specification.
+
+Where explicitly revised requirements
+conflict with earlier sections,
+the revised requirements take precedence.
+
+Unresolved conflicts within or between
+documents require explicit reconciliation.
+
+Future design changes must consider
+their effects on:
+
+- Requirements.
+- Architecture.
+- Database design.
+- API specification.
+- User flows.
+- Development roadmap.
+- Existing design components.
+
+Material changes require appropriate
+review and approval.
+
+## 17.206 Final Design Readiness Checklist
+
+Documentation readiness:
+
+- [x] Design objectives specified.
+- [x] Design principles specified.
+- [x] Brand colour direction approved.
+- [x] Typography families approved.
+- [x] Layout foundations specified.
+- [x] Information architecture proposed.
+- [x] Passenger interfaces specified.
+- [x] Reusable components identified.
+- [x] Map design requirements specified.
+- [x] Administrative interfaces specified.
+- [x] Accessibility requirements specified.
+- [x] Prototyping requirements specified.
+- [x] Usability testing requirements specified.
+- [x] Developer handoff requirements specified.
+
+Execution readiness:
+
+- [ ] User research completed.
+- [ ] Cross-document reconciliation completed.
+- [ ] Outstanding design decisions resolved.
+- [ ] Final brand assets approved.
+- [ ] Wireframes completed.
+- [ ] Design system implemented in Figma.
+- [ ] High-fidelity designs completed.
+- [ ] Interactive prototypes completed.
+- [ ] Usability testing completed.
+- [ ] Accessibility validation completed.
+- [ ] Developer handoff completed.
+- [ ] Implementation design QA completed.
+
+## 17.207 Revised UI/UX Design Conclusion
+
+MatLink's revised UI/UX specification
+establishes a structured foundation
+for passenger and administrative design.
+
+The specification prioritizes:
+
+- Accessible public transport navigation.
+- Guest-first passenger experiences.
+- Understandable journey planning.
+- Reliable transport information.
+- Transparent fare uncertainty.
+- Resilient active navigation.
+- Secure administrative operations.
+- Reusable design foundations.
+- Evidence-based usability validation.
+
+Document Version: 1.1
+Document Status: Revised Draft
+Target Release: MVP
+
+The specification is prepared for
+review, reconciliation and subsequent
+design execution.
+
+Completion of this specification does
+not indicate completion of the actual
+product design or implementation.

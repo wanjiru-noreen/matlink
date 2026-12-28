@@ -1,5 +1,15 @@
 # MatLink Development Roadmap
 
+**Project:** MatLink
+
+**Document Type:** Development Roadmap
+
+**Document Version:** 1.1
+
+**Document Status:** Revised Draft
+
+**Target Release:** MVP
+
 ## 1. Introduction
 
 ### 1.1 Purpose
@@ -487,3 +497,3920 @@ Development should prioritise reliable transport data, accurate route planning, 
 The initial release should solve the central problem effectively: helping passengers identify where to board, which matatu to take, where to transfer, where to alight, and how to reach their destination.
 
 Future releases can expand the platform based on real-world usage and feedback.
+---
+
+## 21. Revised Development Roadmap
+
+## 21.1 Purpose and Scope
+
+This revised roadmap establishes the
+development sequence, dependencies,
+deliverables, milestones and release
+requirements for MatLink.
+
+The roadmap covers:
+
+- Pre-development preparation.
+- Product research and design.
+- Technical foundations.
+- Backend development.
+- Passenger application development.
+- Administrative interface development.
+- Transport data collection.
+- Integration and quality assurance.
+- Pilot deployment.
+- Operational maintenance.
+
+Development activities must remain
+aligned with the revised project
+specifications.
+
+## 21.2 Development Objectives
+
+| ID | Objective |
+|---|---|
+| ROAD-OBJ-01 | Deliver a reliable public transport navigation MVP |
+| ROAD-OBJ-02 | Establish maintainable technical foundations |
+| ROAD-OBJ-03 | Prioritize accurate transport information |
+| ROAD-OBJ-04 | Support accessible passenger experiences |
+| ROAD-OBJ-05 | Establish secure administrative operations |
+| ROAD-OBJ-06 | Validate direct and multi-matatu routing |
+| ROAD-OBJ-07 | Support resilient active journey guidance |
+| ROAD-OBJ-08 | Protect passenger privacy |
+| ROAD-OBJ-09 | Establish measurable release readiness |
+| ROAD-OBJ-10 | Support sustainable future expansion |
+
+## 21.3 Development Strategy
+
+MatLink will follow incremental,
+dependency-driven development.
+
+The development strategy includes:
+
+- Small and testable implementation increments.
+- Early transport data collection.
+- Design validation before dependent implementation.
+- Contract-driven API development.
+- Automated testing throughout development.
+- Continuous security and accessibility review.
+- Controlled pilot deployment.
+- Evidence-based product improvement.
+
+Development phases may overlap where
+dependencies and approval requirements
+have been satisfied.
+
+## 21.4 Project Specification Baseline
+
+The development roadmap depends on:
+
+| Document | Responsibility |
+|---|---|
+| requirements.docs | Product and system requirements |
+| architecture.docs | Technical architecture |
+| database-design.docs | Data structures and integrity |
+| api-specification.docs | Service contracts |
+| user-flows.docs | Passenger and administrative workflows |
+| ui-ux-design.docs | Interface and design requirements |
+| development-roadmap.docs | Implementation planning |
+
+All revised documents require
+cross-document reconciliation before
+being treated as an approved baseline.
+
+Document completion does not imply
+implementation readiness.
+
+## 21.5 Revised Development Phases
+
+| Phase | Name | Primary Outcome |
+|---|---|---|
+| P0 | Planning and reconciliation | Approved implementation baseline |
+| P1 | Research and design | Validated product designs |
+| P2 | Technical foundations | Working development infrastructure |
+| P3 | Backend and transport data | Tested backend capabilities |
+| P4 | Application development | Integrated passenger and admin interfaces |
+| P5 | Integration and validation | Release candidate |
+| P6 | Pilot deployment | Controlled operational release |
+| P7 | Continuous improvement | Maintained and improved platform |
+
+Each phase must define entry
+requirements, deliverables and
+completion criteria.
+
+## 21.6 MVP Scope
+
+The MVP includes:
+
+- Guest journey planning.
+- Registered passenger accounts.
+- GPS and manual location selection.
+- Destination search.
+- Coverage discovery.
+- Nearby stage discovery.
+- Directional route information.
+- Direct matatu journeys.
+- Multi-matatu journeys.
+- Eligible walking-only journeys.
+- Route comparison and alternatives.
+- Fare ranges and uncertainty.
+- Estimated journey duration.
+- Boarding and alighting guidance.
+- Transfer guidance.
+- Active journey management.
+- Journey recovery and recalculation.
+- Cached active journey instructions.
+- Local journey notifications.
+- Saved places.
+- Registered journey history.
+- Accessibility preferences.
+- Account and privacy management.
+- Administrative transport data management.
+- Contributor submissions.
+- Verification and publication.
+- Routing graph management.
+- Administrative auditability.
+
+Features must follow the approved
+requirements and API contracts.
+
+## 21.7 MVP Exclusions
+
+The initial release excludes:
+
+- Digital fare payments.
+- Electronic ticketing.
+- Ride-hailing services.
+- Fleet management.
+- Guaranteed live vehicle tracking.
+- Guaranteed real-time fares.
+- Nationwide transport coverage.
+- Full offline route planning.
+- Advanced remote push notifications.
+- Unnecessary microservice infrastructure.
+
+Excluded functionality may be
+considered for future releases
+after appropriate evaluation.
+
+## 21.8 Technical Direction
+
+The current technical direction is:
+
+| Layer | Technology or Approach |
+|---|---|
+| Passenger application | Flutter |
+| Backend | Go |
+| Backend architecture | Modular monolith |
+| Database | PostgreSQL |
+| Geographic processing | PostGIS |
+| API | REST and JSON |
+| API contract | OpenAPI 3.1 proposed |
+| Routing | Directed versioned transport graph |
+| Containerization | Docker |
+| Continuous integration | GitHub Actions proposed |
+| Interface design | Figma |
+| Administrative interface | Responsive web application |
+
+Unresolved framework, provider and
+infrastructure choices require
+explicit evaluation and approval.
+
+## 21.9 Development Workstreams
+
+Development activities are organized
+into the following workstreams:
+
+- Product planning and governance.
+- User research and interface design.
+- Transport data collection.
+- Backend engineering.
+- Database engineering.
+- Routing engine development.
+- Passenger application development.
+- Administrative interface development.
+- Quality assurance and security.
+- Deployment and operations.
+
+Workstreams must coordinate shared
+dependencies and acceptance criteria.
+
+## 21.10 Development Scheduling
+
+Development estimates must consider:
+
+- Available team capacity.
+- Technical complexity.
+- Transport data availability.
+- External service dependencies.
+- Research and testing requirements.
+- Infrastructure costs.
+- Outstanding technical decisions.
+
+Calendar deadlines must not be
+invented before these constraints
+are established.
+
+The initial roadmap defines
+implementation order rather than
+committed delivery dates.
+
+## 21.11 Phase Completion Standards
+
+A development phase is complete when:
+
+- Required deliverables are available.
+- Applicable acceptance criteria are satisfied.
+- Relevant tests have passed.
+- Critical defects are resolved.
+- Dependencies are documented.
+- Outstanding risks are reviewed.
+- Required approvals are recorded.
+
+Code completion alone does not
+establish phase completion.
+
+## 21.12 Roadmap Governance
+
+Changes to the development roadmap
+must consider:
+
+- Product scope.
+- Technical dependencies.
+- Security and privacy.
+- Accessibility.
+- Transport data integrity.
+- Development effort.
+- Operational costs.
+- Release readiness.
+
+Material changes require review
+before dependent implementation.
+
+This revised Section 21 takes
+precedence where it explicitly
+replaces earlier roadmap decisions.
+
+Unresolved specification conflicts
+require separate reconciliation.
+
+
+## 21.13 Phase P0: Pre-Development Preparation
+
+Objective:
+
+Establish an approved, consistent
+and implementable project baseline.
+
+Entry requirements:
+
+- Seven revised documentation files.
+- Defined product vision.
+- Proposed MVP scope.
+- Proposed technical architecture.
+
+No dependent production implementation
+should begin before critical
+specification conflicts are resolved.
+
+Exploratory technical experiments
+may be conducted where necessary.
+
+## 21.14 Documentation Consolidation
+
+Review all seven documentation files.
+
+Consolidation activities include:
+
+- Remove unnecessary repetition.
+- Integrate revised requirements into
+  authoritative document sections.
+- Resolve conflicting terminology.
+- Remove superseded specifications.
+- Preserve relevant decision history.
+- Standardize identifiers and references.
+- Validate acceptance criteria.
+- Confirm document responsibilities.
+
+The API specification requires
+particular attention due to its size.
+
+Consolidation must preserve valid
+requirements and business rules.
+
+## 21.15 Cross-Document Reconciliation
+
+| ID | Reconciliation Area |
+|---|---|
+| REC-01 | MVP scope and exclusions |
+| REC-02 | Functional requirements and API operations |
+| REC-03 | Database entities and API resource fields |
+| REC-04 | Resource identifiers and data types |
+| REC-05 | Authentication and authorization |
+| REC-06 | Journey lifecycle and state transitions |
+| REC-07 | Journey revision and concurrency management |
+| REC-08 | Journey leg supersession and recalculation |
+| REC-09 | Walking-only journey graph dependencies |
+| REC-10 | Historical graph version preservation |
+| REC-11 | Fare ranges and uncertainty |
+| REC-12 | Saved place and stage references |
+| REC-13 | Administrative resource versioning |
+| REC-14 | Submission baseline and review lifecycle |
+| REC-15 | Verification and publication lifecycle |
+| REC-16 | Routing graph activation and restrictions |
+| REC-17 | Durable idempotency requirements |
+| REC-18 | Offline synchronization and recovery |
+| REC-19 | Account deletion and retention |
+| REC-20 | Background operation tracking |
+| REC-21 | UI and API capability alignment |
+| REC-22 | Accessibility and localization |
+| REC-23 | Performance and reliability targets |
+| REC-24 | Acceptance criteria and test traceability |
+
+Each reconciliation item must record:
+
+- Affected specifications.
+- Identified inconsistency.
+- Approved resolution.
+- Dependent implementation activities.
+- Validation requirements.
+
+## 21.16 Technical Decision Register
+
+| ID | Decision |
+|---|---|
+| TECH-01 | Mapping and geocoding provider |
+| TECH-02 | Walking geometry provider |
+| TECH-03 | Flutter state management approach |
+| TECH-04 | Administrative frontend framework |
+| TECH-05 | PostgreSQL and PostGIS versions |
+| TECH-06 | Database migration framework |
+| TECH-07 | Go database access library |
+| TECH-08 | Authentication token configuration |
+| TECH-09 | Administrative MFA implementation |
+| TECH-10 | Graph snapshot storage |
+| TECH-11 | Routing constraints and ranking weights |
+| TECH-12 | Background operation processing |
+| TECH-13 | Hosting and deployment provider |
+| TECH-14 | Monitoring and observability tools |
+| TECH-15 | Backup and recovery strategy |
+| TECH-16 | Offline storage and synchronization |
+| TECH-17 | Minimum supported mobile devices |
+| TECH-18 | Development and testing tool versions |
+
+Each decision should document:
+
+- Problem being addressed.
+- Available alternatives.
+- Selected approach.
+- Selection rationale.
+- Costs and limitations.
+- Security implications.
+- Relevant dependencies.
+
+Decisions should be recorded within
+the existing responsible specification.
+
+## 21.17 MVP Scope Approval
+
+Review and approve:
+
+- Passenger capabilities.
+- Guest and registered user boundaries.
+- Contributor capabilities.
+- Administrative capabilities.
+- Routing and fare requirements.
+- Accessibility requirements.
+- Offline functionality.
+- Security and privacy requirements.
+- Explicit MVP exclusions.
+
+Features must not enter the MVP
+solely because they are technically
+possible or visually desirable.
+
+Scope changes require impact review.
+
+## 21.18 Pilot Coverage Selection
+
+Select an initial supported town
+or defined transport coverage area.
+
+Selection should consider:
+
+- Availability of transport data.
+- Access to representative passengers.
+- Route and transfer complexity.
+- Transport operator cooperation.
+- Field research feasibility.
+- Mapping coverage.
+- Operational costs.
+- Data maintenance feasibility.
+
+Initial coverage boundaries must
+be explicitly documented.
+
+Nationwide coverage is not required
+for the MVP.
+
+## 21.19 Transport Data Readiness Planning
+
+Establish a practical strategy for:
+
+- Identifying transport data sources.
+- Collecting stage coordinates.
+- Recording recognizable landmarks.
+- Identifying directional routes.
+- Recording ordered stage occurrences.
+- Collecting fare ranges.
+- Documenting accessibility information.
+- Verifying transport records.
+- Reviewing data licensing.
+- Maintaining information freshness.
+
+Transport data collection should
+begin early and continue alongside
+design and technical development.
+
+Synthetic data may support development
+but must not be presented as verified
+operational transport information.
+
+## 21.20 Security and Privacy Preparation
+
+Before implementation, establish:
+
+- Authentication requirements.
+- Authorization boundaries.
+- Administrative access requirements.
+- Personal data inventory.
+- Location data handling.
+- Data retention requirements.
+- Account deletion requirements.
+- Secret management standards.
+- Audit requirements.
+- Applicable Kenyan data protection
+  obligations.
+
+Security and privacy decisions must
+be reflected in relevant specifications.
+
+## 21.21 Project Capacity and Cost Planning
+
+Estimate development capacity based on:
+
+- Available contributors.
+- Available development hours.
+- Relevant technical experience.
+- Research requirements.
+- Transport data collection effort.
+- Testing requirements.
+- Operational responsibilities.
+
+Evaluate anticipated costs for:
+
+- Mapping and location services.
+- Backend hosting.
+- Database hosting.
+- Storage and backups.
+- Monitoring.
+- Domain registration.
+- Application distribution.
+- Field research.
+
+Delivery dates must be established
+using realistic capacity and cost
+information.
+
+## 21.22 Development Backlog Preparation
+
+Organize implementation work into:
+
+- Epics.
+- Features.
+- User stories where appropriate.
+- Technical tasks.
+- Research tasks.
+- Testing tasks.
+- Defect resolution tasks.
+
+Each implementation task should include:
+
+- Clear objective.
+- Relevant requirement references.
+- Dependencies.
+- Expected deliverables.
+- Acceptance criteria.
+- Priority.
+- Estimated effort when available.
+
+Use the existing project management
+workflow rather than introducing
+unnecessary documentation files.
+
+## 21.23 Definition of Ready
+
+A task is ready for implementation when:
+
+- Its purpose is understood.
+- Its scope is sufficiently defined.
+- Relevant requirements are reconciled.
+- Critical dependencies are resolved.
+- Required designs or contracts exist.
+- Acceptance criteria are testable.
+- Outstanding risks are understood.
+
+Exploratory research tasks may use
+a separate investigation objective.
+
+## 21.24 Definition of Done
+
+An implementation task is complete when:
+
+- Required functionality is implemented.
+- Relevant automated tests pass.
+- Applicable acceptance criteria are met.
+- Security requirements are satisfied.
+- Accessibility requirements are satisfied.
+- Relevant documentation is updated.
+- Code review is completed where applicable.
+- Critical defects are resolved.
+
+Feature completion must not be
+confused with production release approval.
+
+## 21.25 Phase P0 Deliverables
+
+| ID | Deliverable |
+|---|---|
+| P0-DEL-01 | Consolidated project specifications |
+| P0-DEL-02 | Cross-document reconciliation results |
+| P0-DEL-03 | Approved MVP scope |
+| P0-DEL-04 | Technical decision register |
+| P0-DEL-05 | Initial pilot coverage definition |
+| P0-DEL-06 | Transport data collection strategy |
+| P0-DEL-07 | Security and privacy baseline |
+| P0-DEL-08 | Development capacity and cost assessment |
+| P0-DEL-09 | Prioritized implementation backlog |
+| P0-DEL-10 | Approved implementation baseline |
+
+## 21.26 Phase P0 Completion Criteria
+
+ROAD-P0-AC-01:
+All seven project specifications have been reviewed.
+
+ROAD-P0-AC-02:
+Unnecessary specification repetition has been consolidated.
+
+ROAD-P0-AC-03:
+Critical cross-document conflicts have been resolved.
+
+ROAD-P0-AC-04:
+MVP scope and exclusions have been approved.
+
+ROAD-P0-AC-05:
+Critical technical decisions have been documented.
+
+ROAD-P0-AC-06:
+Initial pilot coverage has been defined.
+
+ROAD-P0-AC-07:
+Transport data collection requirements have been established.
+
+ROAD-P0-AC-08:
+Security and privacy requirements have been reconciled.
+
+ROAD-P0-AC-09:
+Development capacity has been assessed.
+
+ROAD-P0-AC-10:
+Expected operational costs have been evaluated.
+
+ROAD-P0-AC-11:
+Implementation tasks have been prioritized.
+
+ROAD-P0-AC-12:
+Critical implementation dependencies have been identified.
+
+ROAD-P0-AC-13:
+Applicable acceptance criteria are traceable.
+
+ROAD-P0-AC-14:
+Remaining non-critical risks have been documented.
+
+ROAD-P0-AC-15:
+The implementation baseline has received explicit approval.
+
+
+## 21.27 Phase P1: Research and Design
+
+Objective:
+
+Produce validated and implementation-ready
+passenger and administrative designs.
+
+Entry requirements:
+
+- Approved product scope.
+- Reconciled relevant requirements.
+- Defined research objectives.
+- Identified target user groups.
+- Documented design dependencies.
+
+Exploratory research may begin
+during Phase P0.
+
+Dependent design approval requires
+resolution of relevant specification
+conflicts.
+
+## 21.28 User and Transport Research
+
+Research activities include:
+
+- Passenger interviews.
+- Transport journey observation.
+- Stage discovery research.
+- Route and transfer analysis.
+- Fare information research.
+- Accessibility research.
+- Connectivity assessment.
+- Existing product analysis.
+- Contributor and administrator research.
+
+Research must respect participant
+consent, privacy and safety.
+
+Research findings must remain
+distinguishable from assumptions.
+
+## 21.29 Information Architecture and User Flows
+
+Review and validate:
+
+- Passenger navigation structure.
+- Guest and registered experiences.
+- Location and destination discovery.
+- Route planning workflows.
+- Active journey workflows.
+- Journey recovery workflows.
+- Administrative navigation.
+- Contributor submission workflows.
+
+The existing user flow specification
+remains the primary workflow reference.
+
+Changes must undergo appropriate
+cross-document reconciliation.
+
+## 21.30 Visual Identity Development
+
+The approved visual direction includes:
+
+- Primary colour: #312E81.
+- Secondary colour: #FB923C.
+- Heading typography: Plus Jakarta Sans.
+- Interface typography: Inter.
+
+Remaining visual identity tasks include:
+
+- Logo exploration and approval.
+- Application icon design.
+- Supporting brand assets.
+- Semantic colour validation.
+- Iconography validation.
+
+Final visual assets require approval
+before dependent implementation.
+
+## 21.31 Figma Design System
+
+Establish the MatLink design system
+using the approved design foundations.
+
+Implementation activities include:
+
+- Colour variables.
+- Typography styles.
+- Spacing tokens.
+- Component geometry.
+- Responsive layout foundations.
+- Reusable components.
+- Component variants.
+- Interaction states.
+- Accessibility annotations.
+
+Passenger and administrative designs
+should share appropriate foundations.
+
+The design system must remain aligned
+with Flutter and web implementation
+requirements.
+
+## 21.32 Wireframing and Interface Design
+
+Design activities include:
+
+1. Develop low-fidelity wireframes.
+2. Review information hierarchy.
+3. Validate primary user interactions.
+4. Resolve identified workflow issues.
+5. Apply approved visual foundations.
+6. Develop high-fidelity interfaces.
+7. Specify responsive behaviour.
+8. Design relevant exceptional states.
+
+Screen and component inventories
+are defined in ui-ux-design.docs.
+
+Functional interfaces do not necessarily
+require separate application pages.
+
+## 21.33 Interactive Prototyping
+
+Develop interactive prototypes for:
+
+- Guest journey planning.
+- Registered passenger workflows.
+- Direct and multi-matatu journeys.
+- Walking-only journeys.
+- Boarding and alighting guidance.
+- Journey recovery.
+- Offline and permission-denied states.
+- Transport data administration.
+- Contributor submission review.
+- Verification and publication.
+- Routing graph management.
+
+Prototype functionality must not
+be confused with implemented
+backend functionality.
+
+## 21.34 Usability and Accessibility Validation
+
+Conduct representative usability
+and accessibility testing.
+
+Evaluate:
+
+- Independent task completion.
+- Route information comprehension.
+- Boarding and transfer identification.
+- Fare uncertainty comprehension.
+- Journey recovery.
+- Navigation consistency.
+- Screen reader accessibility.
+- Text scaling and contrast.
+- Administrative workflow efficiency.
+
+Use the test scenarios and preliminary
+targets in ui-ux-design.docs.
+
+Critical design defects must be
+resolved before dependent handoff.
+
+## 21.35 Design Handoff
+
+Approved design handoff must include:
+
+- Relevant screen identifiers.
+- Reusable component references.
+- Approved design tokens.
+- Layout and responsive specifications.
+- Interaction requirements.
+- Interface states.
+- Accessibility requirements.
+- API dependencies.
+- Exportable assets.
+- Acceptance criteria.
+
+Unresolved decisions must be
+explicitly documented.
+
+Handoff may occur incrementally
+for independently approved features.
+
+## 21.36 Phase P1 Deliverables
+
+| ID | Deliverable |
+|---|---|
+| P1-DEL-01 | User and transport research findings |
+| P1-DEL-02 | Validated information architecture |
+| P1-DEL-03 | Reviewed user flows |
+| P1-DEL-04 | Approved visual identity assets |
+| P1-DEL-05 | Figma design system |
+| P1-DEL-06 | Passenger wireframes and designs |
+| P1-DEL-07 | Administrative and contributor designs |
+| P1-DEL-08 | Interactive prototypes |
+| P1-DEL-09 | Usability and accessibility findings |
+| P1-DEL-10 | Approved developer handoff |
+
+## 21.37 Phase P1 Completion Criteria
+
+ROAD-P1-AC-01:
+Representative user research has been conducted.
+
+ROAD-P1-AC-02:
+Research findings and assumptions are distinguishable.
+
+ROAD-P1-AC-03:
+Information architecture has been validated.
+
+ROAD-P1-AC-04:
+Essential user flows have been reviewed.
+
+ROAD-P1-AC-05:
+Required visual identity assets have been approved.
+
+ROAD-P1-AC-06:
+The reusable design system has been established.
+
+ROAD-P1-AC-07:
+Essential passenger interfaces have been designed.
+
+ROAD-P1-AC-08:
+Essential administrative interfaces have been designed.
+
+ROAD-P1-AC-09:
+Relevant exceptional states have been designed.
+
+ROAD-P1-AC-10:
+Interactive prototypes cover essential MVP workflows.
+
+ROAD-P1-AC-11:
+Representative usability testing has been conducted.
+
+ROAD-P1-AC-12:
+Design-level accessibility validation has been conducted.
+
+ROAD-P1-AC-13:
+Critical design defects have been resolved.
+
+ROAD-P1-AC-14:
+Designs align with supported technical contracts.
+
+ROAD-P1-AC-15:
+Required developer handoff has been approved.
+
+
+## 21.38 Phase P2: Technical Foundations
+
+Objective:
+
+Establish a reproducible, secure and
+testable development environment.
+
+Entry requirements:
+
+- Approved implementation baseline.
+- Reconciled technical specifications.
+- Confirmed core technology stack.
+- Resolved critical infrastructure decisions.
+
+Technical experiments may begin earlier
+where necessary to evaluate decisions.
+
+## 21.39 Technology Stack Validation
+
+Confirm compatible versions of:
+
+- Go.
+- Flutter and Dart.
+- PostgreSQL.
+- PostGIS.
+- Docker and Docker Compose.
+- Database migration tooling.
+- Database access libraries.
+- Administrative frontend tooling.
+- Automated testing tools.
+
+Use supported stable versions.
+
+Record version requirements and
+compatibility constraints before
+dependent implementation.
+
+Avoid unnecessary dependencies.
+
+## 21.40 Repository Structure
+
+The proposed repository structure
+includes:
+
+- backend/ for Go services.
+- mobile/ for the Flutter application.
+- admin/ for the administrative interface.
+- database/ for migrations and seed data.
+- docs/ for existing specifications.
+- .github/workflows/ for automation.
+
+The existing repository structure
+must be inspected before modification.
+
+Directories and configuration files
+should be introduced when required.
+
+Unnecessary documentation files
+must not be created.
+
+## 21.41 Version Control Strategy
+
+Establish a Git workflow supporting:
+
+- A stable main branch.
+- Focused development branches.
+- Meaningful commit messages.
+- Small and reviewable changes.
+- Pull request validation where applicable.
+- Automated quality checks.
+- Release tags.
+
+Secrets and generated build artifacts
+must not enter version control.
+
+Line-ending behaviour should be
+consistent across development environments.
+
+Avoid unnecessary branching complexity.
+
+## 21.42 Development Environment Setup
+
+Configure the required development tools.
+
+Development setup should support:
+
+- Go compilation and testing.
+- Flutter development.
+- Android development tooling.
+- iOS development tooling where available.
+- PostgreSQL and PostGIS.
+- Docker and Docker Compose.
+- Git.
+- API testing tools.
+
+The environment must support repeatable
+installation and execution.
+
+iOS builds and signing require
+appropriate Apple development tooling.
+
+Platform-specific limitations must
+be documented and addressed.
+
+## 21.43 Environment Separation
+
+Establish the following environments:
+
+| Environment | Purpose |
+|---|---|
+| Development | Local implementation |
+| Test | Isolated automated testing |
+| Staging | Production-like validation |
+| Production | Operational service |
+
+Each environment must use appropriate:
+
+- Configuration.
+- Database instances.
+- Authentication secrets.
+- External service credentials.
+- Logging settings.
+- Access controls.
+
+Production personal data must not
+be copied into development environments
+without an approved lawful process.
+
+## 21.44 Go Backend Foundation
+
+Initialize the Go backend according
+to the approved architecture.
+
+Foundation activities include:
+
+- Go module initialization.
+- Application entry point.
+- Configuration management.
+- Dependency initialization.
+- HTTP server configuration.
+- Request routing.
+- Middleware foundations.
+- Structured error handling.
+- Graceful shutdown.
+- Health endpoints.
+
+The backend must follow the approved
+modular monolith architecture.
+
+Business logic should remain separate
+from HTTP and database concerns.
+
+## 21.45 Database Foundation
+
+Establish PostgreSQL and PostGIS.
+
+Database foundation activities include:
+
+- Database instance configuration.
+- Required extension initialization.
+- Database connection management.
+- Connection pool configuration.
+- Database role configuration.
+- Migration tooling.
+- Isolated test databases.
+- Synthetic development seed data.
+
+Schema implementation must follow
+the reconciled database specification.
+
+Database migrations must be versioned
+and reproducible.
+
+Application database access must
+follow least-privilege principles.
+
+## 21.46 Containerization
+
+Use Docker to establish consistent
+development and deployment environments.
+
+The proposed local environment includes:
+
+- Go backend service.
+- PostgreSQL and PostGIS service.
+- Persistent database storage.
+- Environment-based configuration.
+- Appropriate service networking.
+- Service health checks.
+
+Docker Compose should support local
+multi-service development.
+
+Production deployment configuration
+must be evaluated separately.
+
+Flutter development does not require
+containerization of the mobile emulator.
+
+## 21.47 Configuration and Secret Management
+
+Configuration must remain separate
+from application business logic.
+
+Sensitive configuration includes:
+
+- Database credentials.
+- Authentication signing secrets.
+- Mapping service credentials.
+- External API credentials.
+- Deployment credentials.
+
+Example configuration files must
+contain placeholders rather than
+actual secrets.
+
+Production secrets must use approved
+secure secret management mechanisms.
+
+Client-side credentials must be
+appropriately restricted.
+
+## 21.48 API Contract Foundation
+
+Establish the API contract workflow.
+
+Foundation activities include:
+
+- API versioning conventions.
+- OpenAPI 3.1 contract preparation.
+- Request and response conventions.
+- Standard error structures.
+- Authentication conventions.
+- Validation rules.
+- Pagination conventions.
+- Idempotency conventions.
+
+The machine-readable API contract
+must align with the reconciled
+api-specification.docs.
+
+Contract validation should become
+part of automated quality checks.
+
+## 21.49 Flutter Application Foundation
+
+Initialize the Flutter application.
+
+Foundation activities include:
+
+- Feature-oriented project structure.
+- Application configuration.
+- Navigation foundations.
+- State management foundations.
+- API client abstraction.
+- Repository abstractions.
+- Secure storage abstraction.
+- Local storage foundations.
+- Error handling.
+- Testing configuration.
+
+The approved state management approach
+must be confirmed before extensive
+feature implementation.
+
+Design tokens must align with the
+approved UI/UX design system.
+
+## 21.50 Administrative Application Foundation
+
+Establish the administrative web
+application after framework approval.
+
+Foundation activities include:
+
+- Application initialization.
+- Routing.
+- Authentication integration foundation.
+- Role-aware navigation.
+- Shared design tokens.
+- Reusable layout foundations.
+- API client abstraction.
+- Form validation foundations.
+- Accessibility foundations.
+- Testing configuration.
+
+The administrative application must
+use backend authorization.
+
+Client-side role checks must not
+replace server-side enforcement.
+
+## 21.51 External Service Integration Foundation
+
+Evaluate required external services.
+
+Relevant services include:
+
+- Map rendering.
+- Geocoding.
+- Walking route geometry.
+- Hosting.
+- Monitoring.
+
+Evaluation must consider:
+
+- Geographic coverage.
+- Data accuracy.
+- Licensing.
+- Usage restrictions.
+- Pricing.
+- Privacy implications.
+- Availability.
+- Provider failure behaviour.
+
+Provider-specific dependencies should
+remain isolated where practical.
+
+## 21.52 Continuous Integration
+
+Establish automated quality checks
+using the approved CI platform.
+
+Backend checks should include:
+
+- Go formatting validation.
+- Static analysis.
+- Unit testing.
+- Integration testing.
+- Build verification.
+- Dependency vulnerability checks.
+
+Flutter checks should include:
+
+- Dart formatting validation.
+- Static analysis.
+- Unit and widget testing.
+- Supported build verification.
+
+Administrative checks should include
+appropriate linting, testing and builds.
+
+Database and API contract checks
+must be included where applicable.
+
+## 21.53 Testing Infrastructure
+
+Prepare reproducible testing environments.
+
+Testing foundations should support:
+
+- Backend unit tests.
+- HTTP handler tests.
+- Database integration tests.
+- Migration tests.
+- API contract tests.
+- Flutter unit tests.
+- Flutter widget tests.
+- Administrative interface tests.
+- Synthetic transport datasets.
+
+Tests must remain isolated from
+production services and data.
+
+External service dependencies should
+support controlled test substitutes.
+
+## 21.54 Observability Foundation
+
+Establish basic operational visibility.
+
+Foundation requirements include:
+
+- Structured application logging.
+- Request identifiers.
+- Error reporting.
+- Health checks.
+- Readiness checks.
+- Basic service metrics.
+- Database connection monitoring.
+
+Sensitive information must not
+appear in ordinary application logs.
+
+Production monitoring requirements
+will be finalized before deployment.
+
+## 21.55 Phase P2 Implementation Sequence
+
+| Order | Activity | Dependency |
+|---|---|---|
+| 1 | Confirm technology versions | Technical decisions |
+| 2 | Prepare repository and tooling | Approved stack |
+| 3 | Configure local database | PostgreSQL and PostGIS |
+| 4 | Initialize Go backend | Go tooling |
+| 5 | Configure migrations | Reconciled database design |
+| 6 | Establish local containers | Backend and database foundations |
+| 7 | Establish API contract workflow | Reconciled API specification |
+| 8 | Initialize Flutter application | Flutter tooling |
+| 9 | Initialize administrative application | Framework approval |
+| 10 | Configure automated quality checks | Relevant application foundations |
+| 11 | Validate development environment | Foundation integration |
+
+Independent activities may proceed
+in parallel when appropriate.
+
+## 21.56 Phase P2 Deliverables
+
+| ID | Deliverable |
+|---|---|
+| P2-DEL-01 | Confirmed technology versions |
+| P2-DEL-02 | Organized repository structure |
+| P2-DEL-03 | Reproducible development environment |
+| P2-DEL-04 | Go backend foundation |
+| P2-DEL-05 | PostgreSQL and PostGIS foundation |
+| P2-DEL-06 | Database migration workflow |
+| P2-DEL-07 | Local container environment |
+| P2-DEL-08 | API contract workflow |
+| P2-DEL-09 | Flutter application foundation |
+| P2-DEL-10 | Administrative application foundation |
+| P2-DEL-11 | Automated quality checks |
+| P2-DEL-12 | Testing and observability foundations |
+
+## 21.57 Phase P2 Completion Criteria
+
+ROAD-P2-AC-01:
+Core technology versions are confirmed.
+
+ROAD-P2-AC-02:
+The repository structure supports maintainable development.
+
+ROAD-P2-AC-03:
+Development environments can be reproduced.
+
+ROAD-P2-AC-04:
+Environment configuration remains appropriately separated.
+
+ROAD-P2-AC-05:
+The Go backend builds and starts successfully.
+
+ROAD-P2-AC-06:
+PostgreSQL and PostGIS operate successfully.
+
+ROAD-P2-AC-07:
+Database migrations execute reproducibly.
+
+ROAD-P2-AC-08:
+Local containerized services operate successfully.
+
+ROAD-P2-AC-09:
+Sensitive configuration remains outside version control.
+
+ROAD-P2-AC-10:
+The API contract workflow is established.
+
+ROAD-P2-AC-11:
+The Flutter application builds on the supported development platform.
+
+ROAD-P2-AC-12:
+The administrative application foundation is established.
+
+ROAD-P2-AC-13:
+External service dependencies have been evaluated.
+
+ROAD-P2-AC-14:
+Automated quality checks execute successfully.
+
+ROAD-P2-AC-15:
+Testing environments remain isolated from production.
+
+ROAD-P2-AC-16:
+Basic logging and health checks operate successfully.
+
+ROAD-P2-AC-17:
+Critical technical foundation defects have been resolved.
+
+ROAD-P2-AC-18:
+Technical foundations are approved for dependent development.
+
+
+## 21.58 Phase P3: Backend and Transport Data
+
+Objective:
+
+Implement secure, reliable and testable
+backend capabilities supporting the MVP.
+
+Entry requirements:
+
+- Approved technical foundations.
+- Reconciled database specification.
+- Reconciled API specification.
+- Approved business rules.
+- Representative transport test datasets.
+
+Backend development must follow
+dependency-driven implementation.
+
+## 21.59 Database Schema Implementation
+
+Implement the approved database schema.
+
+Activities include:
+
+- Versioned SQL migrations.
+- Entity relationships.
+- Geographic data types.
+- Integrity constraints.
+- Unique and composite constraints.
+- Spatial and conventional indexes.
+- Transaction boundaries.
+- Historical data preservation.
+- Synthetic seed datasets.
+
+Validate migrations against isolated
+development and test databases.
+
+Resolve outstanding schema decisions
+before dependent implementation.
+
+## 21.60 Authentication and Authorization
+
+Implement:
+
+- Passenger registration.
+- Login and logout.
+- Password hashing.
+- Access token validation.
+- Refresh token rotation.
+- Session revocation.
+- Profile management.
+- Password management.
+- Role-based authorization.
+- Resource ownership enforcement.
+- Administrative access protection.
+
+Guest journey planning must remain
+available without mandatory registration.
+
+Administrative MFA requirements
+must follow the approved security baseline.
+
+## 21.61 Transport Data Management
+
+Implement backend capabilities for:
+
+- Towns and coverage areas.
+- Places and landmarks.
+- Matatu stages.
+- Directional route variants.
+- Ordered route-stage occurrences.
+- Fare ranges.
+- Transport data sources.
+
+Transport records must support
+appropriate validation, verification,
+publication and operational statuses.
+
+Unverified or operationally restricted
+records must not enter passenger
+recommendations contrary to business rules.
+
+## 21.62 Contributor Submission Management
+
+Implement contributor workflows for:
+
+- Creating proposed transport changes.
+- Reviewing owned submissions.
+- Editing eligible submissions.
+- Cancelling eligible submissions.
+- Recording evidence references.
+- Tracking submission status.
+
+Administrative review must remain
+separate from contributor permissions.
+
+Submission changes must preserve
+appropriate baseline information.
+
+## 21.63 Administrative Review and Publication
+
+Implement:
+
+- Submission review.
+- Change comparison.
+- Approval and rejection.
+- Approved change application.
+- Transport record verification.
+- Publication controls.
+- Operational restrictions.
+- Resource version validation.
+- Administrative audit logging.
+
+Approval, application, verification
+and publication must remain distinct
+where required by the specifications.
+
+Administrative changes must preserve
+transactional integrity.
+
+## 21.64 Geographic and Coverage Services
+
+Implement:
+
+- Geographic coordinate validation.
+- Supported coverage discovery.
+- Destination search.
+- Nearby place discovery.
+- Nearby stage discovery.
+- Geographic distance calculations.
+- Place and stage detail retrieval.
+
+Use PostGIS for appropriate
+geographic queries.
+
+Straight-line distance must remain
+distinguishable from walking distance.
+
+Unsupported coverage must remain
+distinguishable from service failure.
+
+## 21.65 External Location Service Integration
+
+Integrate approved external providers
+for supported capabilities.
+
+Implementation must address:
+
+- Geocoding.
+- Map-related data requirements.
+- Walking route geometry.
+- Provider timeouts.
+- Provider error handling.
+- Request limits.
+- Credential protection.
+- Data licensing requirements.
+
+Provider-specific logic should remain
+isolated from core business rules.
+
+Provider failures must not generate
+fabricated geographic information.
+
+## 21.66 Transport Graph Construction
+
+Implement the directed transport graph.
+
+The graph must represent:
+
+- Physical transport stages.
+- Route-specific stage occurrences.
+- Boarding connections.
+- Riding connections.
+- Alighting connections.
+- Eligible walking connections.
+- Directional route restrictions.
+
+Graph construction must use eligible
+transport data according to approved
+publication and operational rules.
+
+Repeated physical stages must remain
+distinguishable by route occurrence.
+
+## 21.67 Graph Versioning and Activation
+
+Implement:
+
+- Graph snapshot construction.
+- Dataset identification.
+- Graph validation.
+- Graph version management.
+- Controlled activation.
+- Previous version preservation.
+- Failed build handling.
+- Operational restriction enforcement.
+
+Only one graph version should be
+active per supported town.
+
+Graph activation must be atomic.
+
+Historical journeys must retain
+required graph and route information.
+
+## 21.68 Route Planning Engine
+
+Implement the approved routing algorithm.
+
+The engine must support:
+
+- Direct matatu journeys.
+- Multi-matatu journeys.
+- Eligible walking-only journeys.
+- Transfer identification.
+- Walking connection evaluation.
+- Boarding and alighting eligibility.
+- Directional route validation.
+- Bounded route search.
+- Journey preference constraints.
+
+Dijkstra's algorithm is the proposed
+initial routing approach using
+non-negative edge weights.
+
+Final algorithm parameters require
+technical validation.
+
+## 21.69 Journey Ranking and Alternatives
+
+Implement candidate journey evaluation.
+
+Ranking should consider:
+
+- Estimated journey duration.
+- Walking distance.
+- Number of transfers.
+- Fare information.
+- Accessibility preferences.
+- Transport data limitations.
+
+Support the approved journey
+preference categories.
+
+Strict constraints must not be
+silently relaxed.
+
+Unknown fare information must not
+be treated as zero cost.
+
+## 21.70 Fare Estimation Service
+
+Implement:
+
+- Directional fare lookup.
+- Boarding and alighting occurrence validation.
+- Fare validity evaluation.
+- Minimum and maximum fare amounts.
+- Multi-leg fare aggregation.
+- Partial fare information.
+- Unavailable fare information.
+
+Fare estimates must communicate
+applicable uncertainty.
+
+Walking legs must not introduce
+matatu fare charges.
+
+Incomplete fare information must
+not be presented as a complete total.
+
+## 21.71 Route Planning API
+
+Expose the approved route planning
+and alternative journey operations.
+
+API implementation must support:
+
+- Validated origin and destination.
+- Journey preferences.
+- Coverage evaluation.
+- Ranked journey options.
+- Ordered journey legs.
+- Fare information.
+- Duration and distance estimates.
+- Relevant warnings.
+- Graph version information.
+- Recommendation expiry.
+- Defined planning outcomes.
+
+Successful searches with no eligible
+routes must remain distinguishable
+from technical failures.
+
+## 21.72 Journey Lifecycle Management
+
+Implement registered passenger
+journey persistence.
+
+Support:
+
+- Journey creation.
+- Journey start.
+- Active journey retrieval.
+- Leg progression.
+- Journey completion.
+- Journey cancellation.
+- Planned journey retrieval.
+- Journey history.
+
+State transitions must follow
+the approved journey lifecycle.
+
+Guest journey management remains
+device-local by default.
+
+## 21.73 Journey Progress and Recalculation
+
+Implement:
+
+- Validated progress events.
+- Journey revision management.
+- Idempotent state mutations.
+- Recalculation previews.
+- Alternative journey evaluation.
+- Confirmed recalculation application.
+- Completed leg preservation.
+- Superseded leg handling.
+- Relevant historical snapshots.
+
+Recalculation must not silently
+replace confirmed passenger progress.
+
+The backend must not depend on
+continuous passenger GPS uploads.
+
+## 21.74 Offline Synchronization Support
+
+Support synchronization of eligible
+registered passenger journey events.
+
+Implementation must address:
+
+- Stable operation identifiers.
+- Duplicate operation handling.
+- Event ordering.
+- Journey revision validation.
+- Authoritative state retrieval.
+- Conflict responses.
+- Safe retry behaviour.
+- Resource ownership.
+
+Offline navigation remains primarily
+a passenger application responsibility.
+
+Full offline route planning is
+outside the initial release scope.
+
+## 21.75 Saved Places and Passenger Services
+
+Implement registered passenger
+services for:
+
+- Saved place creation.
+- Saved place retrieval.
+- Saved place updates.
+- Saved place deletion.
+- Saved reference availability.
+- Journey history retrieval.
+- Eligible journey history deletion.
+- Account management.
+
+Guest saved places remain local
+unless an approved migration
+workflow is introduced.
+
+Resource ownership must be enforced.
+
+## 21.76 Privacy and Account Lifecycle
+
+Implement approved capabilities for:
+
+- Personal data access controls.
+- Account deletion requests.
+- Applicable session revocation.
+- Data retention enforcement.
+- Eligible personal data deletion.
+- Historical data anonymization
+  where appropriate and approved.
+
+Personal data handling must follow
+the approved privacy baseline and
+applicable legal requirements.
+
+Retention periods must not be
+invented during implementation.
+
+## 21.77 Backend Reliability and Security
+
+Implement cross-cutting controls for:
+
+- Request validation.
+- Standard error responses.
+- Rate limiting.
+- Authorization.
+- Idempotency.
+- Concurrency management.
+- Transactional integrity.
+- External service timeouts.
+- Structured logging.
+- Sensitive data protection.
+- Health and readiness checks.
+- Background operation monitoring.
+
+Controls must follow the reconciled
+architecture and API specifications.
+
+## 21.78 Backend Implementation Sequence
+
+| Order | Module | Primary Dependency |
+|---|---|---|
+| 1 | Database schema | Approved database design |
+| 2 | Authentication | User and session entities |
+| 3 | Transport data management | Database and authorization |
+| 4 | Contributor submissions | Transport data and roles |
+| 5 | Administrative publication | Submission and audit services |
+| 6 | Geographic services | Geographic data and providers |
+| 7 | Transport graph | Eligible published transport data |
+| 8 | Route planning | Validated graph and geographic services |
+| 9 | Fare estimation and ranking | Directional routes and fare records |
+| 10 | Route planning API | Routing and fare services |
+| 11 | Journey management | Validated route recommendations |
+| 12 | Recalculation and synchronization | Journey lifecycle |
+| 13 | Saved places and privacy services | Accounts and ownership |
+| 14 | Integrated backend validation | Relevant backend modules |
+
+Security, testing and observability
+must continue throughout development.
+
+Independent modules may be developed
+in parallel where dependencies permit.
+
+## 21.79 Backend Testing Requirements
+
+Backend testing must include:
+
+- Domain and service unit tests.
+- HTTP handler tests.
+- Database integration tests.
+- Migration tests.
+- Authentication and authorization tests.
+- Transport data integrity tests.
+- Graph construction tests.
+- Routing algorithm tests.
+- Fare calculation tests.
+- Journey lifecycle tests.
+- Concurrency and idempotency tests.
+- API contract tests.
+- External provider failure tests.
+- Performance and security tests.
+
+Use the acceptance criteria defined
+in the responsible specifications.
+
+Critical backend functionality must
+be independently testable before
+frontend integration.
+
+## 21.80 Phase P3 Deliverables
+
+| ID | Deliverable |
+|---|---|
+| P3-DEL-01 | Implemented database schema |
+| P3-DEL-02 | Authentication and authorization services |
+| P3-DEL-03 | Transport data management services |
+| P3-DEL-04 | Contributor submission services |
+| P3-DEL-05 | Administrative publication and audit services |
+| P3-DEL-06 | Geographic and coverage services |
+| P3-DEL-07 | External location service integrations |
+| P3-DEL-08 | Versioned transport graph |
+| P3-DEL-09 | Route planning and ranking engine |
+| P3-DEL-10 | Fare estimation service |
+| P3-DEL-11 | Journey lifecycle and recovery services |
+| P3-DEL-12 | Synchronization and passenger services |
+| P3-DEL-13 | Privacy and account lifecycle services |
+| P3-DEL-14 | Validated backend API and automated tests |
+
+## 21.81 Phase P3 Completion Criteria
+
+ROAD-P3-AC-01:
+Database migrations and integrity constraints operate successfully.
+
+ROAD-P3-AC-02:
+Authentication and session management satisfy approved requirements.
+
+ROAD-P3-AC-03:
+Authorization and resource ownership are enforced.
+
+ROAD-P3-AC-04:
+Guest journey planning does not require registration.
+
+ROAD-P3-AC-05:
+Transport records support approved management workflows.
+
+ROAD-P3-AC-06:
+Contributor submission permissions are enforced.
+
+ROAD-P3-AC-07:
+Administrative review and publication remain appropriately separated.
+
+ROAD-P3-AC-08:
+Administrative changes produce required audit records.
+
+ROAD-P3-AC-09:
+Geographic and coverage services return valid results.
+
+ROAD-P3-AC-10:
+External provider failures are handled appropriately.
+
+ROAD-P3-AC-11:
+Transport graphs represent directional route occurrences.
+
+ROAD-P3-AC-12:
+Graph versions support controlled validation and activation.
+
+ROAD-P3-AC-13:
+Direct matatu journeys are supported.
+
+ROAD-P3-AC-14:
+Multi-matatu journeys are supported.
+
+ROAD-P3-AC-15:
+Eligible walking-only journeys are supported.
+
+ROAD-P3-AC-16:
+Journey ranking respects supported preferences and constraints.
+
+ROAD-P3-AC-17:
+Fare estimates communicate ranges and uncertainty.
+
+ROAD-P3-AC-18:
+Route planning responses satisfy approved API contracts.
+
+ROAD-P3-AC-19:
+Journey lifecycle transitions are validated.
+
+ROAD-P3-AC-20:
+Recalculation preserves confirmed journey progress.
+
+ROAD-P3-AC-21:
+Synchronization supports safe retries and conflict handling.
+
+ROAD-P3-AC-22:
+Saved places enforce resource ownership.
+
+ROAD-P3-AC-23:
+Account lifecycle and privacy requirements are implemented.
+
+ROAD-P3-AC-24:
+Backend security and reliability controls are validated.
+
+ROAD-P3-AC-25:
+Required backend automated tests pass.
+
+ROAD-P3-AC-26:
+Critical backend defects are resolved before dependent release activities.
+
+
+## 21.82 Phase P4: Application Development
+
+Objective:
+
+Implement accessible and reliable
+passenger and administrative interfaces.
+
+Entry requirements:
+
+- Approved technical foundations.
+- Relevant validated designs.
+- Reconciled API contracts.
+- Available backend capabilities.
+- Approved design system foundations.
+
+Frontend development may proceed
+incrementally alongside backend development.
+
+Contract-based test substitutes may
+support development before backend
+operations become available.
+
+## 21.83 Shared Design System Implementation
+
+Implement approved design foundations:
+
+- Deep indigo and orange brand colours.
+- Plus Jakarta Sans heading typography.
+- Inter interface typography.
+- Semantic colour tokens.
+- Spacing and layout tokens.
+- Component geometry.
+- Interaction states.
+- Accessibility requirements.
+
+Maintain consistency between Figma,
+Flutter and administrative interfaces.
+
+Supporting tokens must undergo
+appropriate validation.
+
+## 21.84 Flutter Application Architecture
+
+Implement the approved feature-oriented
+Flutter application architecture.
+
+Establish:
+
+- Presentation components.
+- Application state management.
+- Repository abstractions.
+- API integration.
+- Local storage.
+- Secure storage.
+- Device service abstractions.
+- Error handling.
+
+Business logic should remain separate
+from individual interface widgets.
+
+The final state management approach
+must follow the approved technical decision.
+
+## 21.85 Passenger Navigation
+
+Implement the approved passenger
+navigation structure.
+
+The proposed primary destinations are:
+
+- Home.
+- Explore.
+- Journeys.
+- Saved.
+- Profile.
+
+Active journeys require a dedicated
+navigation experience and accessible
+resume functionality.
+
+Navigation must preserve relevant
+workflow state where appropriate.
+
+## 21.86 Guest Access and Authentication
+
+Implement passenger workflows for:
+
+- First application launch.
+- Guest access.
+- Registration.
+- Sign in.
+- Session restoration.
+- Session expiration.
+- Logout.
+- Account switching.
+
+Guest journey planning must remain
+available without mandatory registration.
+
+Guest information must remain isolated
+from registered passenger information.
+
+Sensitive session credentials must
+use approved secure storage.
+
+## 21.87 Location and Destination Interfaces
+
+Implement:
+
+- Contextual location permissions.
+- GPS location detection.
+- Manual origin selection.
+- Map-based location selection.
+- Destination search.
+- Place suggestions.
+- Coverage information.
+- Location confirmation.
+
+Permission denial must provide
+eligible manual alternatives.
+
+Location accuracy and freshness
+must be communicated appropriately.
+
+## 21.88 Stage and Route Discovery
+
+Implement:
+
+- Nearby stage discovery.
+- Stage list and map views.
+- Stage details.
+- Landmark information.
+- Serving route information.
+- Directional route details.
+- Boarding eligibility.
+- Accessibility information.
+
+Unknown transport information must
+remain distinguishable from verified
+information.
+
+## 21.89 Journey Planning Interfaces
+
+Implement:
+
+- Origin and destination confirmation.
+- Journey preferences.
+- Route planning requests.
+- Ranked journey results.
+- Direct matatu options.
+- Multi-matatu options.
+- Eligible walking-only options.
+- Journey comparison.
+- Alternative journey options.
+- Journey details.
+
+Expired recommendations must undergo
+appropriate validation before use.
+
+Strict passenger preferences must
+not be silently relaxed.
+
+## 21.90 Fare and Journey Information
+
+Journey interfaces must communicate:
+
+- Estimated fare ranges.
+- Partial fare information.
+- Unavailable fare information.
+- Estimated journey duration.
+- Walking distance.
+- Boarding requirements.
+- Transfer requirements.
+- Accessibility limitations.
+- Relevant transport warnings.
+
+Missing estimates must not be
+represented as zero.
+
+Estimated information must remain
+distinguishable from confirmed outcomes.
+
+## 21.91 Map and Geographic Visualization
+
+Integrate the approved mapping provider.
+
+Implement:
+
+- Current location indicators.
+- Origin and destination markers.
+- Stage markers.
+- Walking segments.
+- Matatu route segments.
+- Transfer indicators.
+- Map camera controls.
+- Location accuracy indicators.
+
+Map information must have appropriate
+accessible textual alternatives.
+
+Unavailable geometry must not be
+presented as verified navigation data.
+
+## 21.92 Active Journey Navigation
+
+Implement active journey workflows for:
+
+- Journey start.
+- Walking guidance.
+- Boarding stage arrival.
+- Boarding confirmation.
+- Matatu travel guidance.
+- Alighting alerts.
+- Alighting confirmation.
+- Transfer guidance.
+- Final walking guidance.
+- Journey completion.
+- Journey cancellation.
+
+Passenger boarding and alighting
+must not be confirmed solely through
+GPS proximity.
+
+Location tracking must stop when
+no longer required.
+
+## 21.93 Journey Recovery and Recalculation
+
+Implement recovery interfaces for:
+
+- Missed boarding stages.
+- Missed alighting stages.
+- Incorrect matatu selection.
+- Unavailable transfers.
+- Route restrictions.
+- Suspected journey deviation.
+- Interrupted journeys.
+
+Recovery must support appropriate
+alternative journey previews.
+
+Material journey changes require
+passenger confirmation.
+
+Confirmed journey progress must
+remain preserved where applicable.
+
+## 21.94 Local Storage and Offline Guidance
+
+Implement approved local storage
+for eligible passenger information.
+
+Offline capabilities include:
+
+- Cached active journey instructions.
+- Local guest journeys.
+- Local guest saved places.
+- Relevant passenger preferences.
+- Pending synchronization operations.
+
+Cached information must communicate
+applicable freshness limitations.
+
+Sensitive local information must
+receive appropriate protection.
+
+Full offline route planning remains
+outside the initial release scope.
+
+## 21.95 Synchronization and Conflict Handling
+
+Implement registered passenger
+synchronization using approved
+API contracts.
+
+Support:
+
+- Stable operation identifiers.
+- Ordered pending operations.
+- Safe retries.
+- Journey revision validation.
+- Authoritative state retrieval.
+- Synchronization feedback.
+- Conflict recovery.
+- Account-specific data isolation.
+
+Local success must remain distinguishable
+from server-confirmed success.
+
+Conflicting changes must not silently
+overwrite authoritative journey state.
+
+## 21.96 Local Journey Notifications
+
+Implement supported local notifications
+for relevant journey events.
+
+Notification capabilities include:
+
+- Approaching alighting alerts.
+- Transfer reminders.
+- Relevant journey warnings.
+- Notification preferences.
+- Contextual permission requests.
+- Duplicate alert prevention.
+
+Essential guidance must remain
+available within the application.
+
+Remote push notifications are not
+required for the initial release.
+
+## 21.97 Saved Places and Journey History
+
+Implement:
+
+- Saved place creation.
+- Saved place editing.
+- Saved place removal.
+- Saved destination selection.
+- Saved reference availability.
+- Planned journey retrieval.
+- Registered journey history.
+- Eligible history deletion.
+
+Guest saved places remain local.
+
+Repeating a previous journey must
+use appropriately refreshed route
+recommendations.
+
+## 21.98 Profile and Privacy Interfaces
+
+Implement approved interfaces for:
+
+- Passenger profile management.
+- Password management.
+- Accessibility preferences.
+- Notification preferences.
+- Privacy information.
+- Local data management.
+- Account deletion.
+- Session termination.
+
+Account deletion must communicate
+its consequences and applicable
+processing status.
+
+Sensitive operations must follow
+approved authentication requirements.
+
+## 21.99 Administrative Application Architecture
+
+Implement the approved administrative
+web application architecture.
+
+Establish:
+
+- Responsive layouts.
+- Reusable administrative components.
+- Application routing.
+- State management.
+- API integration.
+- Form validation.
+- Authentication handling.
+- Role-aware navigation.
+- Accessible data tables.
+
+Backend authorization remains the
+authoritative access control mechanism.
+
+## 21.100 Administrative Authentication and Navigation
+
+Implement:
+
+- Administrative sign in.
+- Approved MFA requirements.
+- Session management.
+- Role-aware navigation.
+- Unauthorized access handling.
+- Session expiration recovery.
+- Secure logout.
+
+Contributor and administrator
+capabilities must remain distinct.
+
+Client-side route protection must
+not replace backend authorization.
+
+## 21.101 Administrative Dashboard
+
+Implement approved dashboard capabilities.
+
+The dashboard may include:
+
+- Transport record summaries.
+- Pending verification work.
+- Pending contributor submissions.
+- Graph version information.
+- Operational restrictions.
+- Relevant data quality indicators.
+
+Displayed metrics must correspond
+to available backend capabilities.
+
+Unavailable metrics must not be
+replaced with fabricated values.
+
+## 21.102 Administrative Transport Data Interfaces
+
+Implement management interfaces for:
+
+- Towns and coverage areas.
+- Places and landmarks.
+- Matatu stages.
+- Directional routes.
+- Route-stage sequences.
+- Fare records.
+- Transport data sources.
+
+Administrative forms must support
+validation and appropriate recovery.
+
+Route sequence editing must preserve
+distinct route-stage occurrences.
+
+## 21.103 Contributor Interfaces
+
+Implement contributor workflows for:
+
+- Reviewing owned submissions.
+- Creating proposed changes.
+- Editing eligible submissions.
+- Recording evidence references.
+- Cancelling eligible submissions.
+- Reviewing submission status.
+
+Contributor interfaces must not
+expose unauthorized administrative
+operations.
+
+## 21.104 Administrative Review and Publication
+
+Implement interfaces for:
+
+- Submission review queues.
+- Proposed change comparison.
+- Approval and rejection.
+- Approved change application.
+- Record verification.
+- Publication controls.
+- Operational restrictions.
+- Resource version conflicts.
+
+Approval, application, verification
+and publication must remain
+appropriately distinguishable.
+
+Material changes require appropriate
+confirmation and feedback.
+
+## 21.105 Graph Management and Audit Interfaces
+
+Implement:
+
+- Graph version lists.
+- Graph build requests.
+- Graph validation results.
+- Graph activation controls.
+- Failed build information.
+- Administrative audit records.
+- Audit filtering and inspection.
+
+Graph activation must require
+appropriate confirmation.
+
+Audit records must remain read-only
+through administrative interfaces.
+
+## 21.106 API Integration Standards
+
+Frontend API integration must follow
+the approved service contracts.
+
+Implementation must address:
+
+- Request validation.
+- Authentication headers.
+- Session refresh coordination.
+- Response parsing.
+- Standard error handling.
+- Pagination.
+- Request cancellation where supported.
+- Retry behaviour.
+- Idempotency.
+- Resource version validation.
+
+Frontend interfaces must not invent
+unsupported API fields or operations.
+
+## 21.107 Accessibility and Interface States
+
+Implement relevant interface states:
+
+- Initial.
+- Loading.
+- Success.
+- Empty.
+- Error.
+- Offline.
+- Stale.
+- Pending synchronization.
+- Unauthorized.
+- Permission denied.
+- Conflict.
+- Partial information.
+
+Implement applicable accessibility
+requirements for both applications.
+
+Validate screen reader support,
+text scaling, contrast, touch targets,
+keyboard navigation and responsive layouts.
+
+## 21.108 Frontend Implementation Sequence
+
+| Order | Activity | Primary Dependency |
+|---|---|---|
+| 1 | Shared design foundations | Approved design system |
+| 2 | Application architecture | Technical foundations |
+| 3 | Navigation and authentication | Application architecture |
+| 4 | Location and destination interfaces | Geographic APIs |
+| 5 | Stage and route discovery | Transport data APIs |
+| 6 | Journey planning interfaces | Routing and fare APIs |
+| 7 | Active journey navigation | Journey services |
+| 8 | Recovery and synchronization | Journey revision contracts |
+| 9 | Saved places and account interfaces | Passenger services |
+| 10 | Administrative data management | Administrative APIs |
+| 11 | Contributor and review interfaces | Submission services |
+| 12 | Publication and graph interfaces | Graph and audit services |
+| 13 | Integrated frontend validation | Relevant application features |
+
+Independent frontend workstreams may
+proceed in parallel where appropriate.
+
+## 21.109 Frontend Testing Requirements
+
+Frontend testing must include:
+
+- Unit tests.
+- Flutter widget tests.
+- Navigation tests.
+- API integration tests.
+- Authentication tests.
+- Local storage tests.
+- Offline recovery tests.
+- Synchronization tests.
+- Administrative workflow tests.
+- Responsive layout tests.
+- Accessibility tests.
+- Device compatibility tests.
+- End-to-end workflow tests.
+
+Implemented interfaces must undergo
+design quality assurance.
+
+## 21.110 Phase P4 Deliverables
+
+| ID | Deliverable |
+|---|---|
+| P4-DEL-01 | Implemented shared design foundations |
+| P4-DEL-02 | Flutter passenger application |
+| P4-DEL-03 | Passenger authentication and guest access |
+| P4-DEL-04 | Location and transport discovery interfaces |
+| P4-DEL-05 | Journey planning and comparison interfaces |
+| P4-DEL-06 | Map and active navigation interfaces |
+| P4-DEL-07 | Journey recovery and offline guidance |
+| P4-DEL-08 | Local notifications and synchronization |
+| P4-DEL-09 | Saved places and passenger account interfaces |
+| P4-DEL-10 | Administrative web application |
+| P4-DEL-11 | Administrative transport management interfaces |
+| P4-DEL-12 | Contributor and submission review interfaces |
+| P4-DEL-13 | Publication, graph and audit interfaces |
+| P4-DEL-14 | Integrated frontend applications and tests |
+
+## 21.111 Phase P4 Completion Criteria
+
+ROAD-P4-AC-01:
+Implemented interfaces use approved design foundations.
+
+ROAD-P4-AC-02:
+Passenger navigation supports essential workflows.
+
+ROAD-P4-AC-03:
+Guest journey planning remains available.
+
+ROAD-P4-AC-04:
+Passenger authentication and session handling operate correctly.
+
+ROAD-P4-AC-05:
+GPS and manual location selection are supported.
+
+ROAD-P4-AC-06:
+Destination and stage discovery operate correctly.
+
+ROAD-P4-AC-07:
+Directional route information is presented accurately.
+
+ROAD-P4-AC-08:
+Journey planning supports required journey types.
+
+ROAD-P4-AC-09:
+Journey preferences and constraints are respected.
+
+ROAD-P4-AC-10:
+Fare ranges and uncertainty are communicated correctly.
+
+ROAD-P4-AC-11:
+Maps provide appropriate accessible alternatives.
+
+ROAD-P4-AC-12:
+Active journey guidance supports required journey stages.
+
+ROAD-P4-AC-13:
+Boarding and alighting support explicit confirmation.
+
+ROAD-P4-AC-14:
+Journey recovery preserves confirmed progress.
+
+ROAD-P4-AC-15:
+Cached active journey guidance remains available offline.
+
+ROAD-P4-AC-16:
+Synchronization supports safe retries and conflict recovery.
+
+ROAD-P4-AC-17:
+Local journey notifications respect passenger preferences.
+
+ROAD-P4-AC-18:
+Saved places and history follow account boundaries.
+
+ROAD-P4-AC-19:
+Privacy and account lifecycle interfaces are implemented.
+
+ROAD-P4-AC-20:
+Administrative authentication follows approved security requirements.
+
+ROAD-P4-AC-21:
+Administrative transport management workflows operate correctly.
+
+ROAD-P4-AC-22:
+Contributor permissions remain appropriately restricted.
+
+ROAD-P4-AC-23:
+Administrative review and publication remain distinguishable.
+
+ROAD-P4-AC-24:
+Graph management and audit interfaces operate correctly.
+
+ROAD-P4-AC-25:
+Frontend integration follows approved API contracts.
+
+ROAD-P4-AC-26:
+Relevant exceptional interface states are implemented.
+
+ROAD-P4-AC-27:
+Responsive and accessibility requirements undergo validation.
+
+ROAD-P4-AC-28:
+Required frontend automated tests pass.
+
+ROAD-P4-AC-29:
+Implemented interfaces undergo design quality assurance.
+
+ROAD-P4-AC-30:
+Critical frontend defects are resolved before release.
+
+
+## 21.112 Phase P5: Integration and Quality Assurance
+
+Objective:
+
+Validate MatLink as an integrated,
+secure, accessible and reliable system.
+
+Entry requirements:
+
+- Implemented MVP backend capabilities.
+- Implemented passenger application.
+- Implemented administrative application.
+- Approved API contracts.
+- Available staging environment.
+- Representative transport datasets.
+
+Testing must occur throughout development.
+
+Phase P5 consolidates system-level
+validation and release readiness.
+
+## 21.113 Quality Assurance Strategy
+
+Quality assurance must include:
+
+- Automated unit testing.
+- Automated integration testing.
+- API contract testing.
+- System testing.
+- End-to-end testing.
+- Manual exploratory testing.
+- Security testing.
+- Accessibility testing.
+- Performance testing.
+- Field validation.
+- Regression testing.
+
+Testing priorities must reflect
+business impact and operational risk.
+
+## 21.114 Requirements Traceability
+
+Maintain traceability between:
+
+- Functional requirements.
+- Non-functional requirements.
+- Business rules.
+- Database constraints.
+- API contracts.
+- User flows.
+- Interface requirements.
+- Acceptance criteria.
+- Implementation tasks.
+- Test results.
+
+Every mandatory MVP requirement
+must have appropriate validation evidence.
+
+Duplicate acceptance criteria should
+be consolidated without losing
+required coverage.
+
+## 21.115 Unit Testing
+
+Unit tests must validate:
+
+- Domain business rules.
+- Input validation.
+- Authentication logic.
+- Fare calculations.
+- Graph operations.
+- Routing constraints.
+- Journey state transitions.
+- Application state management.
+- Data transformation.
+- Error handling.
+
+Unit tests should remain deterministic
+and independent of production services.
+
+Coverage targets require approval
+and must not replace meaningful
+behavioural testing.
+
+## 21.116 Database Integration Testing
+
+Validate:
+
+- Database migrations.
+- Entity relationships.
+- Integrity constraints.
+- Geographic queries.
+- Fare validity periods.
+- Transaction boundaries.
+- Concurrent operations.
+- Graph version activation.
+- Historical record preservation.
+- Resource ownership.
+- Administrative audit records.
+
+Use isolated PostgreSQL and
+PostGIS test environments.
+
+## 21.117 API Contract Testing
+
+Validate implemented APIs against
+the approved OpenAPI contract.
+
+Testing must cover:
+
+- Request schemas.
+- Response schemas.
+- Authentication requirements.
+- Authorization requirements.
+- Validation errors.
+- Pagination.
+- Business outcomes.
+- HTTP status codes.
+- Idempotency.
+- Resource version conflicts.
+
+Contract discrepancies must be
+resolved before dependent release.
+
+## 21.118 Routing Engine Validation
+
+Use deterministic transport datasets
+with known expected outcomes.
+
+Validate:
+
+- Direct matatu journeys.
+- Multi-matatu journeys.
+- Walking-only journeys.
+- Directional route restrictions.
+- Repeated physical stages.
+- Boarding and alighting eligibility.
+- Transfer constraints.
+- Walking distance constraints.
+- Accessibility preferences.
+- Unavailable routes.
+- Restricted transport records.
+- Graph version changes.
+
+Routing results must not violate
+approved passenger constraints.
+
+## 21.119 Fare Estimation Validation
+
+Validate:
+
+- Directional fare records.
+- Minimum and maximum amounts.
+- Fare validity periods.
+- Multi-leg fare aggregation.
+- Partial fare availability.
+- Unavailable fare information.
+- Walking-only fare behaviour.
+- Historical fare preservation.
+
+Unknown fares must never be
+interpreted as zero-cost matatu travel.
+
+Estimated fares must remain
+distinguishable from guaranteed prices.
+
+## 21.120 Passenger End-to-End Testing
+
+Validate complete passenger workflows:
+
+- First launch and guest access.
+- Registration and authentication.
+- GPS and manual location selection.
+- Destination search.
+- Nearby stage discovery.
+- Direct journey planning.
+- Multi-matatu journey planning.
+- Walking-only journey planning.
+- Journey comparison.
+- Active journey navigation.
+- Boarding and alighting confirmation.
+- Transfer guidance.
+- Journey recovery.
+- Journey completion and cancellation.
+- Saved places.
+- Journey history.
+- Account and privacy management.
+
+Use the scenarios defined in
+user-flows.docs and ui-ux-design.docs.
+
+## 21.121 Administrative End-to-End Testing
+
+Validate complete administrative workflows:
+
+- Secure administrative authentication.
+- Transport data creation and editing.
+- Route sequence management.
+- Fare management.
+- Contributor submission creation.
+- Submission review and decision.
+- Approved change application.
+- Transport record verification.
+- Publication.
+- Operational restrictions.
+- Graph construction and validation.
+- Graph activation.
+- Audit record inspection.
+
+Verify that each role can perform
+only its authorized operations.
+
+## 21.122 Offline and Resilience Testing
+
+Test application behaviour during:
+
+- Internet connection loss.
+- Intermittent connectivity.
+- Slow network responses.
+- GPS signal loss.
+- Location permission denial.
+- Location permission revocation.
+- Mapping provider failure.
+- Backend service failure.
+- Application termination.
+- Device restart.
+- Session expiration.
+
+Cached active journey guidance
+must remain available where supported.
+
+Unavailable functionality must be
+communicated without misleading users.
+
+## 21.123 Synchronization and Concurrency Testing
+
+Validate:
+
+- Duplicate operation handling.
+- Idempotent retries.
+- Concurrent journey updates.
+- Journey revision conflicts.
+- Pending operation ordering.
+- Account switching.
+- Interrupted synchronization.
+- Authoritative state recovery.
+- Administrative resource conflicts.
+- Concurrent graph activation attempts.
+
+Conflicting operations must not
+silently overwrite confirmed state.
+
+## 21.124 Security Testing
+
+Security validation must address:
+
+- Authentication bypass attempts.
+- Unauthorized resource access.
+- Role escalation.
+- Token expiration.
+- Refresh token reuse.
+- Session revocation.
+- Injection vulnerabilities.
+- Request validation.
+- Rate limiting.
+- Secret exposure.
+- Dependency vulnerabilities.
+- Administrative access protection.
+- Sensitive information leakage.
+
+Security testing must use authorized
+and isolated environments.
+
+Critical security defects must be
+resolved before pilot deployment.
+
+## 21.125 Privacy Validation
+
+Validate approved requirements for:
+
+- Location permission handling.
+- Location tracking termination.
+- Personal data minimization.
+- Secure credential storage.
+- Guest and account data isolation.
+- Account deletion.
+- Data retention.
+- Sensitive log filtering.
+- Historical data protection.
+
+Verify that the system does not
+require continuous server-side
+passenger location tracking.
+
+Privacy validation must consider
+applicable Kenyan legal requirements.
+
+## 21.126 Accessibility Testing
+
+Validate passenger and administrative
+interfaces against approved
+accessibility requirements.
+
+Testing must include:
+
+- TalkBack support.
+- VoiceOver support where applicable.
+- Keyboard navigation.
+- Focus management.
+- Text scaling.
+- Colour contrast.
+- Touch target dimensions.
+- Reduced motion.
+- Accessible form validation.
+- Non-colour status indicators.
+- Textual alternatives to maps.
+- Accessible journey instructions.
+
+Automated checks must be supplemented
+by manual accessibility testing.
+
+WCAG 2.2 AA remains the proposed
+accessibility validation baseline.
+
+## 21.127 Performance Testing
+
+Validate approved performance targets
+under documented test conditions.
+
+The current proposed API targets include:
+
+| Operation | Proposed p95 Target |
+|---|---|
+| Coverage discovery | 1 second |
+| Destination search | 2 seconds |
+| Nearby stage discovery | 2 seconds |
+| Stage and route details | 1 second |
+| Route planning | 5 seconds |
+| Fare estimation | 2 seconds |
+| Journey operations | 2 seconds |
+| Saved place operations | 1 second |
+
+Performance tests must document:
+
+- Dataset size.
+- Concurrent request volume.
+- Infrastructure configuration.
+- Network conditions.
+- Cache conditions.
+- External provider behaviour.
+- Error rates.
+
+Targets must be reconciled and
+approved before release assessment.
+
+## 21.128 Device and Compatibility Testing
+
+Validate supported mobile devices
+and administrative browsers.
+
+Testing must consider:
+
+- Supported Android versions.
+- Supported iOS versions.
+- Different screen dimensions.
+- Low-resource devices.
+- Different text scaling settings.
+- Location permission behaviour.
+- Notification permission behaviour.
+- Application lifecycle interruptions.
+- Responsive administrative layouts.
+- Battery and mobile data consumption.
+
+The final supported device and
+browser matrix requires approval.
+
+## 21.129 Design Quality Assurance
+
+Compare implemented interfaces with
+approved design specifications.
+
+Review:
+
+- Typography.
+- Colour usage.
+- Component consistency.
+- Spacing and alignment.
+- Responsive behaviour.
+- Navigation.
+- Interaction states.
+- Error and recovery states.
+- Accessibility.
+- Map visualization.
+- Information hierarchy.
+
+Material design discrepancies must
+be resolved or explicitly approved.
+
+## 21.130 Transport Data Quality Validation
+
+Validate the operational pilot dataset.
+
+Review:
+
+- Stage coordinates.
+- Recognizable landmarks.
+- Directional route variants.
+- Ordered route-stage occurrences.
+- Boarding and alighting restrictions.
+- Fare ranges.
+- Fare verification dates.
+- Accessibility information.
+- Transport source reliability.
+- Publication status.
+- Operational restrictions.
+
+Synthetic datasets must remain
+separate from verified pilot data.
+
+## 21.131 Field Testing
+
+Conduct controlled field validation
+within the selected pilot coverage area.
+
+Field testing should evaluate:
+
+- Stage identification.
+- Walking guidance.
+- Matatu selection.
+- Boarding instructions.
+- Transfer instructions.
+- Alighting guidance.
+- Fare estimate usefulness.
+- Journey duration estimates.
+- GPS reliability.
+- Network interruption behaviour.
+- Passenger comprehension.
+
+Participants must not be encouraged
+to interact with devices in unsafe
+transport or traffic conditions.
+
+Field findings must inform transport
+data corrections and product improvements.
+
+## 21.132 Defect Management
+
+Classify defects by severity.
+
+| Severity | Definition |
+|---|---|
+| S1 Critical | Security breach, serious safety risk, data loss or unusable core system |
+| S2 High | Essential workflow failure without an acceptable workaround |
+| S3 Medium | Significant issue with an acceptable workaround |
+| S4 Low | Minor usability, presentation or non-critical issue |
+
+Defect records should include:
+
+- Reproduction steps.
+- Expected behaviour.
+- Actual behaviour.
+- Affected environment.
+- Severity.
+- Relevant evidence.
+- Resolution status.
+
+Critical and high-severity defects
+must be resolved before pilot release.
+
+## 21.133 Regression Testing
+
+Regression testing must occur after:
+
+- Business rule changes.
+- Database migrations.
+- API contract changes.
+- Routing algorithm changes.
+- Graph construction changes.
+- Authentication changes.
+- Interface changes.
+- Dependency updates.
+- Defect corrections.
+
+Automated regression suites should
+run through the approved CI workflow.
+
+## 21.134 Release Candidate Validation
+
+A release candidate must undergo:
+
+- Successful application builds.
+- Database migration validation.
+- Automated test execution.
+- API contract validation.
+- Security assessment.
+- Accessibility assessment.
+- Performance assessment.
+- Transport data quality assessment.
+- Field validation.
+- Deployment rehearsal.
+- Backup and recovery validation.
+
+Release candidate approval must
+reference actual validation evidence.
+
+## 21.135 Phase P5 Deliverables
+
+| ID | Deliverable |
+|---|---|
+| P5-DEL-01 | Requirements traceability results |
+| P5-DEL-02 | Automated test suites |
+| P5-DEL-03 | Database and API validation results |
+| P5-DEL-04 | Routing and fare validation results |
+| P5-DEL-05 | Passenger end-to-end test results |
+| P5-DEL-06 | Administrative end-to-end test results |
+| P5-DEL-07 | Offline and synchronization test results |
+| P5-DEL-08 | Security and privacy assessment |
+| P5-DEL-09 | Accessibility assessment |
+| P5-DEL-10 | Performance and compatibility results |
+| P5-DEL-11 | Design quality assurance results |
+| P5-DEL-12 | Transport data and field validation results |
+| P5-DEL-13 | Defect resolution and regression results |
+| P5-DEL-14 | Approved release candidate |
+
+## 21.136 Phase P5 Completion Criteria
+
+ROAD-P5-AC-01:
+Mandatory MVP requirements have validation evidence.
+
+ROAD-P5-AC-02:
+Required unit tests pass.
+
+ROAD-P5-AC-03:
+Database integration tests pass.
+
+ROAD-P5-AC-04:
+Database migrations have been validated.
+
+ROAD-P5-AC-05:
+API operations satisfy approved contracts.
+
+ROAD-P5-AC-06:
+Direct journey routing has been validated.
+
+ROAD-P5-AC-07:
+Multi-matatu routing has been validated.
+
+ROAD-P5-AC-08:
+Eligible walking-only routing has been validated.
+
+ROAD-P5-AC-09:
+Routing constraints and restrictions are enforced.
+
+ROAD-P5-AC-10:
+Fare estimation and uncertainty handling are validated.
+
+ROAD-P5-AC-11:
+Essential passenger workflows pass end-to-end testing.
+
+ROAD-P5-AC-12:
+Essential administrative workflows pass end-to-end testing.
+
+ROAD-P5-AC-13:
+Contributor and administrator permissions are validated.
+
+ROAD-P5-AC-14:
+Offline active journey guidance has been validated.
+
+ROAD-P5-AC-15:
+GPS and network interruption behaviour has been tested.
+
+ROAD-P5-AC-16:
+Synchronization and conflict handling have been validated.
+
+ROAD-P5-AC-17:
+Authentication and authorization security tests pass.
+
+ROAD-P5-AC-18:
+Approved privacy requirements have been validated.
+
+ROAD-P5-AC-19:
+Applicable accessibility requirements have been assessed.
+
+ROAD-P5-AC-20:
+Approved performance targets have been evaluated.
+
+ROAD-P5-AC-21:
+Supported device and browser compatibility has been validated.
+
+ROAD-P5-AC-22:
+Implemented interfaces have undergone design quality assurance.
+
+ROAD-P5-AC-23:
+Pilot transport data has undergone quality validation.
+
+ROAD-P5-AC-24:
+Representative field testing has been completed.
+
+ROAD-P5-AC-25:
+Critical and high-severity defects have been resolved.
+
+ROAD-P5-AC-26:
+Required regression tests pass.
+
+ROAD-P5-AC-27:
+Deployment and recovery procedures have been validated.
+
+ROAD-P5-AC-28:
+The release candidate has received explicit approval.
+
+
+## 21.137 Phase P6: Deployment and Pilot Launch
+
+Objective:
+
+Deploy a validated MatLink release
+within an approved pilot coverage area.
+
+Entry requirements:
+
+- Approved release candidate.
+- Validated transport dataset.
+- Approved infrastructure configuration.
+- Completed security assessment.
+- Completed accessibility assessment.
+- Validated deployment procedures.
+- Validated recovery procedures.
+
+Production deployment requires
+explicit release approval.
+
+## 21.138 Production Infrastructure
+
+Establish approved infrastructure for:
+
+- Backend application hosting.
+- PostgreSQL and PostGIS hosting.
+- Administrative application hosting.
+- Domain configuration.
+- TLS certificates.
+- Secure networking.
+- Secret management.
+- Monitoring.
+- Database backups.
+
+Infrastructure must reflect actual
+operational requirements and budget.
+
+Avoid unnecessary distributed
+infrastructure during the MVP.
+
+## 21.139 Production Configuration
+
+Production configuration must include:
+
+- Environment-specific credentials.
+- Restricted database access.
+- Approved authentication settings.
+- External service credentials.
+- Request limits.
+- Logging configuration.
+- Monitoring configuration.
+- Data retention configuration.
+- Backup configuration.
+
+Production secrets must remain
+outside source control.
+
+Development credentials must not
+be reused in production.
+
+## 21.140 Deployment Automation
+
+Establish an approved deployment workflow.
+
+The workflow should support:
+
+- Automated quality checks.
+- Reproducible application builds.
+- Versioned release artifacts.
+- Deployment approval.
+- Database migration execution.
+- Application deployment.
+- Health verification.
+- Release identification.
+- Rollback procedures.
+
+GitHub Actions remains the proposed
+automation platform.
+
+Production deployment permissions
+must be appropriately restricted.
+
+## 21.141 Database Migration and Recovery
+
+Production migrations must undergo:
+
+- Compatibility review.
+- Staging validation.
+- Backup verification.
+- Migration execution planning.
+- Post-migration validation.
+
+Destructive migrations require
+additional review and recovery planning.
+
+Application rollback must consider
+database schema compatibility.
+
+Database restoration must not be
+treated as an ordinary application
+rollback operation.
+
+## 21.142 Application Distribution
+
+Prepare approved passenger application
+distribution channels.
+
+Activities include:
+
+- Android release builds.
+- iOS release builds where supported.
+- Application signing.
+- Application store requirements.
+- Privacy disclosures.
+- Permission explanations.
+- Release descriptions.
+- Supported device information.
+
+Release credentials must be
+securely managed.
+
+Public distribution requires
+appropriate platform approval.
+
+## 21.143 Administrative Application Deployment
+
+Deploy the administrative application
+with appropriate access restrictions.
+
+Validate:
+
+- Secure administrative authentication.
+- Approved MFA requirements.
+- Role-based access.
+- Session handling.
+- Backend connectivity.
+- Transport management operations.
+- Audit record accessibility.
+
+Administrative functionality must
+not be exposed to unauthorized users.
+
+## 21.144 Pilot Transport Dataset
+
+Prepare the approved operational dataset.
+
+The pilot dataset must contain:
+
+- Defined geographic coverage.
+- Verified transport stages.
+- Verified directional routes.
+- Ordered route-stage occurrences.
+- Available verified fare records.
+- Relevant transport sources.
+- Known accessibility information.
+- Applicable operational restrictions.
+- An approved active graph version.
+
+Missing information must be
+communicated transparently.
+
+Synthetic development records must
+not appear as verified pilot data.
+
+## 21.145 Controlled Pilot Launch
+
+Conduct a controlled pilot involving
+representative passengers.
+
+Pilot activities include:
+
+- Passenger onboarding.
+- Journey planning observation.
+- Field journey validation.
+- Passenger feedback collection.
+- Transport data correction.
+- Reliability monitoring.
+- Accessibility evaluation.
+- Defect identification.
+
+Pilot participation must respect
+privacy, consent and safety.
+
+Pilot duration and participant
+numbers require approval.
+
+## 21.146 Pilot Success Evaluation
+
+Evaluate the pilot using approved
+success indicators.
+
+Indicators should include:
+
+- Journey planning success.
+- Stage identification success.
+- Boarding instruction comprehension.
+- Transfer instruction comprehension.
+- Fare estimate usefulness.
+- Journey recovery success.
+- Passenger satisfaction.
+- Transport data accuracy.
+- Application reliability.
+- Accessibility outcomes.
+
+Success thresholds must be defined
+before pilot evaluation.
+
+Pilot findings must support an
+explicit release decision.
+
+## 21.147 Production Release Approval
+
+Public release requires:
+
+- Approved pilot evaluation.
+- Verified operational transport data.
+- Approved geographic coverage.
+- Resolved critical defects.
+- Resolved high-severity defects.
+- Validated infrastructure.
+- Validated monitoring.
+- Validated recovery procedures.
+- Approved privacy disclosures.
+- Available operational support.
+
+Public availability must remain
+limited to approved coverage areas.
+
+## 21.148 Release Versioning and Rollback
+
+Establish consistent release versioning.
+
+Release records should identify:
+
+- Application version.
+- Backend version.
+- API compatibility.
+- Database migration version.
+- Relevant configuration changes.
+- Release date.
+- Known limitations.
+
+Rollback procedures must address:
+
+- Application deployment failures.
+- Backend compatibility.
+- Database migration compatibility.
+- Configuration restoration.
+- Graph activation failures.
+
+Mobile application rollback may
+require a corrective store release.
+
+## 21.149 Phase P6 Deliverables
+
+| ID | Deliverable |
+|---|---|
+| P6-DEL-01 | Approved production infrastructure |
+| P6-DEL-02 | Secure production configuration |
+| P6-DEL-03 | Deployment automation workflow |
+| P6-DEL-04 | Validated migration and recovery procedures |
+| P6-DEL-05 | Signed passenger release builds |
+| P6-DEL-06 | Deployed administrative application |
+| P6-DEL-07 | Verified pilot transport dataset |
+| P6-DEL-08 | Controlled pilot release |
+| P6-DEL-09 | Pilot evaluation results |
+| P6-DEL-10 | Approved public release decision |
+
+## 21.150 Phase P6 Completion Criteria
+
+ROAD-P6-AC-01:
+Production infrastructure has been validated.
+
+ROAD-P6-AC-02:
+Production secrets are appropriately protected.
+
+ROAD-P6-AC-03:
+Deployment procedures are reproducible.
+
+ROAD-P6-AC-04:
+Production database migrations have been validated.
+
+ROAD-P6-AC-05:
+Backup restoration has been tested.
+
+ROAD-P6-AC-06:
+Required release builds are available.
+
+ROAD-P6-AC-07:
+Administrative access controls are validated.
+
+ROAD-P6-AC-08:
+Pilot transport records have been verified.
+
+ROAD-P6-AC-09:
+The approved routing graph is active.
+
+ROAD-P6-AC-10:
+Controlled pilot testing has been completed.
+
+ROAD-P6-AC-11:
+Pilot success indicators have been evaluated.
+
+ROAD-P6-AC-12:
+Critical and high-severity pilot defects are resolved.
+
+ROAD-P6-AC-13:
+Operational monitoring is available.
+
+ROAD-P6-AC-14:
+Release and recovery responsibilities are established.
+
+ROAD-P6-AC-15:
+Public release has received explicit approval.
+
+## 21.151 Phase P7: Continuous Improvement
+
+Objective:
+
+Maintain MatLink as a reliable,
+secure and evolving transport platform.
+
+Continuous improvement begins
+during pilot operations and continues
+throughout the application lifecycle.
+
+Operational ownership must be
+established before public release.
+
+## 21.152 Monitoring and Observability
+
+Monitor relevant operational indicators:
+
+- Backend availability.
+- API response times.
+- API error rates.
+- Database resource utilization.
+- Database connection usage.
+- Route planning failures.
+- Graph build failures.
+- External provider failures.
+- Application crashes.
+- Background operation failures.
+
+Monitoring must avoid unnecessary
+collection of personal information.
+
+Alert thresholds must reflect
+approved operational targets.
+
+## 21.153 Incident Management
+
+Establish incident response procedures.
+
+Incident management should include:
+
+- Incident detection.
+- Severity assessment.
+- Impact identification.
+- Immediate mitigation.
+- Passenger communication where necessary.
+- Service restoration.
+- Root cause analysis.
+- Corrective actions.
+- Incident documentation.
+
+Security and privacy incidents must
+follow applicable legal obligations.
+
+Incident responsibilities and
+escalation procedures require approval.
+
+## 21.154 Backup and Disaster Recovery
+
+Maintain approved backup procedures.
+
+Operational requirements include:
+
+- Automated database backups.
+- Protected backup storage.
+- Backup retention.
+- Restoration testing.
+- Recovery documentation.
+- Recovery responsibility assignment.
+
+The proposed recovery objectives are:
+
+- Recovery Point Objective: 1 hour.
+- Recovery Time Objective: 4 hours.
+
+These objectives require infrastructure,
+cost and operational validation.
+
+Successful backup creation alone
+does not demonstrate recoverability.
+
+## 21.155 Transport Data Maintenance
+
+Establish recurring transport data
+verification and maintenance activities.
+
+Maintain:
+
+- Stage locations.
+- Stage landmarks.
+- Directional routes.
+- Route-stage sequences.
+- Fare ranges.
+- Transport sources.
+- Accessibility information.
+- Operational restrictions.
+- Verification dates.
+
+Review frequency must reflect
+transport information volatility.
+
+Urgent operational restrictions
+must receive appropriate priority.
+
+Published data changes must follow
+approved verification and graph
+activation procedures.
+
+## 21.156 Security and Privacy Maintenance
+
+Maintain operational security through:
+
+- Dependency vulnerability monitoring.
+- Security updates.
+- Credential rotation.
+- Administrative access reviews.
+- Session security reviews.
+- Audit record monitoring.
+- Data retention enforcement.
+- Account deletion processing.
+- Incident response exercises.
+
+Security maintenance must continue
+throughout the product lifecycle.
+
+## 21.157 Passenger Feedback and Support
+
+Establish approved mechanisms for:
+
+- Passenger feedback.
+- Incorrect transport information reports.
+- Accessibility feedback.
+- Technical issue reporting.
+- Privacy-related requests.
+- Support communication.
+
+Feedback must be evaluated according
+to severity, frequency and impact.
+
+Passenger reports must not directly
+modify verified transport records.
+
+## 21.158 Performance and Cost Management
+
+Periodically evaluate:
+
+- Infrastructure utilization.
+- Database performance.
+- Routing engine performance.
+- External API usage.
+- Mapping service costs.
+- Storage costs.
+- Monitoring costs.
+- Application resource consumption.
+
+Optimization should address
+measured operational problems.
+
+Infrastructure complexity must not
+increase without demonstrated need.
+
+## 21.159 Product Improvement and Expansion
+
+Future expansion may include:
+
+- Additional matatu routes.
+- Additional towns.
+- Additional transport modes.
+- Improved accessibility information.
+- Additional language support.
+- Enhanced routing capabilities.
+- Improved offline capabilities.
+- Additional operator integrations.
+
+Expansion must consider:
+
+- Transport data availability.
+- Operational capacity.
+- Infrastructure costs.
+- User demand.
+- Regulatory requirements.
+- Security and privacy implications.
+
+Future features require separate
+scope approval.
+
+## 21.160 Phase P7 Deliverables
+
+| ID | Deliverable |
+|---|---|
+| P7-DEL-01 | Operational monitoring workflow |
+| P7-DEL-02 | Incident response procedures |
+| P7-DEL-03 | Backup and recovery maintenance |
+| P7-DEL-04 | Transport data maintenance workflow |
+| P7-DEL-05 | Security and privacy maintenance |
+| P7-DEL-06 | Passenger feedback workflow |
+| P7-DEL-07 | Performance and cost reviews |
+| P7-DEL-08 | Prioritized product improvement backlog |
+
+## 21.161 Phase P7 Operational Criteria
+
+ROAD-P7-AC-01:
+Operational service indicators are monitored.
+
+ROAD-P7-AC-02:
+Relevant operational alerts are configured.
+
+ROAD-P7-AC-03:
+Incident response responsibilities are established.
+
+ROAD-P7-AC-04:
+Database backups are maintained.
+
+ROAD-P7-AC-05:
+Recovery procedures are periodically validated.
+
+ROAD-P7-AC-06:
+Transport information undergoes appropriate review.
+
+ROAD-P7-AC-07:
+Operational restrictions are handled appropriately.
+
+ROAD-P7-AC-08:
+Security vulnerabilities are reviewed and addressed.
+
+ROAD-P7-AC-09:
+Privacy and retention obligations are maintained.
+
+ROAD-P7-AC-10:
+Passenger feedback is evaluated.
+
+ROAD-P7-AC-11:
+Performance and operational costs are reviewed.
+
+ROAD-P7-AC-12:
+Product improvements follow approved change management.
+
+## 21.162 Consolidated Development Milestones
+
+| ID | Milestone | Completion Gate |
+|---|---|---|
+| ROAD-M01 | Planning baseline | Phase P0 approval |
+| ROAD-M02 | Validated product design | Phase P1 approval |
+| ROAD-M03 | Technical foundations | Phase P2 approval |
+| ROAD-M04 | Backend implementation | Phase P3 approval |
+| ROAD-M05 | Application implementation | Phase P4 approval |
+| ROAD-M06 | Release candidate | Phase P5 approval |
+| ROAD-M07 | Pilot and public release | Phase P6 approval |
+| ROAD-M08 | Operational readiness | Phase P7 responsibilities established |
+
+Phase P7 represents continuous
+operational work rather than a
+permanently completed milestone.
+
+## 21.163 Consolidated Risk Register
+
+| ID | Risk | Proposed Mitigation |
+|---|---|---|
+| ROAD-R01 | Conflicting specifications | Cross-document reconciliation |
+| ROAD-R02 | Excessive MVP scope | Approved scope boundaries |
+| ROAD-R03 | Insufficient transport data | Early collection and verification |
+| ROAD-R04 | Outdated route information | Recurring transport data reviews |
+| ROAD-R05 | Incorrect fare information | Verified ranges and uncertainty |
+| ROAD-R06 | Routing algorithm defects | Deterministic routing tests |
+| ROAD-R07 | GPS inaccuracies | Manual confirmation and recovery |
+| ROAD-R08 | Unreliable connectivity | Cached guidance and safe synchronization |
+| ROAD-R09 | External provider dependency | Provider isolation and failure handling |
+| ROAD-R10 | Security vulnerabilities | Security controls and testing |
+| ROAD-R11 | Personal data exposure | Data minimization and access controls |
+| ROAD-R12 | Accessibility barriers | Inclusive design and validation |
+| ROAD-R13 | Infrastructure cost overruns | Usage and cost monitoring |
+| ROAD-R14 | Development capacity limitations | Prioritization and realistic scheduling |
+| ROAD-R15 | Data loss | Validated backups and recovery |
+| ROAD-R16 | Deployment failure | Rehearsed deployment and rollback |
+| ROAD-R17 | Poor passenger adoption | Research and controlled pilot evaluation |
+| ROAD-R18 | Unsafe or misleading guidance | Explicit uncertainty and field validation |
+
+Risk ownership, probability and
+impact ratings require project review.
+
+## 21.164 Outstanding Project Decisions
+
+Outstanding decisions include:
+
+- Initial pilot town.
+- Initial coverage boundaries.
+- Transport data collection resources.
+- Final technology versions.
+- Administrative frontend framework.
+- Mapping and geocoding providers.
+- Hosting provider.
+- Infrastructure budget.
+- Development capacity.
+- Development milestone dates.
+- Supported device and browser matrix.
+- Final performance targets.
+- Data retention periods.
+- Pilot participant requirements.
+- Pilot success thresholds.
+- Application distribution strategy.
+- Operational support responsibilities.
+
+Outstanding decisions must not
+be interpreted as approved choices.
+
+## 21.165 Consolidated Acceptance Criteria Register
+
+| Phase | Criteria Count |
+|---|---|
+| P0 | 15 |
+| P1 | 15 |
+| P2 | 18 |
+| P3 | 26 |
+| P4 | 30 |
+| P5 | 28 |
+| P6 | 15 |
+| P7 | 12 |
+| Total | 159 |
+
+These criteria define roadmap-level
+completion and operational gates.
+
+Detailed feature acceptance criteria
+remain within the responsible
+project specifications.
+
+## 21.166 Documentation Baseline and Governance
+
+The MatLink documentation baseline
+consists of seven existing files:
+
+| Document | Responsibility |
+|---|---|
+| requirements.docs | Product and system requirements |
+| architecture.docs | Technical architecture |
+| database-design.docs | Data structures and integrity |
+| api-specification.docs | API contracts and operations |
+| user-flows.docs | User workflows and transitions |
+| ui-ux-design.docs | Experience and interface design |
+| development-roadmap.docs | Implementation and release planning |
+
+Each specification must remain
+aligned with the approved baseline.
+
+No additional documentation files
+are required without demonstrated need.
+
+## 21.167 Specification Precedence
+
+Section 21 defines the revised
+development roadmap.
+
+Where Section 21 explicitly replaces
+an earlier roadmap provision,
+the revised provision takes precedence.
+
+Unresolved contradictions within
+or between specifications require
+explicit reconciliation.
+
+Document revision does not constitute
+implementation or release approval.
+
+## 21.168 Final Roadmap Review Checklist
+
+- [ ] All seven revised documents reviewed.
+- [ ] Superseded provisions consolidated.
+- [ ] Cross-document conflicts resolved.
+- [ ] MVP scope approved.
+- [ ] Technical decisions approved.
+- [ ] Pilot coverage selected.
+- [ ] Development capacity assessed.
+- [ ] Operational costs evaluated.
+- [ ] Implementation backlog prioritized.
+- [ ] Implementation baseline approved.
+
+Checklist items remain incomplete
+until supported by actual evidence.
+
+## 21.169 Conclusion
+
+The revised MatLink development
+roadmap establishes a dependency-driven
+approach to product development.
+
+The roadmap prioritizes:
+
+- Accurate transport information.
+- Accessible passenger experiences.
+- Secure and maintainable architecture.
+- Reliable journey planning.
+- Transparent fare information.
+- Resilient active journey guidance.
+- Controlled geographic expansion.
+- Sustainable operational maintenance.
+
+Development must proceed through
+approved implementation and validation
+activities rather than uncontrolled
+feature expansion.
+
+The immediate next activity is
+consolidation and reconciliation
+of the seven project specifications.
+
+MatLink must remain a practical,
+accessible and reliable public
+transport navigation platform
+designed around Kenyan transport needs.
